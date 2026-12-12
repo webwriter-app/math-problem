@@ -31,6 +31,28 @@ function randomBytes(length: number) {
 	return bytes;
 }
 
+/**
+ * Encodes `value` with a given key and padding: the deterministic core of the encoding, which the README
+ * specifies and `tests/solution-vectors.json` pins. The key has 16 bytes; the padding at least 2, so many
+ * that the frame (4 + plaintext + padding bytes) is a multiple of 8.
+ */
+export function encodeWith(value: unknown, key: Uint8Array, padding: Uint8Array): string {
+	const plaintext = encoder.encode(JSON.stringify(value));
+	const frameLength = LENGTH_LENGTH + plaintext.length + padding.length;
+	if (key.length !== KEY_LENGTH || padding.length < MIN_PADDING_LENGTH || frameLength % PADDING_BLOCK_LENGTH) {
+		throw new RangeError("A key of 16 bytes and a padding of at least 2 bytes to a multiple of 8 bytes are needed");
+	}
+	const framedPlaintext = new Uint8Array(frameLength);
+	new DataView(framedPlaintext.buffer).setUint32(0, plaintext.length);
+	framedPlaintext.set(plaintext, LENGTH_LENGTH);
+	framedPlaintext.set(padding, LENGTH_LENGTH + plaintext.length);
+	const payload = new Uint8Array(HEADER_LENGTH + frameLength);
+	payload[0] = VERSION;
+	payload.set(key, 1);
+	payload.set(applyKeystream(framedPlaintext, key), HEADER_LENGTH);
+	return toBase64(payload);
+}
+
 function paddedLength(plaintextLength: number) {
 	const minimumLength = LENGTH_LENGTH + plaintextLength + MIN_PADDING_LENGTH;
 	const roundedLength =
@@ -92,7 +114,8 @@ function fromBase64(value: string) {
 	return bytes;
 }
 
-function decryptAttribute(value: string) {
+/** Decodes a value of the encoding; throws when `value` is not one, such as a plain value. */
+export function decryptAttribute(value: string) {
 	const payload = fromBase64(value);
 
 	if (payload[0] !== VERSION || payload.length < HEADER_LENGTH + LENGTH_LENGTH) {
@@ -144,23 +167,11 @@ export const encryptedProperty: ComplexAttributeConverter<unknown> = {
 			return value;
 		}
 
-		const plaintext = encoder.encode(JSON.stringify(value));
-		const framedPlaintext = new Uint8Array(paddedLength(plaintext.length));
-		new DataView(framedPlaintext.buffer).setUint32(0, plaintext.length);
-		framedPlaintext.set(plaintext, LENGTH_LENGTH);
-		// Only the padding needs random bytes. Filling the entire frame exceeds
+		const length = encoder.encode(JSON.stringify(value)).length;
+		// Only the key and the padding need random bytes. Filling the entire frame exceeds
 		// Web Crypto's per-call limit when a property contains a recording.
-		const paddingStart = LENGTH_LENGTH + plaintext.length;
-		framedPlaintext.set(randomBytes(framedPlaintext.length - paddingStart), paddingStart);
-
-		const key = randomBytes(KEY_LENGTH);
-		const ciphertext = applyKeystream(framedPlaintext, key);
-		const payload = new Uint8Array(HEADER_LENGTH + ciphertext.length);
-		payload[0] = VERSION;
-		payload.set(key, 1);
-		payload.set(ciphertext, HEADER_LENGTH);
-
-		return toBase64(payload);
+		const padding = randomBytes(paddedLength(length) - LENGTH_LENGTH - length);
+		return encodeWith(value, randomBytes(KEY_LENGTH), padding);
 	},
 
 	fromAttribute(value, type) {

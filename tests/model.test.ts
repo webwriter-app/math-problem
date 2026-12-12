@@ -2,7 +2,7 @@
 import "mocha/mocha.js";
 import { getMochaConfig } from "@webwriter/build/test";
 import { assert } from "chai";
-import { decryptValue, encryptValue, encryptedProperty } from "../src/components/encrypted-property";
+import { decryptAttribute, decryptValue, encodeWith, encryptValue, encryptedProperty } from "../src/components/encrypted-property";
 import { placeGraphLabels, labelBox, PlaneView } from "../src/components/plane";
 import { carriesOf } from "../src/widgets/webwriter-place-value";
 import { generateProblems, parseOperations, type ArithmeticSettings } from "../src/model/arithmetic";
@@ -13,6 +13,7 @@ import { featuresOf, sample, strokeToGraph, compareFeatures } from "../src/model
 import { formatFraction, parseNumber, snap } from "../src/model/numbers";
 import { Random } from "../src/model/random";
 import { convert, parseUnit } from "../src/model/units";
+import vectors from "./solution-vectors.json";
 
 mocha.setup(getMochaConfig());
 
@@ -229,6 +230,19 @@ describe("Obfuscated solutions", () => {
 		assert.equal(decryptValue("2x+2"), "2x+2", "plain text stays readable for imports");
 		assert.deepEqual(encryptedProperty.fromAttribute!("[1,2]", Object), [1, 2]);
 		assert.deepEqual(decryptValue(encryptValue([{ x: 1, y: 2 }])), [{ x: 1, y: 2 }]);
+	});
+
+	it("matches the test vectors of the README's specification, for encoders in other languages", () => {
+		const bytes = (hex: string) => Uint8Array.from(hex.match(/../g) ?? [], pair => parseInt(pair, 16));
+		assert.isAtLeast(vectors.length, 4);
+		for (const vector of vectors) {
+			assert.equal(encodeWith(vector.value, bytes(vector.key), bytes(vector.padding)), vector.encoded, vector.description);
+			assert.equal(decryptAttribute(vector.encoded), vector.value, vector.description);
+			assert.equal(encryptedProperty.fromAttribute!(vector.encoded, String), vector.value, vector.description);
+		}
+		assert.equal(encodeWith("6x-4", bytes("000102030405060708090a0b0c0d0e0f"), bytes("a0c5ea0f3459")), "AwABAgMEBQYHCAkKCwwNDg96oBkFgqYtZlqqDtZVdAPn", "the README's example");
+		assert.throws(() => encodeWith("x", new Uint8Array(16), new Uint8Array(1)), RangeError);
+		assert.throws(() => decryptAttribute("x+1"));
 	});
 });
 
