@@ -46,7 +46,8 @@
   "private": true,
   "customElements": "custom-elements.json",
   "scripts": {
-    "prepublishOnly": "npx @webwriter/build --shared-dependencies",
+    "build": "npx @webwriter/build --shared-dependencies && node scripts/minify.mjs",
+    "prepublishOnly": "npm run build",
     "dev": "npx @webwriter/build dev --shared-dependencies",
     "document": "npx @webwriter/build document",
     "localize": "npx @lit/localize-tools extract && npx @lit/localize-tools build"
@@ -123,12 +124,12 @@
     "./custom-elements.json": "./custom-elements.json"
   },
   "dependencies": {
-    "@cortex-js/compute-engine": "^0.204.4",
+    "@cortex-js/compute-engine": "0.204.4",
     "@lit/localize": "^0.12.2",
     "@webwriter/lit": "^3.4.1",
     "@webwriter/widget": "^1.7.0",
     "lit": "^3.3.3",
-    "mathlive": "^0.111.4"
+    "mathlive": "0.111.4"
   },
   "optionalDependencies": {
     "@webwriter/tasks": "^3.2.0"
