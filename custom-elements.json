@@ -1,0 +1,4235 @@
+{
+  "schemaVersion": "1.0.0",
+  "readme": "",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "src/widgets/webwriter-arithmetic.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Generated arithmetic problems, as in H5P's Arithmetic Quiz: `count` sums, differences, products or quotients of\nnumbers from `min` to `max` (`kind=\"arithmetic\"`), or linear equations to solve for x (`kind=\"linear-equation\"`).\nThe problems come from `seed`, so the same markup always shows the same problems.",
+          "name": "WebwriterArithmetic",
+          "members": [
+            {
+              "kind": "field",
+              "name": "scopedElements",
+              "type": {
+                "text": "object"
+              },
+              "static": true,
+              "default": "{ \"math-input\": MathInput }"
+            },
+            {
+              "kind": "field",
+              "name": "actions",
+              "type": {
+                "text": "object"
+              },
+              "static": true,
+              "default": "{ newProblems: { label: (widget: Msg) => widget.msg(\"New problems\") }, }"
+            },
+            {
+              "kind": "field",
+              "name": "kind",
+              "type": {
+                "text": "\"arithmetic\" | \"linear-equation\""
+              },
+              "default": "\"arithmetic\"",
+              "description": "`arithmetic` (default) or `linear-equation`.",
+              "attribute": "kind",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "operations",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"add\"",
+              "description": "The operations, space-separated: `add`, `subtract`, `multiply`, `divide`. Default `add`.",
+              "attribute": "operations",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "equationType",
+              "type": {
+                "text": "\"basic\" | \"intermediate\" | \"advanced\""
+              },
+              "default": "\"basic\"",
+              "description": "For linear equations: `basic` (default), `intermediate` or `advanced`.",
+              "attribute": "equation-type",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The smallest number in the problems (for division and equations: of the factors and solutions).",
+              "attribute": "min",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "default": "20",
+              "description": "The largest number in the problems (for `divide`: of the divisor and the quotient).",
+              "attribute": "max",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "count",
+              "type": {
+                "text": "number"
+              },
+              "default": "10",
+              "description": "How many problems, 1 to 50.",
+              "attribute": "count",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "seed",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "The seed of the problems: the same seed and settings give the same problems.",
+              "attribute": "seed",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "answerInput",
+              "type": {
+                "text": "\"number\" | \"formula\""
+              },
+              "default": "\"number\"",
+              "description": "`number` (default) or `formula` (a formula field, such as for `x = 5/3`).",
+              "attribute": "answer-input",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "allowNegative",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Subtraction may give negative results.",
+              "attribute": "allow-negative",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "fractions",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Linear equations may have fractions as solutions.",
+              "attribute": "fractions",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "newOnRetry",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Try again gives a new set of problems instead of the same one.",
+              "attribute": "new-on-retry",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "gradingMethod",
+              "type": {
+                "text": "string"
+              },
+              "description": "`partial` (default; credit per problem), `pass-fail`, `self-assess` or `ungraded`.",
+              "default": "\"partial\"",
+              "attribute": "grading-method",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "newProblems",
+              "description": "Sets a new seed: new problems in the document."
+            },
+            {
+              "kind": "field",
+              "name": "problems",
+              "type": {
+                "text": "Problem[]"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Whether learners have answered enough to check. The Task Results widget asks before it grades.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkAnswer",
+              "parameters": [
+                {
+                  "name": "detailedFeedback",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "reset",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Clears the answer, as Try again and the Task Results widget's reset do.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The label of the task in its top row. Without it, the label is the task's position in its group (`#1`, `#2`, ...).",
+              "attribute": "label",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "points",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The maximum score for this task, a number above 0. Partial credit is a share of it.",
+              "attribute": "points",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hideScoring",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the points of this task in its header and result; learners still see whether the answer is correct.",
+              "attribute": "hide-scoring",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "rubric",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Self-check criteria for `grading-method=\"self-assess\"`, one per line. Learners tick the ones they met.",
+              "attribute": "rubric",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "signals",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ score: computed(() => this.#scoreSignal.get()), complete: computed(() => this.#completeSignal.get()), }",
+              "description": "The published signals that `static signals` declares.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "defaultLabel",
+              "description": "The task's position when the author has left its label empty.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "maximumPoints",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "showRequiredWarning",
+              "parameters": [
+                {
+                  "name": "show",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "showScore",
+              "parameters": [
+                {
+                  "name": "score",
+                  "type": {
+                    "text": "number | undefined"
+                  }
+                },
+                {
+                  "name": "submitted",
+                  "default": "score !== undefined"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "resetFeedback",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "revealTask",
+              "description": "Shows the task to a learner who has to answer it: brings it into view and focuses it.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "inheritedFrom": {
+                "name": "MathElement",
+                "module": "src/components/localization.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "kind",
+              "type": {
+                "text": "\"arithmetic\" | \"linear-equation\""
+              },
+              "default": "\"arithmetic\"",
+              "description": "`arithmetic` (default) or `linear-equation`.",
+              "fieldName": "kind"
+            },
+            {
+              "name": "operations",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"add\"",
+              "description": "The operations, space-separated: `add`, `subtract`, `multiply`, `divide`. Default `add`.",
+              "fieldName": "operations"
+            },
+            {
+              "name": "equation-type",
+              "type": {
+                "text": "\"basic\" | \"intermediate\" | \"advanced\""
+              },
+              "default": "\"basic\"",
+              "description": "For linear equations: `basic` (default), `intermediate` or `advanced`.",
+              "fieldName": "equationType"
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The smallest number in the problems (for division and equations: of the factors and solutions).",
+              "fieldName": "min"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "default": "20",
+              "description": "The largest number in the problems (for `divide`: of the divisor and the quotient).",
+              "fieldName": "max"
+            },
+            {
+              "name": "count",
+              "type": {
+                "text": "number"
+              },
+              "default": "10",
+              "description": "How many problems, 1 to 50.",
+              "fieldName": "count"
+            },
+            {
+              "name": "seed",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "The seed of the problems: the same seed and settings give the same problems.",
+              "fieldName": "seed"
+            },
+            {
+              "name": "answer-input",
+              "type": {
+                "text": "\"number\" | \"formula\""
+              },
+              "default": "\"number\"",
+              "description": "`number` (default) or `formula` (a formula field, such as for `x = 5/3`).",
+              "fieldName": "answerInput"
+            },
+            {
+              "name": "allow-negative",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Subtraction may give negative results.",
+              "fieldName": "allowNegative"
+            },
+            {
+              "name": "fractions",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Linear equations may have fractions as solutions.",
+              "fieldName": "fractions"
+            },
+            {
+              "name": "new-on-retry",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Try again gives a new set of problems instead of the same one.",
+              "fieldName": "newOnRetry"
+            },
+            {
+              "name": "grading-method",
+              "type": {
+                "text": "\"partial\" | \"pass-fail\" | \"self-assess\" | \"ungraded\""
+              },
+              "default": "\"partial\"",
+              "description": "`partial` (default; credit per problem), `pass-fail`, `self-assess` or `ungraded`.",
+              "fieldName": "gradingMethod"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The label of the task in its top row. Without it, the label is the task's position in its group (`#1`, `#2`, ...).",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "name": "points",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The maximum score for this task, a number above 0. Partial credit is a share of it.",
+              "fieldName": "points",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "name": "hide-scoring",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the points of this task in its header and result; learners still see whether the answer is correct.",
+              "fieldName": "hideScoring",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "name": "rubric",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Self-check criteria for `grading-method=\"self-assess\"`, one per line. Learners tick the ones they met.",
+              "fieldName": "rubric",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "MathTask",
+            "module": "/src/components/math-task"
+          },
+          "tagName": "webwriter-arithmetic",
+          "customElement": true,
+          "events": [
+            {
+              "name": "optionschange",
+              "type": {
+                "text": "Event"
+              },
+              "inheritedFrom": {
+                "name": "MathElement",
+                "module": "src/components/localization.ts"
+              }
+            }
+          ],
+          "signals": [
+            {
+              "name": "score",
+              "shape": "number",
+              "description": "Share of the points reached, 0 to 1; 0 until submitted and when ungraded."
+            },
+            {
+              "name": "complete",
+              "shape": "boolean",
+              "description": "Whether the task was submitted."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "WebwriterArithmetic",
+          "declaration": {
+            "name": "WebwriterArithmetic",
+            "module": "src/widgets/webwriter-arithmetic.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "webwriter-arithmetic",
+          "declaration": {
+            "name": "WebwriterArithmetic",
+            "module": "src/widgets/webwriter-arithmetic.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/widgets/webwriter-coordinate-plane.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "graphsOf",
+          "return": {
+            "type": {
+              "text": "GraphItem[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "unknown"
+              }
+            }
+          ],
+          "description": "Graphs as authored: strings such as `x^2 - 1` or `f(x) = x^2 - 1`, or objects `{\"expression\", \"label\"}`."
+        },
+        {
+          "kind": "function",
+          "name": "parametersOf",
+          "return": {
+            "type": {
+              "text": "Record<string, Parameter>"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "unknown"
+              }
+            }
+          ],
+          "description": "Sliders as authored: `{\"a\": {\"min\": -5, \"max\": 5, \"step\": 0.5, \"value\": 1}}`."
+        },
+        {
+          "kind": "class",
+          "description": "A coordinate plane. As a task, learners plot points (`mode=\"plot\"`), read the coordinates of marked points\n(`read`), place a line (`line`) or a parabola (`parabola`) by dragging two points, set sliders until a graph\nmatches (`sliders`), or sketch a graph that is checked for its key features (`sketch`). With `mode=\"display\"`\nit is a figure of graphs and points, not a task.",
+          "name": "WebwriterCoordinatePlane",
+          "members": [
+            {
+              "kind": "field",
+              "name": "mode",
+              "type": {
+                "text": "\"display\" | \"plot\" | \"read\" | \"line\" | \"parabola\" | \"sliders\" | \"sketch\""
+              },
+              "default": "\"plot\"",
+              "description": "The activity: `plot` (default), `read`, `line`, `parabola`, `sliders`, `sketch`, or `display` for a figure.",
+              "attribute": "mode",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "gradingMethod",
+              "type": {
+                "text": "string"
+              },
+              "description": "`partial` (default; credit per point, coordinate, slider or feature), `pass-fail`, `self-assess` or `ungraded`.",
+              "default": "\"partial\"",
+              "attribute": "grading-method",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "xMin",
+              "type": {
+                "text": "number"
+              },
+              "default": "-5",
+              "description": "The smallest x value shown.",
+              "attribute": "x-min",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "xMax",
+              "type": {
+                "text": "number"
+              },
+              "default": "5",
+              "description": "The largest x value shown.",
+              "attribute": "x-max",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "yMin",
+              "type": {
+                "text": "number"
+              },
+              "default": "-5",
+              "description": "The smallest y value shown.",
+              "attribute": "y-min",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "yMax",
+              "type": {
+                "text": "number"
+              },
+              "default": "5",
+              "description": "The largest y value shown.",
+              "attribute": "y-max",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "xStep",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The distance of grid lines and ticks on the x-axis.",
+              "attribute": "x-step",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "yStep",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The distance of the grid lines and labels on the y-axis.",
+              "attribute": "y-step",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "xLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"x\"",
+              "description": "The label of the x-axis.",
+              "attribute": "x-label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "yLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"y\"",
+              "description": "The label of the y-axis.",
+              "attribute": "y-label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "snap",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "Points that learners drag move in steps of this size; 0 moves freely.",
+              "attribute": "snap",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "functions",
+              "type": {
+                "text": "unknown"
+              },
+              "description": "Graphs shown in every mode, as a JSON array of expressions in x (`[\"x^2\", \"f(x) = 2x+1\"]`) or of\n`{\"expression\", \"label\"}`. In `sliders` mode, the first graph uses the sliders' parameters.",
+              "attribute": "functions",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "marks",
+              "type": {
+                "text": "unknown"
+              },
+              "description": "Points shown, as JSON `[{\"x\": 1, \"y\": 2, \"label\": \"A\"}]`. In `read` mode, learners type the coordinates of the labelled ones.",
+              "attribute": "marks",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "parameters",
+              "type": {
+                "text": "unknown"
+              },
+              "description": "The sliders of `sliders` mode, as JSON `{\"a\": {\"min\": -5, \"max\": 5, \"step\": 0.5, \"value\": 1}}`.",
+              "attribute": "parameters",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "solution",
+              "type": {
+                "text": "unknown"
+              },
+              "default": "\"\"",
+              "description": "The correct answer, obfuscated: in `plot` mode the points as JSON (`[{\"x\": 1, \"y\": 2}]`); in `line`,\n`parabola` and `sketch` the graph as an expression in x (`2x-1`, `y = (x-1)^2 - 4`, `x = 3` for a vertical\nline); in `sliders` the parameter values as JSON (`{\"a\": 2, \"b\": -1}`). `read` mode needs none.",
+              "attribute": "solution",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "features",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"zeros y-intercept extrema\"",
+              "description": "Features that a sketch has to show, space-separated: `zeros`, `y-intercept`, `extrema`, `monotonicity`.",
+              "attribute": "features",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "tolerance",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "How far a point, coordinate, slider or feature may be off. Without it: half the snap or slider step, 0.5 for sketches.",
+              "attribute": "tolerance",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Whether learners have answered enough to check. The Task Results widget asks before it grades.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkAnswer",
+              "parameters": [
+                {
+                  "name": "detailedFeedback",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "reset",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Clears the answer, as Try again and the Task Results widget's reset do.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The label of the task in its top row. Without it, the label is the task's position in its group (`#1`, `#2`, ...).",
+              "attribute": "label",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "points",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The maximum score for this task, a number above 0. Partial credit is a share of it.",
+              "attribute": "points",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hideScoring",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the points of this task in its header and result; learners still see whether the answer is correct.",
+              "attribute": "hide-scoring",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "rubric",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Self-check criteria for `grading-method=\"self-assess\"`, one per line. Learners tick the ones they met.",
+              "attribute": "rubric",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "signals",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ score: computed(() => this.#scoreSignal.get()), complete: computed(() => this.#completeSignal.get()), }",
+              "description": "The published signals that `static signals` declares.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "defaultLabel",
+              "description": "The task's position when the author has left its label empty.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "maximumPoints",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "showRequiredWarning",
+              "parameters": [
+                {
+                  "name": "show",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "showScore",
+              "parameters": [
+                {
+                  "name": "score",
+                  "type": {
+                    "text": "number | undefined"
+                  }
+                },
+                {
+                  "name": "submitted",
+                  "default": "score !== undefined"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "resetFeedback",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "revealTask",
+              "description": "Shows the task to a learner who has to answer it: brings it into view and focuses it.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "inheritedFrom": {
+                "name": "MathElement",
+                "module": "src/components/localization.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "mode",
+              "type": {
+                "text": "\"display\" | \"plot\" | \"read\" | \"line\" | \"parabola\" | \"sliders\" | \"sketch\""
+              },
+              "default": "\"plot\"",
+              "description": "The activity: `plot` (default), `read`, `line`, `parabola`, `sliders`, `sketch`, or `display` for a figure.",
+              "fieldName": "mode"
+            },
+            {
+              "name": "grading-method",
+              "type": {
+                "text": "\"partial\" | \"pass-fail\" | \"self-assess\" | \"ungraded\""
+              },
+              "default": "\"partial\"",
+              "description": "`partial` (default; credit per point, coordinate, slider or feature), `pass-fail`, `self-assess` or `ungraded`.",
+              "fieldName": "gradingMethod"
+            },
+            {
+              "name": "x-min",
+              "type": {
+                "text": "number"
+              },
+              "default": "-5",
+              "description": "The smallest x value shown.",
+              "fieldName": "xMin"
+            },
+            {
+              "name": "x-max",
+              "type": {
+                "text": "number"
+              },
+              "default": "5",
+              "description": "The largest x value shown.",
+              "fieldName": "xMax"
+            },
+            {
+              "name": "y-min",
+              "type": {
+                "text": "number"
+              },
+              "default": "-5",
+              "description": "The smallest y value shown.",
+              "fieldName": "yMin"
+            },
+            {
+              "name": "y-max",
+              "type": {
+                "text": "number"
+              },
+              "default": "5",
+              "description": "The largest y value shown.",
+              "fieldName": "yMax"
+            },
+            {
+              "name": "x-step",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The distance of grid lines and ticks on the x-axis.",
+              "fieldName": "xStep"
+            },
+            {
+              "name": "y-step",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The distance of the grid lines and labels on the y-axis.",
+              "fieldName": "yStep"
+            },
+            {
+              "name": "x-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"x\"",
+              "description": "The label of the x-axis.",
+              "fieldName": "xLabel"
+            },
+            {
+              "name": "y-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"y\"",
+              "description": "The label of the y-axis.",
+              "fieldName": "yLabel"
+            },
+            {
+              "name": "snap",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "Points that learners drag move in steps of this size; 0 moves freely.",
+              "fieldName": "snap"
+            },
+            {
+              "name": "functions",
+              "type": {
+                "text": "unknown"
+              },
+              "description": "Graphs shown in every mode, as a JSON array of expressions in x (`[\"x^2\", \"f(x) = 2x+1\"]`) or of\n`{\"expression\", \"label\"}`. In `sliders` mode, the first graph uses the sliders' parameters.",
+              "fieldName": "functions"
+            },
+            {
+              "name": "marks",
+              "type": {
+                "text": "unknown"
+              },
+              "description": "Points shown, as JSON `[{\"x\": 1, \"y\": 2, \"label\": \"A\"}]`. In `read` mode, learners type the coordinates of the labelled ones.",
+              "fieldName": "marks"
+            },
+            {
+              "name": "parameters",
+              "type": {
+                "text": "unknown"
+              },
+              "description": "The sliders of `sliders` mode, as JSON `{\"a\": {\"min\": -5, \"max\": 5, \"step\": 0.5, \"value\": 1}}`.",
+              "fieldName": "parameters"
+            },
+            {
+              "name": "solution",
+              "type": {
+                "text": "unknown"
+              },
+              "default": "\"\"",
+              "description": "The correct answer, obfuscated: in `plot` mode the points as JSON (`[{\"x\": 1, \"y\": 2}]`); in `line`,\n`parabola` and `sketch` the graph as an expression in x (`2x-1`, `y = (x-1)^2 - 4`, `x = 3` for a vertical\nline); in `sliders` the parameter values as JSON (`{\"a\": 2, \"b\": -1}`). `read` mode needs none.",
+              "fieldName": "solution"
+            },
+            {
+              "name": "features",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"zeros y-intercept extrema\"",
+              "description": "Features that a sketch has to show, space-separated: `zeros`, `y-intercept`, `extrema`, `monotonicity`.",
+              "fieldName": "features"
+            },
+            {
+              "name": "tolerance",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "How far a point, coordinate, slider or feature may be off. Without it: half the snap or slider step, 0.5 for sketches.",
+              "fieldName": "tolerance"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The label of the task in its top row. Without it, the label is the task's position in its group (`#1`, `#2`, ...).",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "name": "points",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The maximum score for this task, a number above 0. Partial credit is a share of it.",
+              "fieldName": "points",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "name": "hide-scoring",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the points of this task in its header and result; learners still see whether the answer is correct.",
+              "fieldName": "hideScoring",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "name": "rubric",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Self-check criteria for `grading-method=\"self-assess\"`, one per line. Learners tick the ones they met.",
+              "fieldName": "rubric",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "MathTask",
+            "module": "/src/components/math-task"
+          },
+          "tagName": "webwriter-coordinate-plane",
+          "customElement": true,
+          "events": [
+            {
+              "name": "optionschange",
+              "type": {
+                "text": "Event"
+              },
+              "inheritedFrom": {
+                "name": "MathElement",
+                "module": "src/components/localization.ts"
+              }
+            }
+          ],
+          "signals": [
+            {
+              "name": "score",
+              "shape": "number",
+              "description": "Share of the points reached, 0 to 1; 0 until submitted and when ungraded."
+            },
+            {
+              "name": "complete",
+              "shape": "boolean",
+              "description": "Whether the task was submitted."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "graphsOf",
+          "declaration": {
+            "name": "graphsOf",
+            "module": "src/widgets/webwriter-coordinate-plane.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "parametersOf",
+          "declaration": {
+            "name": "parametersOf",
+            "module": "src/widgets/webwriter-coordinate-plane.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WebwriterCoordinatePlane",
+          "declaration": {
+            "name": "WebwriterCoordinatePlane",
+            "module": "src/widgets/webwriter-coordinate-plane.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "webwriter-coordinate-plane",
+          "declaration": {
+            "name": "WebwriterCoordinatePlane",
+            "module": "src/widgets/webwriter-coordinate-plane.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/widgets/webwriter-formula.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "domainOf",
+          "return": {
+            "type": {
+              "text": "Record<string, [number, number]> | undefined"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "unknown"
+              }
+            }
+          ],
+          "description": "Variable ranges for sampling, such as `{\"x\": [0, 5]}`, read from the `domain` attribute."
+        },
+        {
+          "kind": "class",
+          "description": "A formula answer: learners type an expression, an equation, a number or a list in a formula field. The answer\nis right when it is equivalent to `solution`: `2(x+1)` answers `2x+2`, `2x=8` answers `x=4`, and `4` answers\n`x=4`. With `unit`, learners give a unit too, and any unit that converts to it counts.",
+          "name": "WebwriterFormula",
+          "members": [
+            {
+              "kind": "field",
+              "name": "scopedElements",
+              "type": {
+                "text": "object"
+              },
+              "static": true,
+              "default": "{ \"math-input\": MathInput }"
+            },
+            {
+              "kind": "field",
+              "name": "gradingMethod",
+              "type": {
+                "text": "string"
+              },
+              "description": "`equivalent` (the default), `self-assess` or `ungraded`.",
+              "default": "\"equivalent\"",
+              "attribute": "grading-method",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "solution",
+              "type": {
+                "text": "unknown"
+              },
+              "default": "\"\"",
+              "description": "The correct answer in LaTeX or plain text (`2x+2`, `\\frac{1}{2}`, `y=2x-1`, `x<3`, `2; -2` for a list, `3\\,\\mathrm{m/s}`).\nObfuscated in the document; plain text is accepted and obfuscated when an author opens the document.",
+              "attribute": "solution",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "tolerance",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "Allowed deviation of a value: a number, or a percentage with `tolerance-mode=\"relative\"`.",
+              "attribute": "tolerance",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "toleranceMode",
+              "type": {
+                "text": "\"absolute\" | \"relative\""
+              },
+              "default": "\"absolute\"",
+              "description": "`absolute` (default): `tolerance` is a value; `relative`: a percentage of the solution.",
+              "attribute": "tolerance-mode",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "unit",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The unit of the solution, such as `m/s`. Learners type a unit in a field of its own unless `unit-given`.",
+              "attribute": "unit",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "unitGiven",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows `unit` after the field; learners type only the value in that unit.",
+              "attribute": "unit-given",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "strictUnit",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Accepts only `unit` itself, not other units that convert to it (such as `km/h` for `m/s`).",
+              "attribute": "strict-unit",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "ordered",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "List answers have to be in the order of the solution.",
+              "attribute": "ordered",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "domain",
+              "type": {
+                "text": "unknown"
+              },
+              "description": "Ranges of variables for the equivalence check, as JSON such as `{\"x\": [0.5, 5]}`; otherwise -2 to 2.",
+              "attribute": "domain",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "prefix",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "LaTeX shown before the field, such as `x =` or `f'(x) =`.",
+              "attribute": "prefix",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Whether learners have answered enough to check. The Task Results widget asks before it grades.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkAnswer",
+              "parameters": [
+                {
+                  "name": "detailedFeedback",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "reset",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Clears the answer, as Try again and the Task Results widget's reset do.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The label of the task in its top row. Without it, the label is the task's position in its group (`#1`, `#2`, ...).",
+              "attribute": "label",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "points",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The maximum score for this task, a number above 0. Partial credit is a share of it.",
+              "attribute": "points",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hideScoring",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the points of this task in its header and result; learners still see whether the answer is correct.",
+              "attribute": "hide-scoring",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "rubric",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Self-check criteria for `grading-method=\"self-assess\"`, one per line. Learners tick the ones they met.",
+              "attribute": "rubric",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "signals",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ score: computed(() => this.#scoreSignal.get()), complete: computed(() => this.#completeSignal.get()), }",
+              "description": "The published signals that `static signals` declares.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "defaultLabel",
+              "description": "The task's position when the author has left its label empty.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "maximumPoints",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "showRequiredWarning",
+              "parameters": [
+                {
+                  "name": "show",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "showScore",
+              "parameters": [
+                {
+                  "name": "score",
+                  "type": {
+                    "text": "number | undefined"
+                  }
+                },
+                {
+                  "name": "submitted",
+                  "default": "score !== undefined"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "resetFeedback",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "revealTask",
+              "description": "Shows the task to a learner who has to answer it: brings it into view and focuses it.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "inheritedFrom": {
+                "name": "MathElement",
+                "module": "src/components/localization.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "grading-method",
+              "type": {
+                "text": "\"equivalent\" | \"self-assess\" | \"ungraded\""
+              },
+              "default": "\"equivalent\"",
+              "description": "`equivalent` (the default), `self-assess` or `ungraded`.",
+              "fieldName": "gradingMethod"
+            },
+            {
+              "name": "solution",
+              "type": {
+                "text": "unknown"
+              },
+              "default": "\"\"",
+              "description": "The correct answer in LaTeX or plain text (`2x+2`, `\\frac{1}{2}`, `y=2x-1`, `x<3`, `2; -2` for a list, `3\\,\\mathrm{m/s}`).\nObfuscated in the document; plain text is accepted and obfuscated when an author opens the document.",
+              "fieldName": "solution"
+            },
+            {
+              "name": "tolerance",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "Allowed deviation of a value: a number, or a percentage with `tolerance-mode=\"relative\"`.",
+              "fieldName": "tolerance"
+            },
+            {
+              "name": "tolerance-mode",
+              "type": {
+                "text": "\"absolute\" | \"relative\""
+              },
+              "default": "\"absolute\"",
+              "description": "`absolute` (default): `tolerance` is a value; `relative`: a percentage of the solution.",
+              "fieldName": "toleranceMode"
+            },
+            {
+              "name": "unit",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The unit of the solution, such as `m/s`. Learners type a unit in a field of its own unless `unit-given`.",
+              "fieldName": "unit"
+            },
+            {
+              "name": "unit-given",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows `unit` after the field; learners type only the value in that unit.",
+              "fieldName": "unitGiven"
+            },
+            {
+              "name": "strict-unit",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Accepts only `unit` itself, not other units that convert to it (such as `km/h` for `m/s`).",
+              "fieldName": "strictUnit"
+            },
+            {
+              "name": "ordered",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "List answers have to be in the order of the solution.",
+              "fieldName": "ordered"
+            },
+            {
+              "name": "domain",
+              "type": {
+                "text": "unknown"
+              },
+              "description": "Ranges of variables for the equivalence check, as JSON such as `{\"x\": [0.5, 5]}`; otherwise -2 to 2.",
+              "fieldName": "domain"
+            },
+            {
+              "name": "prefix",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "LaTeX shown before the field, such as `x =` or `f'(x) =`.",
+              "fieldName": "prefix"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The label of the task in its top row. Without it, the label is the task's position in its group (`#1`, `#2`, ...).",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "name": "points",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The maximum score for this task, a number above 0. Partial credit is a share of it.",
+              "fieldName": "points",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "name": "hide-scoring",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the points of this task in its header and result; learners still see whether the answer is correct.",
+              "fieldName": "hideScoring",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "name": "rubric",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Self-check criteria for `grading-method=\"self-assess\"`, one per line. Learners tick the ones they met.",
+              "fieldName": "rubric",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "MathTask",
+            "module": "/src/components/math-task"
+          },
+          "tagName": "webwriter-formula",
+          "customElement": true,
+          "events": [
+            {
+              "name": "optionschange",
+              "type": {
+                "text": "Event"
+              },
+              "inheritedFrom": {
+                "name": "MathElement",
+                "module": "src/components/localization.ts"
+              }
+            }
+          ],
+          "signals": [
+            {
+              "name": "score",
+              "shape": "number",
+              "description": "Share of the points reached, 0 to 1; 0 until submitted and when ungraded."
+            },
+            {
+              "name": "complete",
+              "shape": "boolean",
+              "description": "Whether the task was submitted."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "domainOf",
+          "declaration": {
+            "name": "domainOf",
+            "module": "src/widgets/webwriter-formula.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WebwriterFormula",
+          "declaration": {
+            "name": "WebwriterFormula",
+            "module": "src/widgets/webwriter-formula.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "webwriter-formula",
+          "declaration": {
+            "name": "WebwriterFormula",
+            "module": "src/widgets/webwriter-formula.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/widgets/webwriter-hundred-chart.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A hundred chart (1 to 100 in rows of ten, or any start and size). Learners mark numbers, such as all multiples\nof 3 (`mode=\"mark\"`), or fill in hidden numbers (`fill`). With `mode=\"display\"` it is a figure with marked numbers.",
+          "name": "WebwriterHundredChart",
+          "members": [
+            {
+              "kind": "field",
+              "name": "mode",
+              "type": {
+                "text": "\"mark\" | \"fill\" | \"display\""
+              },
+              "default": "\"mark\"",
+              "description": "`mark` (default), `fill`, or `display` for a figure.",
+              "attribute": "mode",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "gradingMethod",
+              "type": {
+                "text": "string"
+              },
+              "description": "`partial` (default; wrong marks cancel right ones), `pass-fail`, `self-assess` or `ungraded`.",
+              "default": "\"partial\"",
+              "attribute": "grading-method",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "start",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The first number of the chart.",
+              "attribute": "start",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "number"
+              },
+              "default": "100",
+              "description": "How many numbers the chart shows (at most 400).",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "perRow",
+              "type": {
+                "text": "number"
+              },
+              "default": "10",
+              "description": "How many numbers stand in a row.",
+              "attribute": "per-row",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "marked",
+              "type": {
+                "text": "unknown"
+              },
+              "description": "Numbers shown highlighted, as JSON: `[5, 10, 15]`.",
+              "attribute": "marked",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "missing",
+              "type": {
+                "text": "unknown"
+              },
+              "description": "Numbers that learners fill in (`fill` mode), as JSON: `[23, 47, 68]`.",
+              "attribute": "missing",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "solution",
+              "type": {
+                "text": "unknown"
+              },
+              "default": "\"\"",
+              "description": "The numbers to mark in `mark` mode, as JSON (`[3, 6, 9]`), obfuscated.",
+              "attribute": "solution",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Whether learners have answered enough to check. The Task Results widget asks before it grades.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkAnswer",
+              "parameters": [
+                {
+                  "name": "detailedFeedback",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "reset",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Clears the answer, as Try again and the Task Results widget's reset do.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The label of the task in its top row. Without it, the label is the task's position in its group (`#1`, `#2`, ...).",
+              "attribute": "label",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "points",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The maximum score for this task, a number above 0. Partial credit is a share of it.",
+              "attribute": "points",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hideScoring",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the points of this task in its header and result; learners still see whether the answer is correct.",
+              "attribute": "hide-scoring",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "rubric",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Self-check criteria for `grading-method=\"self-assess\"`, one per line. Learners tick the ones they met.",
+              "attribute": "rubric",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "signals",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ score: computed(() => this.#scoreSignal.get()), complete: computed(() => this.#completeSignal.get()), }",
+              "description": "The published signals that `static signals` declares.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "defaultLabel",
+              "description": "The task's position when the author has left its label empty.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "maximumPoints",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "showRequiredWarning",
+              "parameters": [
+                {
+                  "name": "show",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "showScore",
+              "parameters": [
+                {
+                  "name": "score",
+                  "type": {
+                    "text": "number | undefined"
+                  }
+                },
+                {
+                  "name": "submitted",
+                  "default": "score !== undefined"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "resetFeedback",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "revealTask",
+              "description": "Shows the task to a learner who has to answer it: brings it into view and focuses it.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "inheritedFrom": {
+                "name": "MathElement",
+                "module": "src/components/localization.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "mode",
+              "type": {
+                "text": "\"mark\" | \"fill\" | \"display\""
+              },
+              "default": "\"mark\"",
+              "description": "`mark` (default), `fill`, or `display` for a figure.",
+              "fieldName": "mode"
+            },
+            {
+              "name": "grading-method",
+              "type": {
+                "text": "\"partial\" | \"pass-fail\" | \"self-assess\" | \"ungraded\""
+              },
+              "default": "\"partial\"",
+              "description": "`partial` (default; wrong marks cancel right ones), `pass-fail`, `self-assess` or `ungraded`.",
+              "fieldName": "gradingMethod"
+            },
+            {
+              "name": "start",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The first number of the chart.",
+              "fieldName": "start"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "number"
+              },
+              "default": "100",
+              "description": "How many numbers the chart shows (at most 400).",
+              "fieldName": "size"
+            },
+            {
+              "name": "per-row",
+              "type": {
+                "text": "number"
+              },
+              "default": "10",
+              "description": "How many numbers stand in a row.",
+              "fieldName": "perRow"
+            },
+            {
+              "name": "marked",
+              "type": {
+                "text": "unknown"
+              },
+              "description": "Numbers shown highlighted, as JSON: `[5, 10, 15]`.",
+              "fieldName": "marked"
+            },
+            {
+              "name": "missing",
+              "type": {
+                "text": "unknown"
+              },
+              "description": "Numbers that learners fill in (`fill` mode), as JSON: `[23, 47, 68]`.",
+              "fieldName": "missing"
+            },
+            {
+              "name": "solution",
+              "type": {
+                "text": "unknown"
+              },
+              "default": "\"\"",
+              "description": "The numbers to mark in `mark` mode, as JSON (`[3, 6, 9]`), obfuscated.",
+              "fieldName": "solution"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The label of the task in its top row. Without it, the label is the task's position in its group (`#1`, `#2`, ...).",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "name": "points",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The maximum score for this task, a number above 0. Partial credit is a share of it.",
+              "fieldName": "points",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "name": "hide-scoring",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the points of this task in its header and result; learners still see whether the answer is correct.",
+              "fieldName": "hideScoring",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "name": "rubric",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Self-check criteria for `grading-method=\"self-assess\"`, one per line. Learners tick the ones they met.",
+              "fieldName": "rubric",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "MathTask",
+            "module": "/src/components/math-task"
+          },
+          "tagName": "webwriter-hundred-chart",
+          "customElement": true,
+          "events": [
+            {
+              "name": "optionschange",
+              "type": {
+                "text": "Event"
+              },
+              "inheritedFrom": {
+                "name": "MathElement",
+                "module": "src/components/localization.ts"
+              }
+            }
+          ],
+          "signals": [
+            {
+              "name": "score",
+              "shape": "number",
+              "description": "Share of the points reached, 0 to 1; 0 until submitted and when ungraded."
+            },
+            {
+              "name": "complete",
+              "shape": "boolean",
+              "description": "Whether the task was submitted."
+            }
+          ]
+        },
+        {
+          "kind": "variable",
+          "name": "solution"
+        },
+        {
+          "kind": "variable",
+          "name": "fifth"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "WebwriterHundredChart",
+          "declaration": {
+            "name": "WebwriterHundredChart",
+            "module": "src/widgets/webwriter-hundred-chart.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "webwriter-hundred-chart",
+          "declaration": {
+            "name": "WebwriterHundredChart",
+            "module": "src/widgets/webwriter-hundred-chart.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/widgets/webwriter-math-blank.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "An answer blank in the statement or a step of a `webwriter-math-problem`: a formula (`type=\"formula\"`, the\ndefault), a number, a choice from a list, or a short text. The problem checks it with its other blanks.",
+          "name": "WebwriterMathBlank",
+          "members": [
+            {
+              "kind": "field",
+              "name": "scopedElements",
+              "type": {
+                "text": "object"
+              },
+              "static": true,
+              "default": "{ \"math-input\": MathInput }"
+            },
+            {
+              "kind": "field",
+              "name": "options",
+              "type": {
+                "text": "object"
+              },
+              "static": true,
+              "default": "{ type: { type: \"select\" as const, label: (widget: Msg) => widget.msg(\"Answer type\"), options: [ { value: \"formula\", label: (widget: Msg) => widget.msg(\"Formula\") }, { value: \"number\", label: (widget: Msg) => widget.msg(\"Number\") }, { value: \"choice\", label: (widget: Msg) => widget.msg(\"Choice\") }, { value: \"text\", label: (widget: Msg) => widget.msg(\"Text\") }, ], }, tolerance: { type: Number, min: 0, label: (widget: Msg) => widget.msg(\"Tolerance (±)\") }, toleranceMode: { type: \"select\" as const, label: (widget: Msg) => widget.msg(\"Tolerance type\"), options: [ { value: \"absolute\", label: (widget: Msg) => widget.msg(\"Absolute (± value)\") }, { value: \"relative\", label: (widget: Msg) => widget.msg(\"Relative (± %)\") }, ], }, unit: { type: \"string\" as const, label: (widget: Msg) => widget.msg(\"Unit\") }, width: { type: Number, min: 2, max: 40, label: (widget: Msg) => widget.msg(\"Width (characters)\") }, label: { type: \"string\" as const, label: (widget: Msg) => widget.msg(\"Name for screen readers\") }, unitGiven: { type: Boolean, label: (widget: Msg) => widget.msg(\"Show the unit instead of asking for it\") }, strictUnit: { type: Boolean, label: (widget: Msg) => widget.msg(\"Only this exact unit\") }, ordered: { type: Boolean, label: (widget: Msg) => widget.msg(\"Lists in this order\") }, }"
+            },
+            {
+              "kind": "field",
+              "name": "options",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "type": {
+                "text": "\"formula\" | \"number\" | \"choice\" | \"text\""
+              },
+              "default": "\"formula\"",
+              "description": "`formula` (default), `number`, `choice` or `text`.",
+              "attribute": "type",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "solution",
+              "type": {
+                "text": "unknown"
+              },
+              "default": "\"\"",
+              "description": "The correct answer, obfuscated: a formula in LaTeX or plain text, a number, the text of the correct choice,\nor the correct text (several texts as a JSON array of strings).",
+              "attribute": "solution",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "choices",
+              "type": {
+                "text": "unknown"
+              },
+              "description": "The options of `type=\"choice\"`, as a JSON array of strings in the order shown: `[\"even\", \"odd\", \"neither\"]`.",
+              "attribute": "choices",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "tolerance",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "Allowed deviation of a value: a number, or a percentage with `tolerance-mode=\"relative\"`.",
+              "attribute": "tolerance",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "toleranceMode",
+              "type": {
+                "text": "\"absolute\" | \"relative\""
+              },
+              "default": "\"absolute\"",
+              "description": "`absolute` (default) or `relative` (`tolerance` in percent).",
+              "attribute": "tolerance-mode",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "unit",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The unit of the solution, such as `m/s`. Learners type a unit unless `unit-given`.",
+              "attribute": "unit",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "unitGiven",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows `unit` after the field; learners type only the value in that unit.",
+              "attribute": "unit-given",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "strictUnit",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Accepts only `unit` itself, not other units that convert to it.",
+              "attribute": "strict-unit",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "ordered",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "List answers have to be in the order of the solution.",
+              "attribute": "ordered",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "domain",
+              "type": {
+                "text": "unknown"
+              },
+              "description": "Ranges of variables for the equivalence check, as JSON such as `{\"x\": [0.5, 5]}`.",
+              "attribute": "domain",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "width",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "The width of the field in characters.",
+              "attribute": "width",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The accessible name of the field, such as `x-coordinate of the vertex`.",
+              "attribute": "label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "choiceList",
+              "type": {
+                "text": "string[]"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "filled",
+              "description": "Whether learners have answered.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "ready",
+              "description": "Whether the blank can be checked: its formula checker has loaded.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "evaluate",
+              "return": {
+                "type": {
+                  "text": "FormulaVerdict"
+                }
+              },
+              "description": "Checks the answer against the solution."
+            },
+            {
+              "kind": "method",
+              "name": "clear"
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "inheritedFrom": {
+                "name": "MathElement",
+                "module": "src/components/localization.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "blank-input",
+              "type": {
+                "text": "Event"
+              }
+            },
+            {
+              "name": "optionschange",
+              "type": {
+                "text": "Event"
+              },
+              "inheritedFrom": {
+                "name": "MathElement",
+                "module": "src/components/localization.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "type",
+              "type": {
+                "text": "\"formula\" | \"number\" | \"choice\" | \"text\""
+              },
+              "default": "\"formula\"",
+              "description": "`formula` (default), `number`, `choice` or `text`.",
+              "fieldName": "type"
+            },
+            {
+              "name": "solution",
+              "type": {
+                "text": "unknown"
+              },
+              "default": "\"\"",
+              "description": "The correct answer, obfuscated: a formula in LaTeX or plain text, a number, the text of the correct choice,\nor the correct text (several texts as a JSON array of strings).",
+              "fieldName": "solution"
+            },
+            {
+              "name": "choices",
+              "type": {
+                "text": "unknown"
+              },
+              "description": "The options of `type=\"choice\"`, as a JSON array of strings in the order shown: `[\"even\", \"odd\", \"neither\"]`.",
+              "fieldName": "choices"
+            },
+            {
+              "name": "tolerance",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "Allowed deviation of a value: a number, or a percentage with `tolerance-mode=\"relative\"`.",
+              "fieldName": "tolerance"
+            },
+            {
+              "name": "tolerance-mode",
+              "type": {
+                "text": "\"absolute\" | \"relative\""
+              },
+              "default": "\"absolute\"",
+              "description": "`absolute` (default) or `relative` (`tolerance` in percent).",
+              "fieldName": "toleranceMode"
+            },
+            {
+              "name": "unit",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The unit of the solution, such as `m/s`. Learners type a unit unless `unit-given`.",
+              "fieldName": "unit"
+            },
+            {
+              "name": "unit-given",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows `unit` after the field; learners type only the value in that unit.",
+              "fieldName": "unitGiven"
+            },
+            {
+              "name": "strict-unit",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Accepts only `unit` itself, not other units that convert to it.",
+              "fieldName": "strictUnit"
+            },
+            {
+              "name": "ordered",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "List answers have to be in the order of the solution.",
+              "fieldName": "ordered"
+            },
+            {
+              "name": "domain",
+              "type": {
+                "text": "unknown"
+              },
+              "description": "Ranges of variables for the equivalence check, as JSON such as `{\"x\": [0.5, 5]}`.",
+              "fieldName": "domain"
+            },
+            {
+              "name": "width",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "The width of the field in characters.",
+              "fieldName": "width"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The accessible name of the field, such as `x-coordinate of the vertex`.",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "MathElement",
+            "module": "/src/components/localization"
+          },
+          "tagName": "webwriter-math-blank",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "WebwriterMathBlank",
+          "declaration": {
+            "name": "WebwriterMathBlank",
+            "module": "src/widgets/webwriter-math-blank.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "webwriter-math-blank",
+          "declaration": {
+            "name": "WebwriterMathBlank",
+            "module": "src/widgets/webwriter-math-blank.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/widgets/webwriter-math-problem.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A problem with answer blanks, hints and a worked solution, as in WeBWorK: a statement (paragraphs, formulas,\nfigures) with any number of `webwriter-math-blank` elements for formulas, numbers or choices, followed by\n`webwriter-math-step` elements. Steps are revealed one at a time (`steps=\"stepwise\"`), after submitting\n(`after-submit`), or are open from the start (`open`). Steps with blanks make a faded worked example.",
+          "name": "WebwriterMathProblem",
+          "members": [
+            {
+              "kind": "field",
+              "name": "actions",
+              "type": {
+                "text": "object"
+              },
+              "static": true,
+              "default": "{ addStep: { label: (widget: Msg) => widget.msg(\"Add step\") }, addBlank: { label: (widget: Msg) => widget.msg(\"Add blank\") }, }"
+            },
+            {
+              "kind": "field",
+              "name": "gradingMethod",
+              "type": {
+                "text": "string"
+              },
+              "description": "`partial` (default; credit per blank), `pass-fail`, `self-assess` or `ungraded`. Without blanks, the problem is not graded.",
+              "default": "\"partial\"",
+              "attribute": "grading-method",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "steps",
+              "type": {
+                "text": "\"stepwise\" | \"after-submit\" | \"open\""
+              },
+              "default": "\"stepwise\"",
+              "description": "How learners see the steps: `stepwise` (default, one at a time), `after-submit` (hints one at a time, the solution after submitting) or `open`.",
+              "attribute": "steps",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "blanks",
+              "type": {
+                "text": "WebwriterMathBlank[]"
+              },
+              "description": "The blanks of the statement and the steps, in document order.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "stepElements",
+              "type": {
+                "text": "WebwriterMathStep[]"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Whether learners have answered enough to check. The Task Results widget asks before it grades.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkAnswer",
+              "parameters": [
+                {
+                  "name": "detailedFeedback",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "reset",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Clears the answer, as Try again and the Task Results widget's reset do.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "addStep",
+              "description": "Adds a solution step at the end, for authors."
+            },
+            {
+              "kind": "method",
+              "name": "addBlank",
+              "description": "Adds a blank at the end of the statement, for authors."
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The label of the task in its top row. Without it, the label is the task's position in its group (`#1`, `#2`, ...).",
+              "attribute": "label",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "points",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The maximum score for this task, a number above 0. Partial credit is a share of it.",
+              "attribute": "points",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hideScoring",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the points of this task in its header and result; learners still see whether the answer is correct.",
+              "attribute": "hide-scoring",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "rubric",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Self-check criteria for `grading-method=\"self-assess\"`, one per line. Learners tick the ones they met.",
+              "attribute": "rubric",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "signals",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ score: computed(() => this.#scoreSignal.get()), complete: computed(() => this.#completeSignal.get()), }",
+              "description": "The published signals that `static signals` declares.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "defaultLabel",
+              "description": "The task's position when the author has left its label empty.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "maximumPoints",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "showRequiredWarning",
+              "parameters": [
+                {
+                  "name": "show",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "showScore",
+              "parameters": [
+                {
+                  "name": "score",
+                  "type": {
+                    "text": "number | undefined"
+                  }
+                },
+                {
+                  "name": "submitted",
+                  "default": "score !== undefined"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "resetFeedback",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "revealTask",
+              "description": "Shows the task to a learner who has to answer it: brings it into view and focuses it.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "inheritedFrom": {
+                "name": "MathElement",
+                "module": "src/components/localization.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "grading-method",
+              "type": {
+                "text": "\"partial\" | \"pass-fail\" | \"self-assess\" | \"ungraded\""
+              },
+              "default": "\"partial\"",
+              "description": "`partial` (default; credit per blank), `pass-fail`, `self-assess` or `ungraded`. Without blanks, the problem is not graded.",
+              "fieldName": "gradingMethod"
+            },
+            {
+              "name": "steps",
+              "type": {
+                "text": "\"stepwise\" | \"after-submit\" | \"open\""
+              },
+              "default": "\"stepwise\"",
+              "description": "How learners see the steps: `stepwise` (default, one at a time), `after-submit` (hints one at a time, the solution after submitting) or `open`.",
+              "fieldName": "steps"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The label of the task in its top row. Without it, the label is the task's position in its group (`#1`, `#2`, ...).",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "name": "points",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The maximum score for this task, a number above 0. Partial credit is a share of it.",
+              "fieldName": "points",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "name": "hide-scoring",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the points of this task in its header and result; learners still see whether the answer is correct.",
+              "fieldName": "hideScoring",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "name": "rubric",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Self-check criteria for `grading-method=\"self-assess\"`, one per line. Learners tick the ones they met.",
+              "fieldName": "rubric",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "MathTask",
+            "module": "/src/components/math-task"
+          },
+          "tagName": "webwriter-math-problem",
+          "customElement": true,
+          "events": [
+            {
+              "name": "optionschange",
+              "type": {
+                "text": "Event"
+              },
+              "inheritedFrom": {
+                "name": "MathElement",
+                "module": "src/components/localization.ts"
+              }
+            }
+          ],
+          "signals": [
+            {
+              "name": "score",
+              "shape": "number",
+              "description": "Share of the points reached, 0 to 1; 0 until submitted and when ungraded."
+            },
+            {
+              "name": "complete",
+              "shape": "boolean",
+              "description": "Whether the task was submitted."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "WebwriterMathProblem",
+          "declaration": {
+            "name": "WebwriterMathProblem",
+            "module": "src/widgets/webwriter-math-problem.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "webwriter-math-problem",
+          "declaration": {
+            "name": "WebwriterMathProblem",
+            "module": "src/widgets/webwriter-math-problem.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/widgets/webwriter-math-step.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A step of the worked solution of a `webwriter-math-problem` (`kind=\"solution\"`, the default), or a hint\n(`kind=\"hint\"`). The problem reveals its steps one at a time. A step with blanks is a faded worked example:\nlearners complete it.",
+          "name": "WebwriterMathStep",
+          "members": [
+            {
+              "kind": "field",
+              "name": "options",
+              "type": {
+                "text": "object"
+              },
+              "static": true,
+              "default": "{ kind: { type: \"select\" as const, label: (widget: Msg) => widget.msg(\"Step type\"), options: [ { value: \"solution\", label: (widget: Msg) => widget.msg(\"Solution step\") }, { value: \"hint\", label: (widget: Msg) => widget.msg(\"Hint\") }, ], }, }"
+            },
+            {
+              "kind": "field",
+              "name": "kind",
+              "type": {
+                "text": "\"solution\" | \"hint\""
+              },
+              "default": "\"solution\"",
+              "description": "`solution` (default) or `hint`.",
+              "attribute": "kind",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "inheritedFrom": {
+                "name": "MathElement",
+                "module": "src/components/localization.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "kind",
+              "type": {
+                "text": "\"solution\" | \"hint\""
+              },
+              "default": "\"solution\"",
+              "description": "`solution` (default) or `hint`.",
+              "fieldName": "kind"
+            }
+          ],
+          "superclass": {
+            "name": "MathElement",
+            "module": "/src/components/localization"
+          },
+          "tagName": "webwriter-math-step",
+          "customElement": true,
+          "events": [
+            {
+              "name": "optionschange",
+              "type": {
+                "text": "Event"
+              },
+              "inheritedFrom": {
+                "name": "MathElement",
+                "module": "src/components/localization.ts"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "WebwriterMathStep",
+          "declaration": {
+            "name": "WebwriterMathStep",
+            "module": "src/widgets/webwriter-math-step.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "webwriter-math-step",
+          "declaration": {
+            "name": "WebwriterMathStep",
+            "module": "src/widgets/webwriter-math-step.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/widgets/webwriter-number-line.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "marksOf",
+          "return": {
+            "type": {
+              "text": "Mark[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "unknown"
+              }
+            }
+          ],
+          "description": "Marks as authored: numbers, or `{\"value\", \"label\"}`."
+        },
+        {
+          "kind": "function",
+          "name": "jumpsOf",
+          "return": {
+            "type": {
+              "text": "Jump[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "value",
+              "type": {
+                "text": "unknown"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "description": "A number line with any range and ticks. Learners place numbers on it (`mode=\"place\"`), read the values of\nmarked points (`read`), or draw jumps from number to number (`jumps`), such as 3 + 4 + 2 as jumps from 3 to 7\nto 9. With `mode=\"display\"` it is a figure, not a task.",
+          "name": "WebwriterNumberLine",
+          "members": [
+            {
+              "kind": "field",
+              "name": "mode",
+              "type": {
+                "text": "\"place\" | \"read\" | \"jumps\" | \"display\""
+              },
+              "default": "\"place\"",
+              "description": "`place` (default), `read`, `jumps`, or `display` for a figure.",
+              "attribute": "mode",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "gradingMethod",
+              "type": {
+                "text": "string"
+              },
+              "description": "`partial` (default; credit per number or jump), `pass-fail`, `self-assess` or `ungraded`.",
+              "default": "\"partial\"",
+              "attribute": "grading-method",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "The number at the start of the line.",
+              "attribute": "min",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "default": "10",
+              "description": "The number at the end of the line.",
+              "attribute": "max",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "step",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The distance of ticks.",
+              "attribute": "step",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "labelStep",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "The distance of labelled ticks; without it, as many as fit.",
+              "attribute": "label-step",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "snap",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Learners' points move in steps of this size; without it, the tick step. 0 moves freely.",
+              "attribute": "snap",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "tolerance",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "How far a number may be off; without it, half the snap step (0 in `read` mode).",
+              "attribute": "tolerance",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "labelFormat",
+              "type": {
+                "text": "\"decimal\" | \"fraction\""
+              },
+              "default": "\"decimal\"",
+              "description": "`decimal` (default) or `fraction` labels, such as 1/4 instead of 0.25.",
+              "attribute": "label-format",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "marks",
+              "type": {
+                "text": "unknown"
+              },
+              "description": "Marked numbers, as JSON: numbers or `{\"value\", \"label\"}`. In `read` mode, learners type the values of the labelled ones.",
+              "attribute": "marks",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "jumps",
+              "type": {
+                "text": "unknown"
+              },
+              "description": "Jumps shown, as JSON `[{\"from\": 3, \"to\": 7, \"label\": \"+4\"}]`.",
+              "attribute": "jumps",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "solution",
+              "type": {
+                "text": "unknown"
+              },
+              "default": "\"\"",
+              "description": "The correct answer, obfuscated: in `place` mode the numbers to place, as JSON (`[0.75]`, or\n`[{\"value\": 0.75, \"label\": \"3/4\"}]` to show learners a labelled point for each); in `jumps` mode the\nnumbers that the jumps go through, starting point first (`[3, 7, 9]`). `read` mode needs none.",
+              "attribute": "solution",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Whether learners have answered enough to check. The Task Results widget asks before it grades.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkAnswer",
+              "parameters": [
+                {
+                  "name": "detailedFeedback",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "reset",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Clears the answer, as Try again and the Task Results widget's reset do.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The label of the task in its top row. Without it, the label is the task's position in its group (`#1`, `#2`, ...).",
+              "attribute": "label",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "points",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The maximum score for this task, a number above 0. Partial credit is a share of it.",
+              "attribute": "points",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hideScoring",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the points of this task in its header and result; learners still see whether the answer is correct.",
+              "attribute": "hide-scoring",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "rubric",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Self-check criteria for `grading-method=\"self-assess\"`, one per line. Learners tick the ones they met.",
+              "attribute": "rubric",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "signals",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ score: computed(() => this.#scoreSignal.get()), complete: computed(() => this.#completeSignal.get()), }",
+              "description": "The published signals that `static signals` declares.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "defaultLabel",
+              "description": "The task's position when the author has left its label empty.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "maximumPoints",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "showRequiredWarning",
+              "parameters": [
+                {
+                  "name": "show",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "showScore",
+              "parameters": [
+                {
+                  "name": "score",
+                  "type": {
+                    "text": "number | undefined"
+                  }
+                },
+                {
+                  "name": "submitted",
+                  "default": "score !== undefined"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "resetFeedback",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "revealTask",
+              "description": "Shows the task to a learner who has to answer it: brings it into view and focuses it.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "inheritedFrom": {
+                "name": "MathElement",
+                "module": "src/components/localization.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "mode",
+              "type": {
+                "text": "\"place\" | \"read\" | \"jumps\" | \"display\""
+              },
+              "default": "\"place\"",
+              "description": "`place` (default), `read`, `jumps`, or `display` for a figure.",
+              "fieldName": "mode"
+            },
+            {
+              "name": "grading-method",
+              "type": {
+                "text": "\"partial\" | \"pass-fail\" | \"self-assess\" | \"ungraded\""
+              },
+              "default": "\"partial\"",
+              "description": "`partial` (default; credit per number or jump), `pass-fail`, `self-assess` or `ungraded`.",
+              "fieldName": "gradingMethod"
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "The number at the start of the line.",
+              "fieldName": "min"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "default": "10",
+              "description": "The number at the end of the line.",
+              "fieldName": "max"
+            },
+            {
+              "name": "step",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The distance of ticks.",
+              "fieldName": "step"
+            },
+            {
+              "name": "label-step",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "The distance of labelled ticks; without it, as many as fit.",
+              "fieldName": "labelStep"
+            },
+            {
+              "name": "snap",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Learners' points move in steps of this size; without it, the tick step. 0 moves freely.",
+              "fieldName": "snap"
+            },
+            {
+              "name": "tolerance",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "How far a number may be off; without it, half the snap step (0 in `read` mode).",
+              "fieldName": "tolerance"
+            },
+            {
+              "name": "label-format",
+              "type": {
+                "text": "\"decimal\" | \"fraction\""
+              },
+              "default": "\"decimal\"",
+              "description": "`decimal` (default) or `fraction` labels, such as 1/4 instead of 0.25.",
+              "fieldName": "labelFormat"
+            },
+            {
+              "name": "marks",
+              "type": {
+                "text": "unknown"
+              },
+              "description": "Marked numbers, as JSON: numbers or `{\"value\", \"label\"}`. In `read` mode, learners type the values of the labelled ones.",
+              "fieldName": "marks"
+            },
+            {
+              "name": "jumps",
+              "type": {
+                "text": "unknown"
+              },
+              "description": "Jumps shown, as JSON `[{\"from\": 3, \"to\": 7, \"label\": \"+4\"}]`.",
+              "fieldName": "jumps"
+            },
+            {
+              "name": "solution",
+              "type": {
+                "text": "unknown"
+              },
+              "default": "\"\"",
+              "description": "The correct answer, obfuscated: in `place` mode the numbers to place, as JSON (`[0.75]`, or\n`[{\"value\": 0.75, \"label\": \"3/4\"}]` to show learners a labelled point for each); in `jumps` mode the\nnumbers that the jumps go through, starting point first (`[3, 7, 9]`). `read` mode needs none.",
+              "fieldName": "solution"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The label of the task in its top row. Without it, the label is the task's position in its group (`#1`, `#2`, ...).",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "name": "points",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The maximum score for this task, a number above 0. Partial credit is a share of it.",
+              "fieldName": "points",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "name": "hide-scoring",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the points of this task in its header and result; learners still see whether the answer is correct.",
+              "fieldName": "hideScoring",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "name": "rubric",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Self-check criteria for `grading-method=\"self-assess\"`, one per line. Learners tick the ones they met.",
+              "fieldName": "rubric",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "MathTask",
+            "module": "/src/components/math-task"
+          },
+          "tagName": "webwriter-number-line",
+          "customElement": true,
+          "events": [
+            {
+              "name": "optionschange",
+              "type": {
+                "text": "Event"
+              },
+              "inheritedFrom": {
+                "name": "MathElement",
+                "module": "src/components/localization.ts"
+              }
+            }
+          ],
+          "signals": [
+            {
+              "name": "score",
+              "shape": "number",
+              "description": "Share of the points reached, 0 to 1; 0 until submitted and when ungraded."
+            },
+            {
+              "name": "complete",
+              "shape": "boolean",
+              "description": "Whether the task was submitted."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "marksOf",
+          "declaration": {
+            "name": "marksOf",
+            "module": "src/widgets/webwriter-number-line.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "jumpsOf",
+          "declaration": {
+            "name": "jumpsOf",
+            "module": "src/widgets/webwriter-number-line.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WebwriterNumberLine",
+          "declaration": {
+            "name": "WebwriterNumberLine",
+            "module": "src/widgets/webwriter-number-line.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "webwriter-number-line",
+          "declaration": {
+            "name": "WebwriterNumberLine",
+            "module": "src/widgets/webwriter-number-line.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/widgets/webwriter-place-value.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "carriesOf",
+          "return": {
+            "type": {
+              "text": "number[]"
+            }
+          },
+          "parameters": [
+            {
+              "name": "operands",
+              "type": {
+                "text": "number[]"
+              }
+            },
+            {
+              "name": "subtract",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "length",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "description": "The carries of written addition (or borrows of written subtraction), by column from the ones upwards."
+        },
+        {
+          "kind": "class",
+          "description": "A place-value chart with thousands, hundreds, tens and ones (up to millions). Learners show a number with\ncounters, bundling ten counters into one of the next column and unbundling one into ten (`mode=\"build\"`), or\nwork out a written addition or subtraction digit by digit with its carries (`add`, `subtract`). With\n`mode=\"display\"` it shows counters as a figure.",
+          "name": "WebwriterPlaceValue",
+          "members": [
+            {
+              "kind": "field",
+              "name": "mode",
+              "type": {
+                "text": "\"build\" | \"add\" | \"subtract\" | \"display\""
+              },
+              "default": "\"build\"",
+              "description": "`build` (default), `add`, `subtract`, or `display` for a figure.",
+              "attribute": "mode",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "gradingMethod",
+              "type": {
+                "text": "string"
+              },
+              "description": "`partial` (default; credit per digit and carry), `pass-fail`, `self-assess` or `ungraded`. In `build` mode, the number is right or wrong.",
+              "default": "\"partial\"",
+              "attribute": "grading-method",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "columns",
+              "type": {
+                "text": "number"
+              },
+              "default": "4",
+              "description": "The number of columns, from the ones up to the millions (1 to 7, default 4: thousands to ones). Written calculations add columns as their numbers need.",
+              "attribute": "columns",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "solution",
+              "type": {
+                "text": "unknown"
+              },
+              "default": "\"\"",
+              "description": "The number to show in `build` mode, obfuscated.",
+              "attribute": "solution",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "start",
+              "type": {
+                "text": "unknown"
+              },
+              "description": "The counters at the start, as JSON, from the highest column to the ones: `[1, 0, 12, 3]`.",
+              "attribute": "start",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "canonical",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "In `build` mode, the number has to be shown with at most 9 counters per column (bundled).",
+              "attribute": "canonical",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "operands",
+              "type": {
+                "text": "unknown"
+              },
+              "description": "The numbers of `add` and `subtract`, as JSON: `[347, 285]`; the first minus the others in `subtract`.",
+              "attribute": "operands",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "checkCarries",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Also grades the carries (or borrows) that learners write above the result.",
+              "attribute": "check-carries",
+              "reflects": true
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Whether learners have answered enough to check. The Task Results widget asks before it grades.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkAnswer",
+              "parameters": [
+                {
+                  "name": "detailedFeedback",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "reset",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Clears the answer, as Try again and the Task Results widget's reset do.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The label of the task in its top row. Without it, the label is the task's position in its group (`#1`, `#2`, ...).",
+              "attribute": "label",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "points",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The maximum score for this task, a number above 0. Partial credit is a share of it.",
+              "attribute": "points",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hideScoring",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the points of this task in its header and result; learners still see whether the answer is correct.",
+              "attribute": "hide-scoring",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "rubric",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Self-check criteria for `grading-method=\"self-assess\"`, one per line. Learners tick the ones they met.",
+              "attribute": "rubric",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "signals",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ score: computed(() => this.#scoreSignal.get()), complete: computed(() => this.#completeSignal.get()), }",
+              "description": "The published signals that `static signals` declares.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "defaultLabel",
+              "description": "The task's position when the author has left its label empty.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "maximumPoints",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "showRequiredWarning",
+              "parameters": [
+                {
+                  "name": "show",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "showScore",
+              "parameters": [
+                {
+                  "name": "score",
+                  "type": {
+                    "text": "number | undefined"
+                  }
+                },
+                {
+                  "name": "submitted",
+                  "default": "score !== undefined"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "resetFeedback",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "revealTask",
+              "description": "Shows the task to a learner who has to answer it: brings it into view and focuses it.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "inheritedFrom": {
+                "name": "MathElement",
+                "module": "src/components/localization.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "mode",
+              "type": {
+                "text": "\"build\" | \"add\" | \"subtract\" | \"display\""
+              },
+              "default": "\"build\"",
+              "description": "`build` (default), `add`, `subtract`, or `display` for a figure.",
+              "fieldName": "mode"
+            },
+            {
+              "name": "grading-method",
+              "type": {
+                "text": "\"partial\" | \"pass-fail\" | \"self-assess\" | \"ungraded\""
+              },
+              "default": "\"partial\"",
+              "description": "`partial` (default; credit per digit and carry), `pass-fail`, `self-assess` or `ungraded`. In `build` mode, the number is right or wrong.",
+              "fieldName": "gradingMethod"
+            },
+            {
+              "name": "columns",
+              "type": {
+                "text": "number"
+              },
+              "default": "4",
+              "description": "The number of columns, from the ones up to the millions (1 to 7, default 4: thousands to ones). Written calculations add columns as their numbers need.",
+              "fieldName": "columns"
+            },
+            {
+              "name": "solution",
+              "type": {
+                "text": "unknown"
+              },
+              "default": "\"\"",
+              "description": "The number to show in `build` mode, obfuscated.",
+              "fieldName": "solution"
+            },
+            {
+              "name": "start",
+              "type": {
+                "text": "unknown"
+              },
+              "description": "The counters at the start, as JSON, from the highest column to the ones: `[1, 0, 12, 3]`.",
+              "fieldName": "start"
+            },
+            {
+              "name": "canonical",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "In `build` mode, the number has to be shown with at most 9 counters per column (bundled).",
+              "fieldName": "canonical"
+            },
+            {
+              "name": "operands",
+              "type": {
+                "text": "unknown"
+              },
+              "description": "The numbers of `add` and `subtract`, as JSON: `[347, 285]`; the first minus the others in `subtract`.",
+              "fieldName": "operands"
+            },
+            {
+              "name": "check-carries",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Also grades the carries (or borrows) that learners write above the result.",
+              "fieldName": "checkCarries"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The label of the task in its top row. Without it, the label is the task's position in its group (`#1`, `#2`, ...).",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "name": "points",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The maximum score for this task, a number above 0. Partial credit is a share of it.",
+              "fieldName": "points",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "name": "hide-scoring",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the points of this task in its header and result; learners still see whether the answer is correct.",
+              "fieldName": "hideScoring",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "name": "rubric",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Self-check criteria for `grading-method=\"self-assess\"`, one per line. Learners tick the ones they met.",
+              "fieldName": "rubric",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "MathTask",
+            "module": "/src/components/math-task"
+          },
+          "tagName": "webwriter-place-value",
+          "customElement": true,
+          "events": [
+            {
+              "name": "optionschange",
+              "type": {
+                "text": "Event"
+              },
+              "inheritedFrom": {
+                "name": "MathElement",
+                "module": "src/components/localization.ts"
+              }
+            }
+          ],
+          "signals": [
+            {
+              "name": "score",
+              "shape": "number",
+              "description": "Share of the points reached, 0 to 1; 0 until submitted and when ungraded."
+            },
+            {
+              "name": "complete",
+              "shape": "boolean",
+              "description": "Whether the task was submitted."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "carriesOf",
+          "declaration": {
+            "name": "carriesOf",
+            "module": "src/widgets/webwriter-place-value.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "WebwriterPlaceValue",
+          "declaration": {
+            "name": "WebwriterPlaceValue",
+            "module": "src/widgets/webwriter-place-value.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "webwriter-place-value",
+          "declaration": {
+            "name": "WebwriterPlaceValue",
+            "module": "src/widgets/webwriter-place-value.ts"
+          }
+        }
+      ]
+    }
+  ]
+}

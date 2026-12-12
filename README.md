@@ -1,0 +1,586 @@
+<!-- webwriter:metadata:start -->
+# Maths tasks (`@webwriter/math-problem@0.1.0`)
+[License: MIT](LICENSE) · Version 0.1.0 · `npm install @webwriter/math-problem`
+
+Maths tasks for quizzes: formula answers checked for equivalence, coordinate planes and function graphs, number lines, place-value charts, hundred charts, generated arithmetic practice and problems with blanks and worked solutions.
+<!-- webwriter:metadata:end -->
+
+<!-- webwriter:manual:start -->
+Maths tasks for worksheets, quizzes and self-tests. They work like the tasks of `@webwriter/tasks` and with its `<webwriter-quiz-results>`, `<webwriter-quiz-hint>` and `<webwriter-quiz-feedback>`, so load that package too. Each task is a complete card that goes directly into the document. A task checks itself, unless the document has a `<webwriter-quiz-results>`, which submits and scores the tasks before it as one quiz. Each task publishes the signals `score` (0 to 1) and `complete`. Buttons and helper texts follow the `lang` of the task or document: write only the prompt and content in the learners' language. In German, a comma between digits is a decimal comma, so learners separate list items with `;`.
+
+## Which widget to use
+
+- An expression, equation, inequality, number or list, checked for equivalence, optionally with a unit: `<webwriter-formula>`.
+- Points, lines, parabolas, sliders or a sketched graph in a coordinate plane: `<webwriter-coordinate-plane>`. With `mode="display"`, it is a figure of function graphs and points, not a task.
+- Placing or reading numbers and drawing jumps on a number line: `<webwriter-number-line>`.
+- Showing a number with counters, bundling, and written addition or subtraction with carries: `<webwriter-place-value>`.
+- Marking numbers or filling in missing numbers on a hundred chart: `<webwriter-hundred-chart>`.
+- A set of generated problems (+, −, ×, ÷, or linear equations) from a seed: `<webwriter-arithmetic>`.
+- A statement with several answer blanks, hints and a worked solution, as in a WeBWorK problem, or a faded worked example: `<webwriter-math-problem>` with `<webwriter-math-blank>` and `<webwriter-math-step>`.
+
+## Markup
+
+Every task has the frame of `@webwriter/tasks`, in this order: an optional `<webwriter-quiz-hint slot="hint">` (each paragraph is one hint step that learners reveal one at a time), then `<p slot="prompt">`, then the answer content, then an optional `<webwriter-quiz-feedback slot="feedback">`. Only `<webwriter-math-problem>` has answer content in the document: block content with `<webwriter-math-blank>` elements inline, then its `<webwriter-math-step>` elements, each with block content and optionally blanks of its own.
+
+Write formulas in LaTeX (`\frac{1}{2}x^2`) or plain text (`1/2*x^2`, `sqrt(x)`, `x<=3`); lists with `;` (`2; -2`); units such as `m/s`, `km/h`, `cm²` or `J/(kg*K)`. Write `solution` and the other answer attributes in plain text or plain JSON, in single quotes (`solution='[{"x":2,"y":3}]'`). The widgets obfuscate solutions with the format of `@webwriter/tasks` when an author opens the document, so a plain solution in imported markup is fine. Every task takes `self-assess`, where learners tick the criteria of `rubric` after submitting, and `ungraded` as its `grading-method`.
+
+## How answers are checked
+
+- Formulas are equivalent when they agree at random sample points of their variables (from -2 to 2, or `domain`). Equations and inequalities are equivalent when one is a positive multiple of the other (`2x=8` and `x=4`); a value answers an equation for one variable (`4` answers `x=4`). With `tolerance`, values may deviate by that amount (or percentage with `tolerance-mode="relative"`).
+- Units convert: `10.8 km/h` answers `3 m/s` unless `strict-unit`.
+- A sketched graph is compared by the features in `features` (zeros, y-intercept, extrema, monotonicity) within `tolerance`, not point by point.
+- `<webwriter-arithmetic>` makes the same problems for the same `seed`. Formula answers count only when they are the number itself, not a sum that gives it.
+
+## Limits
+
+- Positions that learners read or fill in (marked points, number-line marks, missing numbers of a hundred chart) are visible in the markup.
+- Equivalence by sampling can be fooled by answers that differ only outside the sampled range: set `domain` for functions such as `\ln x` or `\sqrt{x}`.
+- Graphs are expressions in `x`; parametric curves, implicit equations and inequalities as regions are not plotted.
+<!-- webwriter:manual:end -->
+
+<!-- webwriter:reference:start -->
+## Usage
+Each widget is a custom element with a script. From a CDN:
+
+```html
+<script type="module" src="https://cdn.jsdelivr.net/npm/@webwriter/math-problem/dist/widgets/webwriter-formula.js"></script>
+<webwriter-formula></webwriter-formula>
+```
+
+With a bundler, run `npm install @webwriter/math-problem` and import `@webwriter/math-problem/widgets/webwriter-formula.js`.
+
+## `WebwriterFormula` (`<webwriter-formula>`)
+
+A formula answer: learners type an expression, an equation, a number or a list in a formula field. The answer
+is right when it is equivalent to `solution`: `2(x+1)` answers `2x+2`, `2x=8` answers `x=4`, and `4` answers
+`x=4`. With `unit`, learners give a unit too, and any unit that converts to it counts.
+
+| Name (Attribute Name) | Type | Description | Default |
+| :-- | :-- | :-- | :-- |
+| `gradingMethod` (`grading-method`) | `"equivalent" \| "self-assess" \| "ungraded"` | `equivalent` (the default), `self-assess` or `ungraded`. | `"equivalent"` |
+| `solution` | `unknown` | The correct answer in LaTeX or plain text (`2x+2`, `\frac{1}{2}`, `y=2x-1`, `x<3`, `2; -2` for a list, `3\,\mathrm{m/s}`). Obfuscated in the document; plain text is accepted and obfuscated when an author opens the document. | `""` |
+| `tolerance` | `number` | Allowed deviation of a value: a number, or a percentage with `tolerance-mode="relative"`. | `0` |
+| `toleranceMode` (`tolerance-mode`) | `"absolute" \| "relative"` | `absolute` (default): `tolerance` is a value; `relative`: a percentage of the solution. | `"absolute"` |
+| `unit` | `string` | The unit of the solution, such as `m/s`. Learners type a unit in a field of its own unless `unit-given`. | `""` |
+| `unitGiven` (`unit-given`) | `boolean` | Shows `unit` after the field; learners type only the value in that unit. | `false` |
+| `strictUnit` (`strict-unit`) | `boolean` | Accepts only `unit` itself, not other units that convert to it (such as `km/h` for `m/s`). | `false` |
+| `ordered` | `boolean` | List answers have to be in the order of the solution. | `false` |
+| `domain` | `unknown` | Ranges of variables for the equivalence check, as JSON such as `{"x": [0.5, 5]}`; otherwise -2 to 2. | - |
+| `prefix` | `string` | LaTeX shown before the field, such as `x =` or `f'(x) =`. | `""` |
+
+**Shared attributes:** `label`, `points`, `hide-scoring`, `rubric` (see Shared attributes).
+
+**Signals:**
+- `score` (number): Share of the points reached, 0 to 1; 0 until submitted and when ungraded.
+- `complete` (boolean): Whether the task was submitted.
+
+**Properties:**
+- `signals`: The published signals that `static signals` declares.
+- `defaultLabel`: The task's position when the author has left its label empty.
+
+**Events:** `optionschange`
+
+**Methods:**
+- `checkValidity()`: Whether learners have answered enough to check. The Task Results widget asks before it grades.
+- `reset()`: Clears the answer, as Try again and the Task Results widget's reset do.
+- `revealTask()`: Shows the task to a learner who has to answer it: brings it into view and focuses it.
+
+**Other methods:** `checkAnswer(detailedFeedback)`, `showRequiredWarning(show)`, `showScore(score, submitted)`, `resetFeedback()`
+
+**Editing config:** `isolating: true` · `uninsertable: true` · `split: line` · `content: webwriter-quiz-hint? p webwriter-quiz-feedback?` · `resize: inline` · `label: Formula answer`
+
+## `WebwriterMathProblem` (`<webwriter-math-problem>`)
+
+A problem with answer blanks, hints and a worked solution, as in WeBWorK: a statement (paragraphs, formulas,
+figures) with any number of `webwriter-math-blank` elements for formulas, numbers or choices, followed by
+`webwriter-math-step` elements. Steps are revealed one at a time (`steps="stepwise"`), after submitting
+(`after-submit`), or are open from the start (`open`). Steps with blanks make a faded worked example.
+
+| Name (Attribute Name) | Type | Description | Default |
+| :-- | :-- | :-- | :-- |
+| `gradingMethod` (`grading-method`) | `"partial" \| "pass-fail" \| "self-assess" \| "ungraded"` | `partial` (default; credit per blank), `pass-fail`, `self-assess` or `ungraded`. Without blanks, the problem is not graded. | `"partial"` |
+| `steps` | `"stepwise" \| "after-submit" \| "open"` | How learners see the steps: `stepwise` (default, one at a time), `after-submit` (hints one at a time, the solution after submitting) or `open`. | `"stepwise"` |
+
+**Shared attributes:** `label`, `points`, `hide-scoring`, `rubric` (see Shared attributes).
+
+**Signals:**
+- `score` (number): Share of the points reached, 0 to 1; 0 until submitted and when ungraded.
+- `complete` (boolean): Whether the task was submitted.
+
+**Properties:**
+- `blanks`: The blanks of the statement and the steps, in document order.
+- `signals`: The published signals that `static signals` declares.
+- `defaultLabel`: The task's position when the author has left its label empty.
+
+**Events:** `optionschange`
+
+**Methods:**
+- `checkValidity()`: Whether learners have answered enough to check. The Task Results widget asks before it grades.
+- `reset()`: Clears the answer, as Try again and the Task Results widget's reset do.
+- `addStep()`: Adds a solution step at the end, for authors.
+- `addBlank()`: Adds a blank at the end of the statement, for authors.
+- `revealTask()`: Shows the task to a learner who has to answer it: brings it into view and focuses it.
+
+**Other methods:** `checkAnswer(detailedFeedback)`, `showRequiredWarning(show)`, `showScore(score, submitted)`, `resetFeedback()`
+
+**Editing config:** `isolating: true` · `uninsertable: true` · `split: line` · `content: webwriter-quiz-hint? p flow* webwriter-math-step* webwriter-quiz-feedback?` · `resize: inline` · `label: Problem with steps` · `excludedDescendants: webwriter-math-problem, webwriter-formula, webwriter-arithmetic, webwriter-quiz-results, webwriter-choice, webwriter-true-false, webwriter-order, webwriter-text, webwriter-gap, webwriter-numeric, webwriter-mark, webwriter-pairing, webwriter-categorize, webwriter-speech, webwriter-dictation, webwriter-image, webwriter-image-placements, webwriter-drawing`
+
+## `WebwriterMathBlank` (`<webwriter-math-blank>`)
+
+An answer blank in the statement or a step of a `webwriter-math-problem`: a formula (`type="formula"`, the
+default), a number, a choice from a list, or a short text. The problem checks it with its other blanks.
+
+| Name (Attribute Name) | Type | Description | Default |
+| :-- | :-- | :-- | :-- |
+| `type` | `"formula" \| "number" \| "choice" \| "text"` | `formula` (default), `number`, `choice` or `text`. | `"formula"` |
+| `solution` | `unknown` | The correct answer, obfuscated: a formula in LaTeX or plain text, a number, the text of the correct choice, or the correct text (several texts as a JSON array of strings). | `""` |
+| `choices` | `unknown` | The options of `type="choice"`, as a JSON array of strings in the order shown: `["even", "odd", "neither"]`. | - |
+| `tolerance` | `number` | Allowed deviation of a value: a number, or a percentage with `tolerance-mode="relative"`. | `0` |
+| `toleranceMode` (`tolerance-mode`) | `"absolute" \| "relative"` | `absolute` (default) or `relative` (`tolerance` in percent). | `"absolute"` |
+| `unit` | `string` | The unit of the solution, such as `m/s`. Learners type a unit unless `unit-given`. | `""` |
+| `unitGiven` (`unit-given`) | `boolean` | Shows `unit` after the field; learners type only the value in that unit. | `false` |
+| `strictUnit` (`strict-unit`) | `boolean` | Accepts only `unit` itself, not other units that convert to it. | `false` |
+| `ordered` | `boolean` | List answers have to be in the order of the solution. | `false` |
+| `domain` | `unknown` | Ranges of variables for the equivalence check, as JSON such as `{"x": [0.5, 5]}`. | - |
+| `width` | `number \| undefined` | The width of the field in characters. | - |
+| `label` | `string` | The accessible name of the field, such as `x-coordinate of the vertex`. | `""` |
+
+**Properties:**
+- `filled`: Whether learners have answered.
+- `ready`: Whether the blank can be checked: its formula checker has loaded.
+
+**Events:** `blank-input`, `optionschange`
+
+**Methods:**
+- `evaluate()`: Checks the answer against the solution.
+
+**Other methods:** `clear()`
+
+**Editing config:** `group: phrasing` · `inline: true` · `isolating: false` · `uninsertable: true` · `label: Answer blank`
+
+## `WebwriterMathStep` (`<webwriter-math-step>`)
+
+A step of the worked solution of a `webwriter-math-problem` (`kind="solution"`, the default), or a hint
+(`kind="hint"`). The problem reveals its steps one at a time. A step with blanks is a faded worked example:
+learners complete it.
+
+| Name (Attribute Name) | Type | Description | Default |
+| :-- | :-- | :-- | :-- |
+| `kind` | `"solution" \| "hint"` | `solution` (default) or `hint`. | `"solution"` |
+
+**Events:** `optionschange`
+
+**Editing config:** `content: flow+` · `isolating: true` · `split: line` · `resize: none` · `uninsertable: true` · `label: Solution step`
+
+## `WebwriterArithmetic` (`<webwriter-arithmetic>`)
+
+Generated arithmetic problems, as in H5P's Arithmetic Quiz: `count` sums, differences, products or quotients of
+numbers from `min` to `max` (`kind="arithmetic"`), or linear equations to solve for x (`kind="linear-equation"`).
+The problems come from `seed`, so the same markup always shows the same problems.
+
+| Name (Attribute Name) | Type | Description | Default |
+| :-- | :-- | :-- | :-- |
+| `kind` | `"arithmetic" \| "linear-equation"` | `arithmetic` (default) or `linear-equation`. | `"arithmetic"` |
+| `operations` | `string` | The operations, space-separated: `add`, `subtract`, `multiply`, `divide`. Default `add`. | `"add"` |
+| `equationType` (`equation-type`) | `"basic" \| "intermediate" \| "advanced"` | For linear equations: `basic` (default), `intermediate` or `advanced`. | `"basic"` |
+| `min` | `number` | The smallest number in the problems (for division and equations: of the factors and solutions). | `1` |
+| `max` | `number` | The largest number in the problems (for `divide`: of the divisor and the quotient). | `20` |
+| `count` | `number` | How many problems, 1 to 50. | `10` |
+| `seed` | `number \| undefined` | The seed of the problems: the same seed and settings give the same problems. | - |
+| `answerInput` (`answer-input`) | `"number" \| "formula"` | `number` (default) or `formula` (a formula field, such as for `x = 5/3`). | `"number"` |
+| `allowNegative` (`allow-negative`) | `boolean` | Subtraction may give negative results. | `false` |
+| `fractions` | `boolean` | Linear equations may have fractions as solutions. | `false` |
+| `newOnRetry` (`new-on-retry`) | `boolean` | Try again gives a new set of problems instead of the same one. | `false` |
+| `gradingMethod` (`grading-method`) | `"partial" \| "pass-fail" \| "self-assess" \| "ungraded"` | `partial` (default; credit per problem), `pass-fail`, `self-assess` or `ungraded`. | `"partial"` |
+
+**Shared attributes:** `label`, `points`, `hide-scoring`, `rubric` (see Shared attributes).
+
+**Signals:**
+- `score` (number): Share of the points reached, 0 to 1; 0 until submitted and when ungraded.
+- `complete` (boolean): Whether the task was submitted.
+
+**Properties:**
+- `signals`: The published signals that `static signals` declares.
+- `defaultLabel`: The task's position when the author has left its label empty.
+
+**Events:** `optionschange`
+
+**Methods:**
+- `newProblems()`: Sets a new seed: new problems in the document.
+- `checkValidity()`: Whether learners have answered enough to check. The Task Results widget asks before it grades.
+- `reset()`: Clears the answer, as Try again and the Task Results widget's reset do.
+- `revealTask()`: Shows the task to a learner who has to answer it: brings it into view and focuses it.
+
+**Other methods:** `checkAnswer(detailedFeedback)`, `showRequiredWarning(show)`, `showScore(score, submitted)`, `resetFeedback()`
+
+**Editing config:** `isolating: true` · `uninsertable: true` · `split: line` · `content: webwriter-quiz-hint? p webwriter-quiz-feedback?` · `resize: inline` · `label: Arithmetic practice`
+
+## `WebwriterCoordinatePlane` (`<webwriter-coordinate-plane>`)
+
+A coordinate plane. As a task, learners plot points (`mode="plot"`), read the coordinates of marked points
+(`read`), place a line (`line`) or a parabola (`parabola`) by dragging two points, set sliders until a graph
+matches (`sliders`), or sketch a graph that is checked for its key features (`sketch`). With `mode="display"`
+it is a figure of graphs and points, not a task.
+
+| Name (Attribute Name) | Type | Description | Default |
+| :-- | :-- | :-- | :-- |
+| `mode` | `"display" \| "plot" \| "read" \| "line" \| "parabola" \| "sliders" \| "sketch"` | The activity: `plot` (default), `read`, `line`, `parabola`, `sliders`, `sketch`, or `display` for a figure. | `"plot"` |
+| `gradingMethod` (`grading-method`) | `"partial" \| "pass-fail" \| "self-assess" \| "ungraded"` | `partial` (default; credit per point, coordinate, slider or feature), `pass-fail`, `self-assess` or `ungraded`. | `"partial"` |
+| `xMin` (`x-min`) | `number` | The smallest x value shown. | `-5` |
+| `xMax` (`x-max`) | `number` | The largest x value shown. | `5` |
+| `yMin` (`y-min`) | `number` | The smallest y value shown. | `-5` |
+| `yMax` (`y-max`) | `number` | The largest y value shown. | `5` |
+| `xStep` (`x-step`) | `number` | The distance of grid lines and ticks on the x-axis. | `1` |
+| `yStep` (`y-step`) | `number` | The distance of the grid lines and labels on the y-axis. | `1` |
+| `xLabel` (`x-label`) | `string` | The label of the x-axis. | `"x"` |
+| `yLabel` (`y-label`) | `string` | The label of the y-axis. | `"y"` |
+| `snap` | `number` | Points that learners drag move in steps of this size; 0 moves freely. | `1` |
+| `functions` | `unknown` | Graphs shown in every mode, as a JSON array of expressions in x (`["x^2", "f(x) = 2x+1"]`) or of `{"expression", "label"}`. In `sliders` mode, the first graph uses the sliders' parameters. | - |
+| `marks` | `unknown` | Points shown, as JSON `[{"x": 1, "y": 2, "label": "A"}]`. In `read` mode, learners type the coordinates of the labelled ones. | - |
+| `parameters` | `unknown` | The sliders of `sliders` mode, as JSON `{"a": {"min": -5, "max": 5, "step": 0.5, "value": 1}}`. | - |
+| `solution` | `unknown` | The correct answer, obfuscated: in `plot` mode the points as JSON (`[{"x": 1, "y": 2}]`); in `line`, `parabola` and `sketch` the graph as an expression in x (`2x-1`, `y = (x-1)^2 - 4`, `x = 3` for a vertical line); in `sliders` the parameter values as JSON (`{"a": 2, "b": -1}`). `read` mode needs none. | `""` |
+| `features` | `string` | Features that a sketch has to show, space-separated: `zeros`, `y-intercept`, `extrema`, `monotonicity`. | `"zeros y-intercept extrema"` |
+| `tolerance` | `number \| undefined` | How far a point, coordinate, slider or feature may be off. Without it: half the snap or slider step, 0.5 for sketches. | - |
+
+**Shared attributes:** `label`, `points`, `hide-scoring`, `rubric` (see Shared attributes).
+
+**Signals:**
+- `score` (number): Share of the points reached, 0 to 1; 0 until submitted and when ungraded.
+- `complete` (boolean): Whether the task was submitted.
+
+**Properties:**
+- `signals`: The published signals that `static signals` declares.
+- `defaultLabel`: The task's position when the author has left its label empty.
+
+**Events:** `optionschange`
+
+**Methods:**
+- `checkValidity()`: Whether learners have answered enough to check. The Task Results widget asks before it grades.
+- `reset()`: Clears the answer, as Try again and the Task Results widget's reset do.
+- `revealTask()`: Shows the task to a learner who has to answer it: brings it into view and focuses it.
+
+**Other methods:** `checkAnswer(detailedFeedback)`, `showRequiredWarning(show)`, `showScore(score, submitted)`, `resetFeedback()`
+
+**Editing config:** `isolating: true` · `uninsertable: true` · `split: line` · `content: webwriter-quiz-hint? p? webwriter-quiz-feedback?` · `resize: inline` · `label: Coordinate plane`
+
+## `WebwriterNumberLine` (`<webwriter-number-line>`)
+
+A number line with any range and ticks. Learners place numbers on it (`mode="place"`), read the values of
+marked points (`read`), or draw jumps from number to number (`jumps`), such as 3 + 4 + 2 as jumps from 3 to 7
+to 9. With `mode="display"` it is a figure, not a task.
+
+| Name (Attribute Name) | Type | Description | Default |
+| :-- | :-- | :-- | :-- |
+| `mode` | `"place" \| "read" \| "jumps" \| "display"` | `place` (default), `read`, `jumps`, or `display` for a figure. | `"place"` |
+| `gradingMethod` (`grading-method`) | `"partial" \| "pass-fail" \| "self-assess" \| "ungraded"` | `partial` (default; credit per number or jump), `pass-fail`, `self-assess` or `ungraded`. | `"partial"` |
+| `min` | `number` | The number at the start of the line. | `0` |
+| `max` | `number` | The number at the end of the line. | `10` |
+| `step` | `number` | The distance of ticks. | `1` |
+| `labelStep` (`label-step`) | `number \| undefined` | The distance of labelled ticks; without it, as many as fit. | - |
+| `snap` | `number \| undefined` | Learners' points move in steps of this size; without it, the tick step. 0 moves freely. | - |
+| `tolerance` | `number \| undefined` | How far a number may be off; without it, half the snap step (0 in `read` mode). | - |
+| `labelFormat` (`label-format`) | `"decimal" \| "fraction"` | `decimal` (default) or `fraction` labels, such as 1/4 instead of 0.25. | `"decimal"` |
+| `marks` | `unknown` | Marked numbers, as JSON: numbers or `{"value", "label"}`. In `read` mode, learners type the values of the labelled ones. | - |
+| `jumps` | `unknown` | Jumps shown, as JSON `[{"from": 3, "to": 7, "label": "+4"}]`. | - |
+| `solution` | `unknown` | The correct answer, obfuscated: in `place` mode the numbers to place, as JSON (`[0.75]`, or `[{"value": 0.75, "label": "3/4"}]` to show learners a labelled point for each); in `jumps` mode the numbers that the jumps go through, starting point first (`[3, 7, 9]`). `read` mode needs none. | `""` |
+
+**Shared attributes:** `label`, `points`, `hide-scoring`, `rubric` (see Shared attributes).
+
+**Signals:**
+- `score` (number): Share of the points reached, 0 to 1; 0 until submitted and when ungraded.
+- `complete` (boolean): Whether the task was submitted.
+
+**Properties:**
+- `signals`: The published signals that `static signals` declares.
+- `defaultLabel`: The task's position when the author has left its label empty.
+
+**Events:** `optionschange`
+
+**Methods:**
+- `checkValidity()`: Whether learners have answered enough to check. The Task Results widget asks before it grades.
+- `reset()`: Clears the answer, as Try again and the Task Results widget's reset do.
+- `revealTask()`: Shows the task to a learner who has to answer it: brings it into view and focuses it.
+
+**Other methods:** `checkAnswer(detailedFeedback)`, `showRequiredWarning(show)`, `showScore(score, submitted)`, `resetFeedback()`
+
+**Editing config:** `isolating: true` · `uninsertable: true` · `split: line` · `content: webwriter-quiz-hint? p? webwriter-quiz-feedback?` · `resize: inline` · `label: Number line`
+
+## `WebwriterPlaceValue` (`<webwriter-place-value>`)
+
+A place-value chart with thousands, hundreds, tens and ones (up to millions). Learners show a number with
+counters, bundling ten counters into one of the next column and unbundling one into ten (`mode="build"`), or
+work out a written addition or subtraction digit by digit with its carries (`add`, `subtract`). With
+`mode="display"` it shows counters as a figure.
+
+| Name (Attribute Name) | Type | Description | Default |
+| :-- | :-- | :-- | :-- |
+| `mode` | `"build" \| "add" \| "subtract" \| "display"` | `build` (default), `add`, `subtract`, or `display` for a figure. | `"build"` |
+| `gradingMethod` (`grading-method`) | `"partial" \| "pass-fail" \| "self-assess" \| "ungraded"` | `partial` (default; credit per digit and carry), `pass-fail`, `self-assess` or `ungraded`. In `build` mode, the number is right or wrong. | `"partial"` |
+| `columns` | `number` | The number of columns, from the ones up to the millions (1 to 7, default 4: thousands to ones). Written calculations add columns as their numbers need. | `4` |
+| `solution` | `unknown` | The number to show in `build` mode, obfuscated. | `""` |
+| `start` | `unknown` | The counters at the start, as JSON, from the highest column to the ones: `[1, 0, 12, 3]`. | - |
+| `canonical` | `boolean` | In `build` mode, the number has to be shown with at most 9 counters per column (bundled). | `false` |
+| `operands` | `unknown` | The numbers of `add` and `subtract`, as JSON: `[347, 285]`; the first minus the others in `subtract`. | - |
+| `checkCarries` (`check-carries`) | `boolean` | Also grades the carries (or borrows) that learners write above the result. | `false` |
+
+**Shared attributes:** `label`, `points`, `hide-scoring`, `rubric` (see Shared attributes).
+
+**Signals:**
+- `score` (number): Share of the points reached, 0 to 1; 0 until submitted and when ungraded.
+- `complete` (boolean): Whether the task was submitted.
+
+**Properties:**
+- `signals`: The published signals that `static signals` declares.
+- `defaultLabel`: The task's position when the author has left its label empty.
+
+**Events:** `optionschange`
+
+**Methods:**
+- `checkValidity()`: Whether learners have answered enough to check. The Task Results widget asks before it grades.
+- `reset()`: Clears the answer, as Try again and the Task Results widget's reset do.
+- `revealTask()`: Shows the task to a learner who has to answer it: brings it into view and focuses it.
+
+**Other methods:** `checkAnswer(detailedFeedback)`, `showRequiredWarning(show)`, `showScore(score, submitted)`, `resetFeedback()`
+
+**Editing config:** `isolating: true` · `uninsertable: true` · `split: line` · `content: webwriter-quiz-hint? p? webwriter-quiz-feedback?` · `resize: inline` · `label: Place-value chart`
+
+## `WebwriterHundredChart` (`<webwriter-hundred-chart>`)
+
+A hundred chart (1 to 100 in rows of ten, or any start and size). Learners mark numbers, such as all multiples
+of 3 (`mode="mark"`), or fill in hidden numbers (`fill`). With `mode="display"` it is a figure with marked numbers.
+
+| Name (Attribute Name) | Type | Description | Default |
+| :-- | :-- | :-- | :-- |
+| `mode` | `"mark" \| "fill" \| "display"` | `mark` (default), `fill`, or `display` for a figure. | `"mark"` |
+| `gradingMethod` (`grading-method`) | `"partial" \| "pass-fail" \| "self-assess" \| "ungraded"` | `partial` (default; wrong marks cancel right ones), `pass-fail`, `self-assess` or `ungraded`. | `"partial"` |
+| `start` | `number` | The first number of the chart. | `1` |
+| `size` | `number` | How many numbers the chart shows (at most 400). | `100` |
+| `perRow` (`per-row`) | `number` | How many numbers stand in a row. | `10` |
+| `marked` | `unknown` | Numbers shown highlighted, as JSON: `[5, 10, 15]`. | - |
+| `missing` | `unknown` | Numbers that learners fill in (`fill` mode), as JSON: `[23, 47, 68]`. | - |
+| `solution` | `unknown` | The numbers to mark in `mark` mode, as JSON (`[3, 6, 9]`), obfuscated. | `""` |
+
+**Shared attributes:** `label`, `points`, `hide-scoring`, `rubric` (see Shared attributes).
+
+**Signals:**
+- `score` (number): Share of the points reached, 0 to 1; 0 until submitted and when ungraded.
+- `complete` (boolean): Whether the task was submitted.
+
+**Properties:**
+- `signals`: The published signals that `static signals` declares.
+- `defaultLabel`: The task's position when the author has left its label empty.
+
+**Events:** `optionschange`
+
+**Methods:**
+- `checkValidity()`: Whether learners have answered enough to check. The Task Results widget asks before it grades.
+- `reset()`: Clears the answer, as Try again and the Task Results widget's reset do.
+- `revealTask()`: Shows the task to a learner who has to answer it: brings it into view and focuses it.
+
+**Other methods:** `checkAnswer(detailedFeedback)`, `showRequiredWarning(show)`, `showScore(score, submitted)`, `resetFeedback()`
+
+**Editing config:** `isolating: true` · `uninsertable: true` · `split: line` · `content: webwriter-quiz-hint? p? webwriter-quiz-feedback?` · `resize: inline` · `label: Hundred chart`
+
+## Shared attributes
+Shared by `<webwriter-formula>`, `<webwriter-math-problem>`, `<webwriter-arithmetic>`, `<webwriter-coordinate-plane>`, `<webwriter-number-line>`, `<webwriter-place-value>`, `<webwriter-hundred-chart>`:
+
+| Name (Attribute Name) | Type | Description | Default |
+| :-- | :-- | :-- | :-- |
+| `label` | `string` | The label of the task in its top row. Without it, the label is the task's position in its group (`#1`, `#2`, ...). | `""` |
+| `points` | `number` | The maximum score for this task, a number above 0. Partial credit is a share of it. | `1` |
+| `hideScoring` (`hide-scoring`) | `boolean` | Hides the points of this task in its header and result; learners still see whether the answer is correct. | `false` |
+| `rubric` | `string` | Self-check criteria for `grading-method="self-assess"`, one per line. Learners tick the ones they met. | `""` |
+
+## Examples
+Markup from the package's snippets: the most complete example of each widget variant, and one from each snippet. `…` marks a data URL shortened to its media type. Copy the structure and attribute encoding, then replace the content.
+
+<details>
+<summary>Formula answer: <code>&lt;webwriter-formula&gt;</code></summary>
+
+```html
+<webwriter-formula solution="2x+2" prefix="2(x+1) =">
+	<webwriter-quiz-hint slot="hint">
+		<p>Multiply each term in the brackets by 2.</p>
+		<p>2 · x = 2x and 2 · 1 = 2.</p>
+	</webwriter-quiz-hint>
+	<p slot="prompt">Multiply out the brackets.</p>
+	<webwriter-quiz-feedback slot="feedback">
+		<p>2(x + 1) = 2x + 2.</p>
+	</webwriter-quiz-feedback>
+</webwriter-formula>
+```
+
+</details>
+
+<details>
+<summary>Answer with unit: <code>&lt;webwriter-formula&gt;</code></summary>
+
+```html
+<webwriter-formula solution="25" unit="m/s" tolerance="0.5">
+	<p slot="prompt">A car drives 900 m in 36 s. What is its average speed?</p>
+</webwriter-formula>
+```
+
+</details>
+
+<details>
+<summary>Problem with steps: <code>&lt;webwriter-math-problem&gt;</code></summary>
+
+```html
+<webwriter-math-problem steps="after-submit">
+	<p slot="prompt">Solve the quadratic equation.</p>
+	<p><math><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>5</mn><mi>x</mi><mo>+</mo><mn>6</mn><mo>=</mo><mn>0</mn></math></p>
+	<p>Factorised: (x − <webwriter-math-blank type="number" solution="2" label="first number"></webwriter-math-blank>)(x − <webwriter-math-blank type="number" solution="3" label="second number"></webwriter-math-blank>) = 0</p>
+	<p>All solutions: <webwriter-math-blank solution="2; 3" label="all solutions"></webwriter-math-blank></p>
+	<webwriter-math-step kind="hint">
+		<p>Look for two numbers whose product is 6 and whose sum is 5.</p>
+	</webwriter-math-step>
+	<webwriter-math-step>
+		<p>2 · 3 = 6 and 2 + 3 = 5, so x² − 5x + 6 = (x − 2)(x − 3).</p>
+	</webwriter-math-step>
+	<webwriter-math-step>
+		<p>A product is 0 when one of its factors is 0: x − 2 = 0 or x − 3 = 0.</p>
+	</webwriter-math-step>
+	<webwriter-math-step>
+		<p>So x = 2 or x = 3.</p>
+	</webwriter-math-step>
+</webwriter-math-problem>
+```
+
+</details>
+
+<details>
+<summary>Worked example to complete: <code>&lt;webwriter-math-problem&gt;</code></summary>
+
+```html
+<webwriter-math-problem steps="open">
+	<p slot="prompt">Complete the worked example: solve 3x + 4 = 19.</p>
+	<webwriter-math-step>
+		<p>Subtract 4 on both sides: 3x = 15.</p>
+	</webwriter-math-step>
+	<webwriter-math-step>
+		<p>Divide both sides by 3: x = <webwriter-math-blank type="number" solution="5" label="x"></webwriter-math-blank></p>
+	</webwriter-math-step>
+</webwriter-math-problem>
+```
+
+</details>
+
+<details>
+<summary>Arithmetic practice: <code>&lt;webwriter-arithmetic&gt;</code></summary>
+
+```html
+<webwriter-arithmetic operations="add subtract" min="1" max="20" count="10" seed="4711">
+	<p slot="prompt">Work out the results.</p>
+</webwriter-arithmetic>
+```
+
+</details>
+
+<details>
+<summary>Linear equations: <code>&lt;webwriter-arithmetic&gt;</code></summary>
+
+```html
+<webwriter-arithmetic kind="linear-equation" equation-type="intermediate" min="1" max="10" count="5" seed="2024" answer-input="formula">
+	<p slot="prompt">Solve each equation for x.</p>
+</webwriter-arithmetic>
+```
+
+</details>
+
+<details>
+<summary>Plot points: <code>&lt;webwriter-coordinate-plane mode="plot"&gt;</code></summary>
+
+```html
+<webwriter-coordinate-plane mode="plot" x-min="-5" x-max="5" y-min="-5" y-max="5" solution="[{&quot;x&quot;:2,&quot;y&quot;:3},{&quot;x&quot;:-1,&quot;y&quot;:-4}]">
+	<p slot="prompt">Plot the points A(2|3) and B(−1|−4).</p>
+</webwriter-coordinate-plane>
+```
+
+</details>
+
+<details>
+<summary>Sketch a graph: <code>&lt;webwriter-coordinate-plane mode="sketch"&gt;</code></summary>
+
+```html
+<webwriter-coordinate-plane mode="sketch" x-min="-4" x-max="6" y-min="-6" y-max="6" solution="x^2-2x-3" features="zeros y-intercept extrema">
+	<p slot="prompt">Sketch the graph of f(x) = x² − 2x − 3. Mark its zeros, its y-intercept and its vertex.</p>
+</webwriter-coordinate-plane>
+```
+
+</details>
+
+<details>
+<summary>Function graphs (figure): <code>&lt;webwriter-coordinate-plane mode="display"&gt;</code></summary>
+
+```html
+<webwriter-coordinate-plane mode="display" x-min="-4" x-max="4" y-min="-2" y-max="6" functions="[&quot;f(x) = x^2&quot;, &quot;g(x) = 2x+1&quot;]" marks="[{&quot;x&quot;:-0.414,&quot;y&quot;:0.172,&quot;label&quot;:&quot;S₁&quot;},{&quot;x&quot;:2.414,&quot;y&quot;:5.828,&quot;label&quot;:&quot;S₂&quot;}]">
+	<p slot="prompt">The graphs of f and g intersect twice.</p>
+</webwriter-coordinate-plane>
+```
+
+</details>
+
+<details>
+<summary>Number line: <code>&lt;webwriter-number-line mode="place"&gt;</code></summary>
+
+```html
+<webwriter-number-line mode="place" min="0" max="2" step="0.25" label-format="fraction" solution="[{&quot;value&quot;:0.75,&quot;label&quot;:&quot;3/4&quot;},{&quot;value&quot;:1.5,&quot;label&quot;:&quot;3/2&quot;}]">
+	<p slot="prompt">Place 3/4 and 3/2 on the number line.</p>
+</webwriter-number-line>
+```
+
+</details>
+
+<details>
+<summary>Jumps on the number line: <code>&lt;webwriter-number-line mode="jumps"&gt;</code></summary>
+
+```html
+<webwriter-number-line mode="jumps" min="0" max="20" step="1" label-step="5" solution="[8,10,15]">
+	<p slot="prompt">Calculate 8 + 7 with jumps: first to the next ten, then the rest.</p>
+</webwriter-number-line>
+```
+
+</details>
+
+<details>
+<summary>Place-value chart: <code>&lt;webwriter-place-value mode="build"&gt;</code></summary>
+
+```html
+<webwriter-place-value mode="build" columns="4" start="[0,1,12,3]" solution="223" canonical="">
+	<p slot="prompt">Bundle the counters so that no column has more than 9. Which number do they show?</p>
+</webwriter-place-value>
+```
+
+</details>
+
+<details>
+<summary>Written addition: <code>&lt;webwriter-place-value mode="add"&gt;</code></summary>
+
+```html
+<webwriter-place-value mode="add" operands="[347,285]" check-carries="">
+	<p slot="prompt">Add in writing. Write the carries in the small boxes.</p>
+</webwriter-place-value>
+```
+
+</details>
+
+<details>
+<summary>Hundred chart: <code>&lt;webwriter-hundred-chart mode="mark"&gt;</code></summary>
+
+```html
+<webwriter-hundred-chart mode="mark" solution="[3,6,9,12,15,18,21,24,27,30,33,36,39,42,45,48,51,54,57,60,63,66,69,72,75,78,81,84,87,90,93,96,99]">
+	<p slot="prompt">Mark all multiples of 3.</p>
+</webwriter-hundred-chart>
+```
+
+</details>
+
+## Snippets
+Examples and templates that WebWriter inserts as they are: Formula answer (`@webwriter/math-problem/snippets/formula.html`), Answer with unit (`@webwriter/math-problem/snippets/formula-unit.html`), Problem with steps (`@webwriter/math-problem/snippets/math-problem.html`), Worked example to complete (`@webwriter/math-problem/snippets/worked-example.html`), Arithmetic practice (`@webwriter/math-problem/snippets/arithmetic.html`), Linear equations (`@webwriter/math-problem/snippets/linear-equations.html`), Plot points (`@webwriter/math-problem/snippets/coordinate-plane.html`), Sketch a graph (`@webwriter/math-problem/snippets/function-sketch.html`), Function graphs (figure) (`@webwriter/math-problem/snippets/function-figure.html`), Number line (`@webwriter/math-problem/snippets/number-line.html`), Jumps on the number line (`@webwriter/math-problem/snippets/number-line-jumps.html`), Place-value chart (`@webwriter/math-problem/snippets/place-value.html`), Written addition (`@webwriter/math-problem/snippets/written-addition.html`), Hundred chart (`@webwriter/math-problem/snippets/hundred-chart.html`).
+
+*Attributes configure a widget in HTML; properties, methods and events are its JavaScript API. Signals are values a widget publishes; a widget with an id publishes them as `#id[signal]`, which another widget's effect attribute reads. Editing config describes how [WebWriter](https://webwriter.app) treats the widget.*
+<!-- webwriter:reference:end -->
+
+---
+*Generated with @webwriter/build@1.16.0*

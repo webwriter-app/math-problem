@@ -1,0 +1,1035 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+<file target-language="de" source-language="en-US" original="lit-localize-inputs" datatype="plaintext">
+<body>
+<trans-unit id="sf7df39ba108f324d">
+  <source>The answer is not a complete formula.</source>
+        <target>Die Antwort ist keine vollständige Formel.</target>
+</trans-unit>
+<trans-unit id="sdf0a9bf8899e28dc">
+  <source>The unit is missing.</source>
+        <target>Die Einheit fehlt.</target>
+</trans-unit>
+<trans-unit id="sb02703a33ec9bb22">
+  <source>The unit is not known.</source>
+        <target>Die Einheit ist nicht bekannt.</target>
+</trans-unit>
+<trans-unit id="sef8d98cb509943a5">
+  <source>The unit does not fit.</source>
+        <target>Die Einheit passt nicht.</target>
+</trans-unit>
+<trans-unit id="sea0dd579bb827269">
+  <source>The answer has a different form, such as an equation instead of a value.</source>
+        <target>Die Antwort hat eine andere Form, zum Beispiel eine Gleichung statt eines Werts.</target>
+</trans-unit>
+<trans-unit id="s230db209db8c0a72">
+  <source>This task has no valid solution yet.</source>
+        <target>Diese Aufgabe hat noch keine gültige Lösung.</target>
+</trans-unit>
+<trans-unit id="s272d9cf47809df15">
+  <source>The formula checker is still loading.</source>
+        <target>Die Formelprüfung wird noch geladen.</target>
+</trans-unit>
+<trans-unit id="saa6a3864e3793643">
+  <source>Fraction</source>
+        <target>Bruch</target>
+</trans-unit>
+<trans-unit id="s053eb89714fe5c46">
+  <source>Power</source>
+        <target>Potenz</target>
+</trans-unit>
+<trans-unit id="s74303ffcfb1f68e6">
+  <source>Square root</source>
+        <target>Quadratwurzel</target>
+</trans-unit>
+<trans-unit id="sca7cfe2bef51b2a5">
+  <source>Root</source>
+        <target>Wurzel</target>
+</trans-unit>
+<trans-unit id="s09423f07b5d22712">
+  <source>Pi</source>
+        <target>Pi</target>
+</trans-unit>
+<trans-unit id="se58c73d2a858e315">
+  <source>Times</source>
+        <target>Mal</target>
+</trans-unit>
+<trans-unit id="sec165e62811e1221">
+  <source>Less than or equal to</source>
+        <target>Kleiner oder gleich</target>
+</trans-unit>
+<trans-unit id="saa4305142029dcde">
+  <source>Greater than or equal to</source>
+        <target>Größer oder gleich</target>
+</trans-unit>
+<trans-unit id="sff5b2cde0bf6cae6">
+  <source>Symbols</source>
+        <target>Symbole</target>
+</trans-unit>
+<trans-unit id="s862ee826ed9e561c">
+  <source>Self-assessment</source>
+        <target>Selbsteinschätzung</target>
+</trans-unit>
+<trans-unit id="s31e4aca212b90444">
+  <source>Score is based on self-check rubric items checked after submitting.</source>
+        <target>Die Punkte ergeben sich aus den Kriterien, die nach dem Abgeben abgehakt werden.</target>
+</trans-unit>
+<trans-unit id="s96d046d2f7e07e3b">
+  <source>Ungraded</source>
+        <target>Ohne Bewertung</target>
+</trans-unit>
+<trans-unit id="sa200ceda4a34c65c">
+  <source>Responses are recorded without scoring.</source>
+        <target>Antworten werden ohne Punkte gespeichert.</target>
+</trans-unit>
+<trans-unit id="s3ec5145dc8e77493">
+  <source>Partial credit</source>
+        <target>Teilpunkte</target>
+</trans-unit>
+<trans-unit id="s83024afdbc1daf66">
+  <source>Each correct part earns its share of the points.</source>
+        <target>Jeder richtige Teil bringt seinen Anteil an den Punkten.</target>
+</trans-unit>
+<trans-unit id="s7ccb6d0c2577eec4">
+  <source>All or nothing</source>
+        <target>Alles oder nichts</target>
+</trans-unit>
+<trans-unit id="sd00395383e28b7af">
+  <source>Full points only when every part is correct.</source>
+        <target>Volle Punktzahl nur, wenn alle Teile richtig sind.</target>
+</trans-unit>
+<trans-unit id="s65110cc8f3569002">
+  <source>Task label</source>
+        <target>Aufgabentitel</target>
+</trans-unit>
+<trans-unit id="scabf78417c4e5d86">
+  <source>Points</source>
+        <target>Punkte</target>
+</trans-unit>
+<trans-unit id="s1f2f2be86efd928c">
+  <source>Hide scoring</source>
+        <target>Punkte ausblenden</target>
+</trans-unit>
+<trans-unit id="s8ddb82b4aa08125b">
+  <source>Self-check criteria</source>
+        <target>Kriterien zur Selbstkontrolle</target>
+</trans-unit>
+<trans-unit id="s08f62e5c6f8053d0">
+  <source>One criterion per line. Learners tick the ones they met after submitting.</source>
+        <target>Ein Kriterium pro Zeile. Lernende haken nach dem Abgeben die erfüllten an.</target>
+</trans-unit>
+<trans-unit id="sa8346ce518263c93">
+  <source>Answer the task first.</source>
+        <target>Beantworte zuerst die Aufgabe.</target>
+</trans-unit>
+<trans-unit id="s73feab3544c345b1">
+  <source>point</source>
+        <target>Punkt</target>
+</trans-unit>
+<trans-unit id="sdd02ad83d7cf88a6">
+  <source>points</source>
+        <target>Punkte</target>
+</trans-unit>
+<trans-unit id="sb58bd9e06b83960f">
+  <source>Not graded</source>
+        <target>Ohne Bewertung</target>
+</trans-unit>
+<trans-unit id="s43f438831bf2524d">
+  <source>Unanswered</source>
+        <target>Unbeantwortet</target>
+</trans-unit>
+<trans-unit id="s4f5fcf942bca6be5">
+  <source>Add hint</source>
+        <target>Hinweis hinzufügen</target>
+</trans-unit>
+<trans-unit id="s7798e331397a8f33">
+  <source>Add feedback</source>
+        <target>Feedback hinzufügen</target>
+</trans-unit>
+<trans-unit id="s9dcffdd89c8e0f58">
+  <source>Hint</source>
+        <target>Hinweis</target>
+</trans-unit>
+<trans-unit id="s5d4e00460ba617d6">
+  <source>Each paragraph is one step.</source>
+        <target>Jeder Absatz ist ein Schritt.</target>
+</trans-unit>
+<trans-unit id="s823c091104445186">
+  <source>Remove hint</source>
+        <target>Hinweis entfernen</target>
+</trans-unit>
+<trans-unit id="s1d35acaa470e6cbc">
+  <source>Hint (<x id="0" equiv-text="${total}"/> steps)</source>
+        <target>Hinweis (<x id="0" equiv-text="${total}"/> Schritte)</target>
+</trans-unit>
+<trans-unit id="s215e3a00c1038ecb">
+  <source>Next hint (<x id="0" equiv-text="${shown + 1}"/> of <x id="1" equiv-text="${total}"/>)</source>
+        <target>Nächster Hinweis (<x id="0" equiv-text="${shown + 1}"/> von <x id="1" equiv-text="${total}"/>)</target>
+</trans-unit>
+<trans-unit id="sea748bf5cf6f28f3">
+  <source><x id="0" equiv-text="${position}"/> tasks</source>
+        <target><x id="0" equiv-text="${position}"/> Aufgaben</target>
+</trans-unit>
+<trans-unit id="s42cbd8dca939a9c7">
+  <source>Check</source>
+        <target>Prüfen</target>
+</trans-unit>
+<trans-unit id="sb3d4f79d9d8b71e5">
+  <source>Submit</source>
+        <target>Abgeben</target>
+</trans-unit>
+<trans-unit id="scd1dd6ff53d0d01a">
+  <source>Try again</source>
+        <target>Nochmal versuchen</target>
+</trans-unit>
+<trans-unit id="s77c6bf991aa9839e">
+  <source>Self-check</source>
+        <target>Selbstkontrolle</target>
+</trans-unit>
+<trans-unit id="s4158d5fc29a1f991">
+  <source>Correct</source>
+        <target>Richtig</target>
+</trans-unit>
+<trans-unit id="s19d2c07c1effbdaf">
+  <source>Partially correct</source>
+        <target>Teilweise richtig</target>
+</trans-unit>
+<trans-unit id="s71ba655ef7772e6c">
+  <source>Incorrect</source>
+        <target>Falsch</target>
+</trans-unit>
+<trans-unit id="sb2b44de8a70ae954">
+  <source><x id="0" equiv-text="${this.formatPoints(score)}"/> of <x id="1" equiv-text="${this.formatPoints(this.maximumPoints)}"/></source>
+        <target><x id="0" equiv-text="${this.formatPoints(score)}"/> von <x id="1" equiv-text="${this.formatPoints(this.maximumPoints)}"/></target>
+</trans-unit>
+<trans-unit id="s0f0fe3baea869fac">
+  <source>Feedback after checking</source>
+        <target>Feedback nach dem Prüfen</target>
+</trans-unit>
+<trans-unit id="sd98791ec2fa7277c">
+  <source>Remove feedback</source>
+        <target>Feedback entfernen</target>
+</trans-unit>
+<trans-unit id="s4ed7440268d73d4a">
+  <source>Arithmetic practice</source>
+        <target>Rechenübung</target>
+</trans-unit>
+<trans-unit id="s0e6bbd9fe1101fbd">
+  <source>Problems</source>
+        <target>Aufgaben</target>
+</trans-unit>
+<trans-unit id="se151342d9c25b641">
+  <source>Arithmetic</source>
+        <target>Rechnen</target>
+</trans-unit>
+<trans-unit id="s31ed80546883be3f">
+  <source>Linear equations</source>
+        <target>Lineare Gleichungen</target>
+</trans-unit>
+<trans-unit id="s229201ff76f0bd2f">
+  <source>Operations</source>
+        <target>Rechenarten</target>
+</trans-unit>
+<trans-unit id="s58bee799432dbc69">
+  <source>Addition</source>
+        <target>Addition</target>
+</trans-unit>
+<trans-unit id="s71c6407b610df2e1">
+  <source>Subtraction</source>
+        <target>Subtraktion</target>
+</trans-unit>
+<trans-unit id="s2a491fbfcd87f3b3">
+  <source>Multiplication</source>
+        <target>Multiplikation</target>
+</trans-unit>
+<trans-unit id="s3b3ea038c5d3bb06">
+  <source>Division</source>
+        <target>Division</target>
+</trans-unit>
+<trans-unit id="s78d4d1a103300ae1">
+  <source>Equation type</source>
+        <target>Gleichungstyp</target>
+</trans-unit>
+<trans-unit id="s98c70d00be4a3f28">
+  <source>Basic (x + 3 = 7, 4x = 12)</source>
+        <target>Einfach (x + 3 = 7, 4x = 12)</target>
+</trans-unit>
+<trans-unit id="s415fe6f4cd5474c8">
+  <source>Intermediate (3x + 4 = 19)</source>
+        <target>Mittel (3x + 4 = 19)</target>
+</trans-unit>
+<trans-unit id="s4da2cc88d2a0e127">
+  <source>Advanced (5x + 2 = 3x + 8)</source>
+        <target>Schwer (5x + 2 = 3x + 8)</target>
+</trans-unit>
+<trans-unit id="s8eb578f175de6f07">
+  <source>Numbers from</source>
+        <target>Zahlen von</target>
+</trans-unit>
+<trans-unit id="s98238c7ee7d3bb86">
+  <source>Numbers to</source>
+        <target>Zahlen bis</target>
+</trans-unit>
+<trans-unit id="sc8bda4622cce5ab3">
+  <source>Number of problems</source>
+        <target>Anzahl der Aufgaben</target>
+</trans-unit>
+<trans-unit id="sb6f1534b37aa5d7f">
+  <source>Answer field</source>
+        <target>Antwortfeld</target>
+</trans-unit>
+<trans-unit id="sbbb97b1c63507dc0">
+  <source>Number</source>
+        <target>Zahl</target>
+</trans-unit>
+<trans-unit id="sf095cc47a4ff9c3d">
+  <source>Formula</source>
+        <target>Formel</target>
+</trans-unit>
+<trans-unit id="sb8f0e32715402f50">
+  <source>Grading Method</source>
+        <target>Bewertungsmethode</target>
+</trans-unit>
+<trans-unit id="s31651a822e008833">
+  <source>Allow negative results</source>
+        <target>Negative Ergebnisse erlauben</target>
+</trans-unit>
+<trans-unit id="sccb6200e073b0693">
+  <source>Allow fractions as solutions</source>
+        <target>Brüche als Lösungen erlauben</target>
+</trans-unit>
+<trans-unit id="s7a325018f745d9cd">
+  <source>New problems on Try again</source>
+        <target>Neue Aufgaben bei „Nochmal versuchen“</target>
+</trans-unit>
+<trans-unit id="s199d5788c03ccfa3">
+  <source>New problems</source>
+        <target>Neue Aufgaben</target>
+</trans-unit>
+<trans-unit id="sa5c0590db6f268b5">
+  <source>plus</source>
+        <target>plus</target>
+</trans-unit>
+<trans-unit id="s8156a862b7957caf">
+  <source>minus</source>
+        <target>minus</target>
+</trans-unit>
+<trans-unit id="s29338c6c39286cb5">
+  <source>times</source>
+        <target>mal</target>
+</trans-unit>
+<trans-unit id="sd4a8520e1ea56581">
+  <source>divided by</source>
+        <target>geteilt durch</target>
+</trans-unit>
+<trans-unit id="s2fedf26ef08343d4">
+  <source>equals</source>
+        <target>gleich</target>
+</trans-unit>
+<trans-unit id="s879e069db40dd35d">
+  <source>Solution of <x id="0" equiv-text="${this.spoken(problem)}"/></source>
+        <target>Lösung von <x id="0" equiv-text="${this.spoken(problem)}"/></target>
+</trans-unit>
+<trans-unit id="s534df0271d5d69cb">
+  <source>Result of <x id="0" equiv-text="${this.spoken(problem)}"/></source>
+        <target>Ergebnis von <x id="0" equiv-text="${this.spoken(problem)}"/></target>
+</trans-unit>
+<trans-unit id="s9346fe05070f4ef7">
+  <source>The solutions are shown in green. Learners see the same problems.</source>
+        <target>Die Lösungen sind grün. Lernende sehen dieselben Aufgaben.</target>
+</trans-unit>
+<trans-unit id="s3f0ddae638a8995e">
+  <source><x id="0" equiv-text="${right}"/> of <x id="1" equiv-text="${this.results.length}"/> problems are right.</source>
+        <target><x id="0" equiv-text="${right}"/> von <x id="1" equiv-text="${this.results.length}"/> Aufgaben sind richtig.</target>
+</trans-unit>
+<trans-unit id="sd2189e135cc20941">
+  <source>Coordinate plane</source>
+        <target>Koordinatensystem</target>
+</trans-unit>
+<trans-unit id="s6c76b294d740446c">
+  <source>Activity</source>
+        <target>Aktivität</target>
+</trans-unit>
+<trans-unit id="s7b6ff08060fc3931">
+  <source>Plot points</source>
+        <target>Punkte eintragen</target>
+</trans-unit>
+<trans-unit id="sfeb1e376340d3e66">
+  <source>Read coordinates</source>
+        <target>Koordinaten ablesen</target>
+</trans-unit>
+<trans-unit id="s41839e6f9d219b6f">
+  <source>Place a line</source>
+        <target>Gerade legen</target>
+</trans-unit>
+<trans-unit id="s2187bce98dc708eb">
+  <source>Place a parabola</source>
+        <target>Parabel legen</target>
+</trans-unit>
+<trans-unit id="s2871e74feda2ec26">
+  <source>Fit with sliders</source>
+        <target>Mit Schiebereglern anpassen</target>
+</trans-unit>
+<trans-unit id="s50054f02dd3e2092">
+  <source>Sketch a graph</source>
+        <target>Graph skizzieren</target>
+</trans-unit>
+<trans-unit id="s9b1b2a15f644124a">
+  <source>Figure (no task)</source>
+        <target>Abbildung (keine Aufgabe)</target>
+</trans-unit>
+<trans-unit id="sb722a550521dc0d5">
+  <source>x from</source>
+        <target>x von</target>
+</trans-unit>
+<trans-unit id="s60e66953165542c4">
+  <source>x to</source>
+        <target>x bis</target>
+</trans-unit>
+<trans-unit id="sf302a34a40e61f64">
+  <source>y from</source>
+        <target>y von</target>
+</trans-unit>
+<trans-unit id="sc232334ac1351155">
+  <source>y to</source>
+        <target>y bis</target>
+</trans-unit>
+<trans-unit id="s9de0603c2bba5501">
+  <source>x grid step</source>
+        <target>Gitterschritt x</target>
+</trans-unit>
+<trans-unit id="s990287de7917ed36">
+  <source>y grid step</source>
+        <target>Gitterschritt y</target>
+</trans-unit>
+<trans-unit id="s29463548baf78c61">
+  <source>x-axis label</source>
+        <target>Beschriftung x-Achse</target>
+</trans-unit>
+<trans-unit id="se67c0d1b46804c28">
+  <source>y-axis label</source>
+        <target>Beschriftung y-Achse</target>
+</trans-unit>
+<trans-unit id="s1f48c8a42a0af0d2">
+  <source>Snap to</source>
+        <target>Einrasten auf</target>
+</trans-unit>
+<trans-unit id="sa9f30c32a01c2823">
+  <source>Points move in steps of this size; 0 moves freely.</source>
+        <target>Punkte bewegen sich in Schritten dieser Größe; bei 0 frei.</target>
+</trans-unit>
+<trans-unit id="s6fc200fc41be604e">
+  <source>Tolerance (±)</source>
+        <target>Toleranz (±)</target>
+</trans-unit>
+<trans-unit id="s4f7432e90c18616b">
+  <source>Features to check</source>
+        <target>Zu prüfende Merkmale</target>
+</trans-unit>
+<trans-unit id="s70086bc4b4b766d5">
+  <source>Any of: zeros y-intercept extrema monotonicity</source>
+        <target>Beliebig viele von: zeros y-intercept extrema monotonicity</target>
+</trans-unit>
+<trans-unit id="sac01cb4f743f0278">
+  <source>Place at least one point.</source>
+        <target>Setze mindestens einen Punkt.</target>
+</trans-unit>
+<trans-unit id="s55ecdc2505d198a4">
+  <source>Move the points of the graph first.</source>
+        <target>Verschiebe zuerst die Punkte des Graphen.</target>
+</trans-unit>
+<trans-unit id="s712b076da5842faf">
+  <source>Move the sliders first.</source>
+        <target>Bewege zuerst die Schieberegler.</target>
+</trans-unit>
+<trans-unit id="sf951dedb63324f92">
+  <source>Draw the graph across at least half of the plane.</source>
+        <target>Zeichne den Graphen über mindestens die halbe Breite.</target>
+</trans-unit>
+<trans-unit id="s8a439296ced9ed11">
+  <source>Point</source>
+        <target>Punkt</target>
+</trans-unit>
+<trans-unit id="s204885836927e7c7">
+  <source>Vertex</source>
+        <target>Scheitelpunkt</target>
+</trans-unit>
+<trans-unit id="s5dd319132f1afe95">
+  <source>Point on the parabola</source>
+        <target>Punkt auf der Parabel</target>
+</trans-unit>
+<trans-unit id="sd1107146389b9c07">
+  <source>Point <x id="0" equiv-text="${index + 1}"/></source>
+        <target>Punkt <x id="0" equiv-text="${index + 1}"/></target>
+</trans-unit>
+<trans-unit id="s26c8324e0ecbb72b">
+  <source>Add sliders below.</source>
+        <target>Füge unten Schieberegler hinzu.</target>
+</trans-unit>
+<trans-unit id="s2e33be0ad1c73a69">
+  <source>Add labelled points, such as A(1|2), below.</source>
+        <target>Füge unten beschriftete Punkte hinzu, zum Beispiel A(1|2).</target>
+</trans-unit>
+<trans-unit id="sbd0d53e79eb92a92">
+  <source>Add point</source>
+        <target>Punkt hinzufügen</target>
+</trans-unit>
+<trans-unit id="sf48356f4d161499f">
+  <source>Remove point</source>
+        <target>Punkt entfernen</target>
+</trans-unit>
+<trans-unit id="s5432ad3c84273229">
+  <source>Figure</source>
+        <target>Abbildung</target>
+</trans-unit>
+<trans-unit id="s5801e1cd3f178df7">
+  <source>Plane and solution</source>
+        <target>Koordinatensystem und Lösung</target>
+</trans-unit>
+<trans-unit id="s7e1a1e22dc80fbe2">
+  <source>Click the plane to place the solution points; drag to move them.</source>
+        <target>Klicke ins Koordinatensystem, um Lösungspunkte zu setzen; ziehe sie, um sie zu verschieben.</target>
+</trans-unit>
+<trans-unit id="sb80bb53042d63eda">
+  <source>Solution graph (expression in x)</source>
+        <target>Lösungsgraph (Term in x)</target>
+</trans-unit>
+<trans-unit id="s8f05e2b8d64ad7ef">
+  <source>The solution is not a valid formula.</source>
+        <target>Die Lösung ist keine gültige Formel.</target>
+</trans-unit>
+<trans-unit id="s07d731173acbdf0b">
+  <source>Set the sliders to the solution.</source>
+        <target>Stelle die Schieberegler auf die Lösung.</target>
+</trans-unit>
+<trans-unit id="sf37496bbc5501ac8">
+  <source>Graphs shown (one expression in x per line)</source>
+        <target>Angezeigte Graphen (ein Term in x pro Zeile)</target>
+</trans-unit>
+<trans-unit id="sfcbb6912d954104d">
+  <source>Points shown (one per line, such as A(1|2))</source>
+        <target>Angezeigte Punkte (einer pro Zeile, zum Beispiel A(1|2))</target>
+</trans-unit>
+<trans-unit id="s89f169f8a1bcfbfc">
+  <source>Sliders (one per line: name, minimum, maximum, step, start)</source>
+        <target>Schieberegler (einer pro Zeile: Name, Minimum, Maximum, Schritt, Start)</target>
+</trans-unit>
+<trans-unit id="s633a982efebc19f9">
+  <source>Your points:</source>
+        <target>Deine Punkte:</target>
+</trans-unit>
+<trans-unit id="s46dce03c312671d8">
+  <source>Clear drawing</source>
+        <target>Zeichnung löschen</target>
+</trans-unit>
+<trans-unit id="s80b7b492a0685c30">
+  <source>Zeros</source>
+        <target>Nullstellen</target>
+</trans-unit>
+<trans-unit id="se96166b3de6b582b">
+  <source>y-intercept</source>
+        <target>y-Achsenabschnitt</target>
+</trans-unit>
+<trans-unit id="s320e50ccf0fa700f">
+  <source>Highest and lowest points</source>
+        <target>Hoch- und Tiefpunkte</target>
+</trans-unit>
+<trans-unit id="s9f6adca7f20d162d">
+  <source>Rising and falling</source>
+        <target>Steigen und Fallen</target>
+</trans-unit>
+<trans-unit id="s76aaaa535714d805">
+  <source>right</source>
+        <target>richtig</target>
+</trans-unit>
+<trans-unit id="s62fabb90e4bdf074">
+  <source>not right</source>
+        <target>nicht richtig</target>
+</trans-unit>
+<trans-unit id="s8aa6780336d8d308">
+  <source><x id="0" equiv-text="${correct}"/> of <x id="1" equiv-text="${this.parts.length}"/> parts are right.</source>
+        <target><x id="0" equiv-text="${correct}"/> von <x id="1" equiv-text="${this.parts.length}"/> Teilen sind richtig.</target>
+</trans-unit>
+<trans-unit id="saab49546100c7f9f">
+  <source>Equivalent formula</source>
+        <target>Gleichwertige Formel</target>
+</trans-unit>
+<trans-unit id="scd5da0295a031606">
+  <source>Any answer equal to the solution counts, such as 2(x+1) for 2x+2.</source>
+        <target>Jede Antwort, die der Lösung gleicht, zählt, zum Beispiel 2(x+1) für 2x+2.</target>
+</trans-unit>
+<trans-unit id="s01efb169e6921610">
+  <source>Tolerance type</source>
+        <target>Toleranzart</target>
+</trans-unit>
+<trans-unit id="s27f42912a50df5e1">
+  <source>Absolute (± value)</source>
+        <target>Absolut (± Wert)</target>
+</trans-unit>
+<trans-unit id="se4fd08ea4526ece6">
+  <source>Relative (± %)</source>
+        <target>Relativ (± %)</target>
+</trans-unit>
+<trans-unit id="s8f26e0f086cc2787">
+  <source>Unit</source>
+        <target>Einheit</target>
+</trans-unit>
+<trans-unit id="sd3241a319e975a37">
+  <source>Such as m/s or cm². Any unit that converts to it counts.</source>
+        <target>Zum Beispiel m/s oder cm². Jede umrechenbare Einheit zählt.</target>
+</trans-unit>
+<trans-unit id="s56563e24d823edc5">
+  <source>Before the field</source>
+        <target>Vor dem Feld</target>
+</trans-unit>
+<trans-unit id="sc28d328aa8dbe1dd">
+  <source>A formula in LaTeX that stands before the answer, such as x =</source>
+        <target>Eine Formel in LaTeX vor der Antwort, zum Beispiel x =</target>
+</trans-unit>
+<trans-unit id="s16408a2a3d1b1d27">
+  <source>Show the unit instead of asking for it</source>
+        <target>Einheit anzeigen statt abfragen</target>
+</trans-unit>
+<trans-unit id="sb1fd2c102dc2cf58">
+  <source>Only this exact unit</source>
+        <target>Nur genau diese Einheit</target>
+</trans-unit>
+<trans-unit id="sf9ae80f2e7080ac7">
+  <source>Lists in this order</source>
+        <target>Listen in dieser Reihenfolge</target>
+</trans-unit>
+<trans-unit id="sa937fce28916575e">
+  <source>Solution</source>
+        <target>Lösung</target>
+</trans-unit>
+<trans-unit id="sb5ada04f142c4972">
+  <source>This task is ungraded.</source>
+        <target>Diese Aufgabe wird nicht bewertet.</target>
+</trans-unit>
+<trans-unit id="sa6a92648588602bf">
+  <source>Answer</source>
+        <target>Antwort</target>
+</trans-unit>
+<trans-unit id="s913384169c97d16b">
+  <source>Learners answer here</source>
+        <target>Hier antworten Lernende</target>
+</trans-unit>
+<trans-unit id="s02c0f5958d812d4f">
+  <source>Hundred chart</source>
+        <target>Hundertertafel</target>
+</trans-unit>
+<trans-unit id="s6350e3a0483b1226">
+  <source>Mark numbers</source>
+        <target>Zahlen markieren</target>
+</trans-unit>
+<trans-unit id="s7216176ce8a99bf9">
+  <source>Fill in numbers</source>
+        <target>Zahlen eintragen</target>
+</trans-unit>
+<trans-unit id="s4bba8b72d1197332">
+  <source>First number</source>
+        <target>Erste Zahl</target>
+</trans-unit>
+<trans-unit id="s8c11173d8d9f5376">
+  <source>How many numbers</source>
+        <target>Anzahl der Zahlen</target>
+</trans-unit>
+<trans-unit id="s1e0fcd5ff61a2642">
+  <source>Numbers per row</source>
+        <target>Zahlen pro Zeile</target>
+</trans-unit>
+<trans-unit id="s0b002e0a15907a99">
+  <source>Mark at least one number.</source>
+        <target>Markiere mindestens eine Zahl.</target>
+</trans-unit>
+<trans-unit id="s20db4e2c8d05296e">
+  <source>Fill in the numbers first.</source>
+        <target>Trage zuerst die Zahlen ein.</target>
+</trans-unit>
+<trans-unit id="s0397b554fae25d7a">
+  <source>Missing number <x id="0" equiv-text="${index + 1}"/></source>
+        <target>Fehlende Zahl <x id="0" equiv-text="${index + 1}"/></target>
+</trans-unit>
+<trans-unit id="s894f1604f5203455">
+  <source>Click the numbers that learners have to mark.</source>
+        <target>Klicke auf die Zahlen, die Lernende markieren sollen.</target>
+</trans-unit>
+<trans-unit id="s3ebe30cf9a524102">
+  <source>Click the numbers that learners have to fill in.</source>
+        <target>Klicke auf die Zahlen, die Lernende eintragen sollen.</target>
+</trans-unit>
+<trans-unit id="sea2b8757d4f91017">
+  <source>Click the numbers to highlight.</source>
+        <target>Klicke auf die Zahlen, die hervorgehoben werden.</target>
+</trans-unit>
+<trans-unit id="sf38d21c91f190fa5">
+  <source>Answer type</source>
+        <target>Antworttyp</target>
+</trans-unit>
+<trans-unit id="sb0aadaa04e658ad6">
+  <source>Choice</source>
+        <target>Auswahl</target>
+</trans-unit>
+<trans-unit id="s2492f5fb1b05b45e">
+  <source>Text</source>
+        <target>Text</target>
+</trans-unit>
+<trans-unit id="s18a56560747c0392">
+  <source>Width (characters)</source>
+        <target>Breite (Zeichen)</target>
+</trans-unit>
+<trans-unit id="sccafef62cc244887">
+  <source>Name for screen readers</source>
+        <target>Name für Screenreader</target>
+</trans-unit>
+<trans-unit id="s777d12e74605271b">
+  <source>Choices (one per line)</source>
+        <target>Auswahlmöglichkeiten (eine pro Zeile)</target>
+</trans-unit>
+<trans-unit id="s0379fc73608ab971">
+  <source>Done</source>
+        <target>Fertig</target>
+</trans-unit>
+<trans-unit id="s8d4bf5516be07f30">
+  <source>Correct choice</source>
+        <target>Richtige Auswahl</target>
+</trans-unit>
+<trans-unit id="s2906d8ac85230199">
+  <source>Edit choices</source>
+        <target>Auswahl bearbeiten</target>
+</trans-unit>
+<trans-unit id="sbfa229ef6c70deff">
+  <source>Problem with steps</source>
+        <target>Aufgabe mit Lösungsschritten</target>
+</trans-unit>
+<trans-unit id="sd2023813cc70bf74">
+  <source>Steps</source>
+        <target>Schritte</target>
+</trans-unit>
+<trans-unit id="scaf530bfd96e82a0">
+  <source>One at a time</source>
+        <target>Einzeln nacheinander</target>
+</trans-unit>
+<trans-unit id="s82edb7ca954436b4">
+  <source>Solution after submitting</source>
+        <target>Lösung nach dem Abgeben</target>
+</trans-unit>
+<trans-unit id="s3a7237d47281916d">
+  <source>All open (worked example)</source>
+        <target>Alle offen (Lösungsbeispiel)</target>
+</trans-unit>
+<trans-unit id="sbe40166a3c6f22ee">
+  <source>Add step</source>
+        <target>Schritt hinzufügen</target>
+</trans-unit>
+<trans-unit id="s38dddb862890ce3a">
+  <source>Add blank</source>
+        <target>Lücke hinzufügen</target>
+</trans-unit>
+<trans-unit id="sebe22a1cce73f351">
+  <source>Fill in all blanks first.</source>
+        <target>Fülle zuerst alle Lücken aus.</target>
+</trans-unit>
+<trans-unit id="s9c9fde4a33c0708d">
+  <source>Show hint</source>
+        <target>Hinweis anzeigen</target>
+</trans-unit>
+<trans-unit id="s5a29e38f8f18f7ec">
+  <source>Show first step</source>
+        <target>Ersten Schritt zeigen</target>
+</trans-unit>
+<trans-unit id="sd23e98583a16f345">
+  <source>Show next step</source>
+        <target>Nächsten Schritt zeigen</target>
+</trans-unit>
+<trans-unit id="s2393e8fb497ffabe">
+  <source>Fill in the blanks of this step first.</source>
+        <target>Fülle zuerst die Lücken dieses Schritts aus.</target>
+</trans-unit>
+<trans-unit id="sc040b81a52b05733">
+  <source><x id="0" equiv-text="${right}"/> of <x id="1" equiv-text="${this.results.length}"/> blanks are right.</source>
+        <target><x id="0" equiv-text="${right}"/> von <x id="1" equiv-text="${this.results.length}"/> Lücken sind richtig.</target>
+</trans-unit>
+<trans-unit id="s020dc2910e7f12f5">
+  <source>Step type</source>
+        <target>Art des Schritts</target>
+</trans-unit>
+<trans-unit id="sbf7e0838efc33b78">
+  <source>Solution step</source>
+        <target>Lösungsschritt</target>
+</trans-unit>
+<trans-unit id="s78a9d19f2967fa02">
+  <source>Hint <x id="0" equiv-text="${this.number}"/></source>
+        <target>Hinweis <x id="0" equiv-text="${this.number}"/></target>
+</trans-unit>
+<trans-unit id="s4b31f5a464286719">
+  <source>Step <x id="0" equiv-text="${this.number}"/></source>
+        <target>Schritt <x id="0" equiv-text="${this.number}"/></target>
+</trans-unit>
+<trans-unit id="sdadbca968e6ccfda">
+  <source>Number line</source>
+        <target>Zahlenstrahl</target>
+</trans-unit>
+<trans-unit id="sa5e059bede5aca02">
+  <source>Place numbers</source>
+        <target>Zahlen eintragen</target>
+</trans-unit>
+<trans-unit id="sfa79740520297f4d">
+  <source>Read marked numbers</source>
+        <target>Markierte Zahlen ablesen</target>
+</trans-unit>
+<trans-unit id="s63a336d5e0dd09b6">
+  <source>Draw jumps</source>
+        <target>Sprünge zeichnen</target>
+</trans-unit>
+<trans-unit id="sa6ab5184d6315895">
+  <source>From</source>
+        <target>Von</target>
+</trans-unit>
+<trans-unit id="s09353907b5c79284">
+  <source>To</source>
+        <target>Bis</target>
+</trans-unit>
+<trans-unit id="s8ac0b14e1f4449de">
+  <source>Tick step</source>
+        <target>Strichabstand</target>
+</trans-unit>
+<trans-unit id="s19513e52abd364d5">
+  <source>Label step</source>
+        <target>Beschriftungsabstand</target>
+</trans-unit>
+<trans-unit id="s8a9eb438abac7c6a">
+  <source>Labels</source>
+        <target>Beschriftung</target>
+</trans-unit>
+<trans-unit id="s146475c4daa430ed">
+  <source>Decimals</source>
+        <target>Dezimalzahlen</target>
+</trans-unit>
+<trans-unit id="s0bb4036e86f71390">
+  <source>Fractions</source>
+        <target>Brüche</target>
+</trans-unit>
+<trans-unit id="sd5f2fdca91113743">
+  <source>Place the numbers first.</source>
+        <target>Trage zuerst die Zahlen ein.</target>
+</trans-unit>
+<trans-unit id="sbbca4c56cd5dd40f">
+  <source>Draw at least one jump.</source>
+        <target>Zeichne mindestens einen Sprung.</target>
+</trans-unit>
+<trans-unit id="s3764fc23ad1703cf">
+  <source>Number line from <x id="0" equiv-text="${this.format(min)}"/> to <x id="1" equiv-text="${this.format(max)}"/></source>
+        <target>Zahlenstrahl von <x id="0" equiv-text="${this.format(min)}"/> bis <x id="1" equiv-text="${this.format(max)}"/></target>
+</trans-unit>
+<trans-unit id="s7e8e88606840077a">
+  <source>number line</source>
+        <target>Zahlenstrahl</target>
+</trans-unit>
+<trans-unit id="s9a0670db0abe9dea">
+  <source>Click the start, then each number the jumps go to.</source>
+        <target>Klicke auf den Start und dann auf jede Zahl, zu der gesprungen wird.</target>
+</trans-unit>
+<trans-unit id="s5b2b395d1b88fe10">
+  <source>Place <x id="0" equiv-text="${next.label}"/>.</source>
+        <target>Trage <x id="0" equiv-text="${next.label}"/> ein.</target>
+</trans-unit>
+<trans-unit id="sd5e46f5c8866464e">
+  <source>Click the line to place the solution numbers.</source>
+        <target>Klicke auf den Strahl, um die Lösungszahlen zu setzen.</target>
+</trans-unit>
+<trans-unit id="sedfa4bed8abb0a77">
+  <source>Cursor at <x id="0" equiv-text="${this.format(this.cursor)}"/>. Arrow keys move it, Enter places, Backspace removes.</source>
+        <target>Markierung bei <x id="0" equiv-text="${this.format(this.cursor)}"/>. Pfeiltasten bewegen sie, Enter setzt eine Zahl, Rücktaste entfernt sie.</target>
+</trans-unit>
+<trans-unit id="s546baa95332d1325">
+  <source>Undo jump</source>
+        <target>Sprung zurücknehmen</target>
+</trans-unit>
+<trans-unit id="s238321ad2c92fb78">
+  <source>Add labelled marks, such as A = 2.5, below.</source>
+        <target>Füge unten beschriftete Markierungen hinzu, zum Beispiel A = 2,5.</target>
+</trans-unit>
+<trans-unit id="se49afc8f4272ceee">
+  <source>Number line and solution</source>
+        <target>Zahlenstrahl und Lösung</target>
+</trans-unit>
+<trans-unit id="s745db8768cb80807">
+  <source>Marks shown (one per line, such as A = 2.5 or 4)</source>
+        <target>Angezeigte Markierungen (eine pro Zeile, zum Beispiel A = 2.5 oder 4)</target>
+</trans-unit>
+<trans-unit id="sbc2abb5d7c046010">
+  <source>Jumps shown (one per line, such as 3 -&gt; 7 +4)</source>
+        <target>Angezeigte Sprünge (einer pro Zeile, zum Beispiel 3 -&gt; 7 +4)</target>
+</trans-unit>
+<trans-unit id="s45e667f80eb0e1db">
+  <source>Labels learners place (one per line, optional)</source>
+        <target>Bezeichnungen zum Eintragen (eine pro Zeile, optional)</target>
+</trans-unit>
+<trans-unit id="s961153681885fc78">
+  <source>Place-value chart</source>
+        <target>Stellenwerttafel</target>
+</trans-unit>
+<trans-unit id="s70eb224c0b55ec18">
+  <source>Show a number</source>
+        <target>Zahl darstellen</target>
+</trans-unit>
+<trans-unit id="s426b07ca7a082660">
+  <source>Written addition</source>
+        <target>Schriftliche Addition</target>
+</trans-unit>
+<trans-unit id="sce000f8d219c6e2a">
+  <source>Written subtraction</source>
+        <target>Schriftliche Subtraktion</target>
+</trans-unit>
+<trans-unit id="sb0f3327210fe18fc">
+  <source>Columns</source>
+        <target>Spalten</target>
+</trans-unit>
+<trans-unit id="sda401ddf6a089264">
+  <source>At most 9 counters per column</source>
+        <target>Höchstens 9 Plättchen pro Spalte</target>
+</trans-unit>
+<trans-unit id="s6e8335f19c29eac3">
+  <source>Check the carries</source>
+        <target>Überträge prüfen</target>
+</trans-unit>
+<trans-unit id="saf64024c86022d1e">
+  <source>O</source>
+        <target>E</target>
+</trans-unit>
+<trans-unit id="saf64094c86023903">
+  <source>T</source>
+        <target>Z</target>
+</trans-unit>
+<trans-unit id="saf64054c86023237">
+  <source>H</source>
+        <target>H</target>
+</trans-unit>
+<trans-unit id="s09353807b5c790d1">
+  <source>Th</source>
+        <target>T</target>
+</trans-unit>
+<trans-unit id="s6cbaf619e1e12b27">
+  <source>TTh</source>
+        <target>ZT</target>
+</trans-unit>
+<trans-unit id="s498d4a19cdce03a3">
+  <source>HTh</source>
+        <target>HT</target>
+</trans-unit>
+<trans-unit id="saf64004c860229b8">
+  <source>M</source>
+        <target>M</target>
+</trans-unit>
+<trans-unit id="s31a3e5c06c4c3db4">
+  <source>Ones</source>
+        <target>Einer</target>
+</trans-unit>
+<trans-unit id="s24cfe8fb1b394c65">
+  <source>Tens</source>
+        <target>Zehner</target>
+</trans-unit>
+<trans-unit id="s450228384ef68990">
+  <source>Hundreds</source>
+        <target>Hunderter</target>
+</trans-unit>
+<trans-unit id="s125f5d2132cd2868">
+  <source>Thousands</source>
+        <target>Tausender</target>
+</trans-unit>
+<trans-unit id="s9fc2c66c33d5f51b">
+  <source>Ten thousands</source>
+        <target>Zehntausender</target>
+</trans-unit>
+<trans-unit id="s8d8bb7f1dd82488c">
+  <source>Hundred thousands</source>
+        <target>Hunderttausender</target>
+</trans-unit>
+<trans-unit id="sf54df76a320d282c">
+  <source>Millions</source>
+        <target>Millionen</target>
+</trans-unit>
+<trans-unit id="se5c2910a65ccfb35">
+  <source>Change the counters first.</source>
+        <target>Ändere zuerst die Plättchen.</target>
+</trans-unit>
+<trans-unit id="s88b8789a05a99d24">
+  <source>Write the result first.</source>
+        <target>Schreibe zuerst das Ergebnis.</target>
+</trans-unit>
+<trans-unit id="saa1ee3f234208064">
+  <source>Remove a counter from <x id="0" equiv-text="${this.columnTitle(index)}"/></source>
+        <target>Ein Plättchen aus <x id="0" equiv-text="${this.columnTitle(index)}"/> entfernen</target>
+</trans-unit>
+<trans-unit id="s92713bc23a6bf7b2">
+  <source>Add a counter to <x id="0" equiv-text="${this.columnTitle(index)}"/></source>
+        <target>Ein Plättchen zu <x id="0" equiv-text="${this.columnTitle(index)}"/> hinzufügen</target>
+</trans-unit>
+<trans-unit id="s88e8f7a7623d2a67">
+  <source>Ten counters become one in the next column.</source>
+        <target>Zehn Plättchen werden zu einem in der nächsten Spalte.</target>
+</trans-unit>
+<trans-unit id="sd11fc5474894c6c5">
+  <source>Bundle</source>
+        <target>Bündeln</target>
+</trans-unit>
+<trans-unit id="s74b3ade395baf1b3">
+  <source>One counter becomes ten in the column before.</source>
+        <target>Ein Plättchen wird zu zehn in der Spalte davor.</target>
+</trans-unit>
+<trans-unit id="s504d93562e9f07b2">
+  <source>Unbundle</source>
+        <target>Entbündeln</target>
+</trans-unit>
+<trans-unit id="s8e5a59dca7ca7e8f">
+  <source>Counters show <x id="0" equiv-text="${new Intl.NumberFormat(this.locale).format(this.value)}"/></source>
+        <target>Die Plättchen zeigen <x id="0" equiv-text="${new Intl.NumberFormat(this.locale).format(this.value)}"/></target>
+</trans-unit>
+<trans-unit id="s64f4420559d736c2">
+  <source>Result, <x id="0" equiv-text="${this.columnTitle(index)}"/></source>
+        <target>Ergebnis, <x id="0" equiv-text="${this.columnTitle(index)}"/></target>
+</trans-unit>
+<trans-unit id="s0b8efd5880131486">
+  <source>Carry, <x id="0" equiv-text="${this.columnTitle(index)}"/></source>
+        <target>Übertrag, <x id="0" equiv-text="${this.columnTitle(index)}"/></target>
+</trans-unit>
+<trans-unit id="s4db737aac942d9f5">
+  <source>Chart and solution</source>
+        <target>Tafel und Lösung</target>
+</trans-unit>
+<trans-unit id="sae6147c2d74964be">
+  <source>Number to show</source>
+        <target>Darzustellende Zahl</target>
+</trans-unit>
+<trans-unit id="sab3f8c3315102340">
+  <source>Counters at the start, from the highest column (such as 1 0 12 3)</source>
+        <target>Plättchen am Anfang, von der höchsten Spalte an (zum Beispiel 1 0 12 3)</target>
+</trans-unit>
+<trans-unit id="s4ca9e43cc1c59729">
+  <source>Numbers</source>
+        <target>Zahlen</target>
+</trans-unit>
+<trans-unit id="s4354b2928ac0722f">
+  <source>Numbers (the first minus the others)</source>
+        <target>Zahlen (die erste minus die anderen)</target>
+</trans-unit>
+<trans-unit id="s21439a3244f7a969">
+  <source>Numbers to add</source>
+        <target>Zahlen zum Addieren</target>
+</trans-unit>
+<trans-unit id="s22ab4805c50e3ad0">
+  <source>Result: <x id="0" equiv-text="${this.result}"/></source>
+        <target>Ergebnis: <x id="0" equiv-text="${this.result}"/></target>
+</trans-unit>
+<trans-unit id="s9231279f9f7db6e8">
+  <source>The result is negative.</source>
+        <target>Das Ergebnis ist negativ.</target>
+</trans-unit>
+<trans-unit id="sa6e8c48d48678159">
+  <source>Bundle the columns with more than 9 counters.</source>
+        <target>Bündle die Spalten mit mehr als 9 Plättchen.</target>
+</trans-unit>
+</body>
+</file>
+</xliff>

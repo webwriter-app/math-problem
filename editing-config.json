@@ -1,0 +1,367 @@
+{
+  ".": {
+    "label": {
+      "_": "Maths tasks",
+      "en": "Maths tasks",
+      "de": "Mathe-Aufgaben"
+    },
+    "description": {
+      "_": "Maths tasks for quizzes: formula answers checked for equivalence, coordinate planes and function graphs, number lines, place-value charts, hundred charts, generated arithmetic practice and problems with blanks and worked solutions.",
+      "en": "Maths tasks for quizzes: formula answers checked for equivalence, coordinate planes and function graphs, number lines, place-value charts, hundred charts, generated arithmetic practice and problems with blanks and worked solutions.",
+      "de": "Mathe-Aufgaben für Quizze: Formelantworten mit Äquivalenzprüfung, Koordinatensysteme und Funktionsgraphen, Zahlenstrahle, Stellenwerttafeln, Hundertertafeln, erzeugte Rechenübungen und Aufgaben mit Lücken und Musterlösungen."
+    }
+  },
+  "./widgets/webwriter-formula": {
+    "isolating": true,
+    "uninsertable": true,
+    "split": "line",
+    "content": "webwriter-quiz-hint? p webwriter-quiz-feedback?",
+    "resize": "inline",
+    "label": {
+      "_": "Formula answer",
+      "en": "Formula answer",
+      "de": "Formelantwort"
+    }
+  },
+  "./widgets/webwriter-math-problem": {
+    "isolating": true,
+    "uninsertable": true,
+    "split": "line",
+    "content": "webwriter-quiz-hint? p flow* webwriter-math-step* webwriter-quiz-feedback?",
+    "resize": "inline",
+    "label": {
+      "_": "Problem with steps",
+      "en": "Problem with steps",
+      "de": "Aufgabe mit Lösungsschritten"
+    },
+    "excludedDescendants": [
+      "webwriter-math-problem",
+      "webwriter-formula",
+      "webwriter-arithmetic",
+      "webwriter-quiz-results",
+      "webwriter-choice",
+      "webwriter-true-false",
+      "webwriter-order",
+      "webwriter-text",
+      "webwriter-gap",
+      "webwriter-numeric",
+      "webwriter-mark",
+      "webwriter-pairing",
+      "webwriter-categorize",
+      "webwriter-speech",
+      "webwriter-dictation",
+      "webwriter-image",
+      "webwriter-image-placements",
+      "webwriter-drawing"
+    ]
+  },
+  "./widgets/webwriter-math-blank": {
+    "group": "phrasing",
+    "inline": true,
+    "isolating": false,
+    "marks": "",
+    "uninsertable": true,
+    "label": {
+      "_": "Answer blank",
+      "en": "Answer blank",
+      "de": "Antwortlücke"
+    }
+  },
+  "./widgets/webwriter-math-step": {
+    "group": "",
+    "content": "flow+",
+    "isolating": true,
+    "split": "line",
+    "resize": "none",
+    "uninsertable": true,
+    "label": {
+      "_": "Solution step",
+      "en": "Solution step",
+      "de": "Lösungsschritt"
+    }
+  },
+  "./widgets/webwriter-arithmetic": {
+    "isolating": true,
+    "uninsertable": true,
+    "split": "line",
+    "content": "webwriter-quiz-hint? p webwriter-quiz-feedback?",
+    "resize": "inline",
+    "label": {
+      "_": "Arithmetic practice",
+      "en": "Arithmetic practice",
+      "de": "Rechenübung"
+    }
+  },
+  "./widgets/webwriter-coordinate-plane": {
+    "isolating": true,
+    "uninsertable": true,
+    "split": "line",
+    "content": "webwriter-quiz-hint? p? webwriter-quiz-feedback?",
+    "resize": "inline",
+    "label": {
+      "_": "Coordinate plane",
+      "en": "Coordinate plane",
+      "de": "Koordinatensystem"
+    }
+  },
+  "./widgets/webwriter-number-line": {
+    "isolating": true,
+    "uninsertable": true,
+    "split": "line",
+    "content": "webwriter-quiz-hint? p? webwriter-quiz-feedback?",
+    "resize": "inline",
+    "label": {
+      "_": "Number line",
+      "en": "Number line",
+      "de": "Zahlenstrahl"
+    }
+  },
+  "./widgets/webwriter-place-value": {
+    "isolating": true,
+    "uninsertable": true,
+    "split": "line",
+    "content": "webwriter-quiz-hint? p? webwriter-quiz-feedback?",
+    "resize": "inline",
+    "label": {
+      "_": "Place-value chart",
+      "en": "Place-value chart",
+      "de": "Stellenwerttafel"
+    }
+  },
+  "./widgets/webwriter-hundred-chart": {
+    "isolating": true,
+    "uninsertable": true,
+    "split": "line",
+    "content": "webwriter-quiz-hint? p? webwriter-quiz-feedback?",
+    "resize": "inline",
+    "label": {
+      "_": "Hundred chart",
+      "en": "Hundred chart",
+      "de": "Hundertertafel"
+    }
+  },
+  "./snippets/formula": {
+    "iconWidget": "webwriter-formula",
+    "category": {
+      "_": "Maths",
+      "en": "Maths",
+      "de": "Mathe"
+    },
+    "dependencies": [
+      "@webwriter/tasks"
+    ],
+    "label": {
+      "_": "Formula answer",
+      "en": "Formula answer",
+      "de": "Formelantwort"
+    }
+  },
+  "./snippets/formula-unit": {
+    "iconWidget": "webwriter-formula",
+    "category": {
+      "_": "Maths",
+      "en": "Maths",
+      "de": "Mathe"
+    },
+    "dependencies": [
+      "@webwriter/tasks"
+    ],
+    "label": {
+      "_": "Answer with unit",
+      "en": "Answer with unit",
+      "de": "Antwort mit Einheit"
+    }
+  },
+  "./snippets/math-problem": {
+    "iconWidget": "webwriter-math-problem",
+    "category": {
+      "_": "Maths",
+      "en": "Maths",
+      "de": "Mathe"
+    },
+    "dependencies": [
+      "@webwriter/tasks"
+    ],
+    "label": {
+      "_": "Problem with steps",
+      "en": "Problem with steps",
+      "de": "Aufgabe mit Lösungsschritten"
+    }
+  },
+  "./snippets/worked-example": {
+    "iconWidget": "webwriter-math-problem",
+    "category": {
+      "_": "Maths",
+      "en": "Maths",
+      "de": "Mathe"
+    },
+    "dependencies": [
+      "@webwriter/tasks"
+    ],
+    "label": {
+      "_": "Worked example to complete",
+      "en": "Worked example to complete",
+      "de": "Lösungsbeispiel zum Ergänzen"
+    }
+  },
+  "./snippets/arithmetic": {
+    "iconWidget": "webwriter-arithmetic",
+    "category": {
+      "_": "Maths",
+      "en": "Maths",
+      "de": "Mathe"
+    },
+    "dependencies": [
+      "@webwriter/tasks"
+    ],
+    "label": {
+      "_": "Arithmetic practice",
+      "en": "Arithmetic practice",
+      "de": "Rechenübung"
+    }
+  },
+  "./snippets/linear-equations": {
+    "iconWidget": "webwriter-arithmetic",
+    "category": {
+      "_": "Maths",
+      "en": "Maths",
+      "de": "Mathe"
+    },
+    "dependencies": [
+      "@webwriter/tasks"
+    ],
+    "label": {
+      "_": "Linear equations",
+      "en": "Linear equations",
+      "de": "Lineare Gleichungen"
+    }
+  },
+  "./snippets/coordinate-plane": {
+    "iconWidget": "webwriter-coordinate-plane",
+    "category": {
+      "_": "Maths",
+      "en": "Maths",
+      "de": "Mathe"
+    },
+    "dependencies": [
+      "@webwriter/tasks"
+    ],
+    "label": {
+      "_": "Plot points",
+      "en": "Plot points",
+      "de": "Punkte eintragen"
+    }
+  },
+  "./snippets/function-sketch": {
+    "iconWidget": "webwriter-coordinate-plane",
+    "category": {
+      "_": "Maths",
+      "en": "Maths",
+      "de": "Mathe"
+    },
+    "dependencies": [
+      "@webwriter/tasks"
+    ],
+    "label": {
+      "_": "Sketch a graph",
+      "en": "Sketch a graph",
+      "de": "Graph skizzieren"
+    }
+  },
+  "./snippets/function-figure": {
+    "iconWidget": "webwriter-coordinate-plane",
+    "category": {
+      "_": "Figures",
+      "en": "Figures",
+      "de": "Abbildungen"
+    },
+    "dependencies": [
+      "@webwriter/tasks"
+    ],
+    "label": {
+      "_": "Function graphs (figure)",
+      "en": "Function graphs (figure)",
+      "de": "Funktionsgraphen (Abbildung)"
+    }
+  },
+  "./snippets/number-line": {
+    "iconWidget": "webwriter-number-line",
+    "category": {
+      "_": "Maths",
+      "en": "Maths",
+      "de": "Mathe"
+    },
+    "dependencies": [
+      "@webwriter/tasks"
+    ],
+    "label": {
+      "_": "Number line",
+      "en": "Number line",
+      "de": "Zahlenstrahl"
+    }
+  },
+  "./snippets/number-line-jumps": {
+    "iconWidget": "webwriter-number-line",
+    "category": {
+      "_": "Maths",
+      "en": "Maths",
+      "de": "Mathe"
+    },
+    "dependencies": [
+      "@webwriter/tasks"
+    ],
+    "label": {
+      "_": "Jumps on the number line",
+      "en": "Jumps on the number line",
+      "de": "Sprünge am Zahlenstrahl"
+    }
+  },
+  "./snippets/place-value": {
+    "iconWidget": "webwriter-place-value",
+    "category": {
+      "_": "Maths",
+      "en": "Maths",
+      "de": "Mathe"
+    },
+    "dependencies": [
+      "@webwriter/tasks"
+    ],
+    "label": {
+      "_": "Place-value chart",
+      "en": "Place-value chart",
+      "de": "Stellenwerttafel"
+    }
+  },
+  "./snippets/written-addition": {
+    "iconWidget": "webwriter-place-value",
+    "category": {
+      "_": "Maths",
+      "en": "Maths",
+      "de": "Mathe"
+    },
+    "dependencies": [
+      "@webwriter/tasks"
+    ],
+    "label": {
+      "_": "Written addition",
+      "en": "Written addition",
+      "de": "Schriftliche Addition"
+    }
+  },
+  "./snippets/hundred-chart": {
+    "iconWidget": "webwriter-hundred-chart",
+    "category": {
+      "_": "Maths",
+      "en": "Maths",
+      "de": "Mathe"
+    },
+    "dependencies": [
+      "@webwriter/tasks"
+    ],
+    "label": {
+      "_": "Hundred chart",
+      "en": "Hundred chart",
+      "de": "Hundertertafel"
+    }
+  }
+}

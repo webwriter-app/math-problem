@@ -1,0 +1,409 @@
+/// <reference types="mocha" />
+import "mocha/mocha.js";
+import { getMochaConfig } from "@webwriter/build/test";
+import { resultsOf, tasksOf } from "@webwriter/tasks/api";
+import "@webwriter/tasks/widgets/webwriter-quiz-hint.js";
+import "@webwriter/tasks/widgets/webwriter-quiz-feedback.js";
+import "@webwriter/tasks/widgets/webwriter-quiz-results.js";
+import { decryptValue } from "../src/components/encrypted-property";
+import { loadMath } from "../src/model/expression";
+import "../src/widgets/webwriter-arithmetic";
+import "../src/widgets/webwriter-coordinate-plane";
+import "../src/widgets/webwriter-formula";
+import "../src/widgets/webwriter-hundred-chart";
+import "../src/widgets/webwriter-math-problem";
+import "../src/widgets/webwriter-number-line";
+import "../src/widgets/webwriter-place-value";
+import editingConfig from "../editing-config.json";
+import { exports as packageExports } from "../package.json";
+import { assert, done, editMode, frame, key, mount, typeFormula, typeText, unmount, until, type Any } from "./helpers";
+
+mocha.setup(getMochaConfig());
+
+const shadow = (el: Element) => (el as Any).shadowRoot as ShadowRoot;
+const $ = <T extends Element = HTMLElement>(el: Element, selector: string) => shadow(el).querySelector<T>(selector)!;
+const $$ = <T extends Element = HTMLElement>(el: Element, selector: string) => Array.from(shadow(el).querySelectorAll<T>(selector));
+
+async function mountWidget<T = Any>(html: string, selector?: string): Promise<T> {
+	const host = mount(html);
+	const el = (selector ? host.querySelector(selector) : host.firstElementChild)!;
+	await done(el);
+	return el as T;
+}
+
+describe("Package", () => {
+	it("configures every widget and snippet it exports", () => {
+		const keys = Object.keys(packageExports).filter(key => key.startsWith("./widgets/") && key.endsWith(".*")).map(key => key.slice(0, -2));
+		for (const key of keys) assert.property(editingConfig, key, `editing config of ${key}`);
+		for (const key of Object.keys(packageExports).filter(key => key.startsWith("./snippets/"))) {
+			const config = (editingConfig as Any)[key.replace(/\.html$/, "")];
+			assert.ok(config, `editing config of ${key}`);
+			assert.deepEqual(config.dependencies, ["@webwriter/tasks"]);
+		}
+	});
+});
+
+describe("Formula answer", function () {
+	this.timeout(30000);
+	before(() => loadMath());
+	afterEach(unmount);
+
+	it("accepts equivalent answers and publishes score and complete", async () => {
+		const el = await mountWidget(`<webwriter-formula solution="2x+2"><p slot="prompt">Multiply out 2(x+1).</p></webwriter-formula>`);
+		assert.equal(el.signals.score.get(), 0);
+		assert.isFalse(el.signals.complete.get());
+		typeFormula($(el, "math-input"), "2(x+1)");
+		await el.updateComplete;
+		$(el, "button.check").click();
+		await el.updateComplete;
+		assert.equal(el.signals.score.get(), 1);
+		assert.isTrue(el.signals.complete.get());
+		assert.equal($(el, ".result").dataset.state, "correct");
+		$(el, "button.retry").click();
+		await el.updateComplete;
+		assert.isFalse(el.signals.complete.get());
+		typeFormula($(el, "math-input"), "2x+1");
+		assert.equal(el.checkAnswer(true), 0);
+	});
+
+	it("asks for a unit and converts it", async () => {
+		const el = await mountWidget(`<webwriter-formula solution="25" unit="m/s"><p slot="prompt">Speed?</p></webwriter-formula>`);
+		typeFormula($(el, "math-input"), "90");
+		await el.updateComplete;
+		assert.equal(el.checkAnswer(true), 0, "no unit");
+		typeText($(el, "input.unit-field"), "km/h");
+		assert.equal(el.checkAnswer(true), 1);
+	});
+
+	it("reveals hint paragraphs one at a time without changing the document", async () => {
+		const el = await mountWidget(`<webwriter-formula solution="1">
+			<webwriter-quiz-hint slot="hint"><p>First</p><p>Second</p></webwriter-quiz-hint>
+			<p slot="prompt">Q</p>
+		</webwriter-formula>`);
+		const before = el.outerHTML;
+		$(el, "button.show-hint").click();
+		await el.updateComplete;
+		assert.equal($(el, ".hint-steps").textContent!.trim(), "First");
+		$(el, "button.show-hint").click();
+		await el.updateComplete;
+		assert.include($(el, ".hint-steps").textContent, "Second");
+		assert.notOk($(el, "button.show-hint"));
+		assert.equal(el.outerHTML, before);
+	});
+
+	it("leaves plain solutions alone in read mode and obfuscates them in edit mode", async () => {
+		const read = await mountWidget(`<webwriter-formula solution="2x+2"><p slot="prompt">Q</p></webwriter-formula>`);
+		assert.equal(read.getAttribute("solution"), "2x+2");
+		unmount();
+		const host = mount(`<webwriter-formula solution="2x+2"><p slot="prompt">Q</p></webwriter-formula>`);
+		const el = host.firstElementChild!;
+		editMode(el);
+		await done(el);
+		await until(() => el.getAttribute("solution") !== "2x+2", "obfuscated solution");
+		assert.notInclude(el.getAttribute("solution")!, "2x");
+		assert.equal(decryptValue(el.getAttribute("solution")), "2x+2");
+	});
+
+	it("writes the author's solution to the document, obfuscated", async () => {
+		const host = mount(`<webwriter-formula><p slot="prompt">Q</p></webwriter-formula>`);
+		const el = host.firstElementChild as Any;
+		editMode(el);
+		await done(el);
+		const author = await until(() => $(el, ".author math-input"), "solution field");
+		typeFormula(author, "x^2-1");
+		await until(() => el.hasAttribute("solution"), "solution attribute");
+		assert.notInclude(el.getAttribute("solution"), "x^2");
+		assert.equal(decryptValue(el.getAttribute("solution")), "x^2-1");
+	});
+
+	it("keeps MathLive inside the widget", async () => {
+		const sheets = document.adoptedStyleSheets.length;
+		const bodyChildren = document.body.children.length;
+		const el = await mountWidget(`<webwriter-formula solution="x"><p slot="prompt">Q</p></webwriter-formula>`);
+		const input = $(el, "math-input");
+		const field = await until(() => shadow(input).querySelector<HTMLElement>("math-field"), "MathLive field", 20000);
+		field.focus();
+		(field as Any).executeCommand(["insert", "\\frac{1}{2}"]);
+		field.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, composed: true, cancelable: true }));
+		await frame(5);
+		assert.equal(document.body.children.length, bodyChildren + 1, "only the test host");
+		assert.equal(document.adoptedStyleSheets.length, sheets, "no document stylesheets");
+		assert.isFalse(document.body.classList.contains("ML__fonts-did-not-load"));
+		assert.ok([...document.fonts].some(font => font.family.replace(/"/g, "") === "KaTeX_Main"), "bundled fonts");
+		const requests = performance.getEntriesByType("resource").map(entry => entry.name);
+		const other = requests.filter(url => new URL(url).origin !== location.origin || !/(\.(js|css)|^\/__\w+|^\/favicon\.ico)$/.test(new URL(url).pathname));
+		assert.isEmpty(other, `no fonts, sounds or other files from the network: ${other.join(", ")}`);
+	});
+});
+
+describe("Task Results", function () {
+	this.timeout(30000);
+	before(() => loadMath());
+	afterEach(unmount);
+
+	it("finds, grades and resets the maths tasks, and skips figures", async () => {
+		const host = mount(`
+			<webwriter-formula id="formula" solution="x=4" points="2"><p slot="prompt">Solve 2x = 8.</p></webwriter-formula>
+			<webwriter-coordinate-plane id="figure" mode="display" functions='["x^2"]'><p slot="prompt">A parabola</p></webwriter-coordinate-plane>
+			<webwriter-hundred-chart id="chart" solution="[2,4]" size="10"><p slot="prompt">Even numbers</p></webwriter-hundred-chart>
+			<webwriter-quiz-results id="results"></webwriter-quiz-results>`);
+		const formula = host.querySelector<Any>("#formula")!;
+		const chart = host.querySelector<Any>("#chart")!;
+		const figure = host.querySelector<Any>("#figure")!;
+		const results = host.querySelector<Any>("#results")!;
+		for (const el of [formula, chart, figure, results]) await done(el);
+		await frame(3);
+		assert.strictEqual(resultsOf(formula), results);
+		assert.deepEqual(tasksOf(results).map(task => task.id), ["formula", "chart"]);
+		typeFormula($(formula, "math-input"), "4");
+		$$(chart, "button.cell").find(cell => cell.textContent === "2")!.click();
+		await formula.updateComplete;
+		const submit = await until(() => $(results, ".submit"), "submit button");
+		submit.click();
+		await until(() => formula.signals.complete.get(), "submitted");
+		assert.equal(formula.signals.score.get(), 1);
+		assert.equal(chart.signals.score.get(), 0.5);
+		assert.isTrue(chart.signals.complete.get());
+		$(results, ".reset").click();
+		await until(() => !formula.signals.complete.get(), "reset");
+		assert.equal(formula.signals.score.get(), 0);
+	});
+
+	it("flags unanswered tasks", async () => {
+		const host = mount(`
+			<webwriter-arithmetic id="a" seed="1" count="2"><p slot="prompt">Q</p></webwriter-arithmetic>
+			<webwriter-quiz-results id="results"></webwriter-quiz-results>`);
+		const task = host.querySelector<Any>("#a")!;
+		const results = host.querySelector<Any>("#results")!;
+		await done(task);
+		await done(results);
+		assert.isFalse(task.checkValidity());
+		task.showRequiredWarning(true);
+		await task.updateComplete;
+		assert.ok($(task, ".badge.warning"));
+	});
+});
+
+describe("Generated arithmetic", function () {
+	this.timeout(20000);
+	afterEach(unmount);
+
+	it("shows the same problems for the same seed and grades each", async () => {
+		const html = `<webwriter-arithmetic seed="4711" count="4" operations="add subtract"><p slot="prompt">Q</p></webwriter-arithmetic>`;
+		const el = await mountWidget(html);
+		const text = $(el, ".problems").textContent!.replace(/\s+/g, " ");
+		const other = await mountWidget(html);
+		assert.equal($(other, ".problems").textContent!.replace(/\s+/g, " "), text);
+		const problems = el.problems;
+		const inputs = $$<HTMLInputElement>(el, "input.number-field");
+		assert.lengthOf(inputs, 4);
+		typeText(inputs[0], String(problems[0].answer));
+		typeText(inputs[1], String(problems[1].answer));
+		typeText(inputs[2], String(problems[2].answer + 1));
+		assert.equal(el.checkAnswer(true), 0.5);
+	});
+
+	it("gets a seed of its own in edit mode, and new problems on request", async () => {
+		const host = mount(`<webwriter-arithmetic><p slot="prompt">Q</p></webwriter-arithmetic>`);
+		const el = host.firstElementChild as Any;
+		editMode(el);
+		await done(el);
+		const seed = await until(() => el.getAttribute("seed"), "seed attribute");
+		el.newProblems();
+		await el.updateComplete;
+		assert.notEqual(el.getAttribute("seed"), seed);
+	});
+
+	it("solves linear equations in a formula field", async () => {
+		await loadMath();
+		const el = await mountWidget(`<webwriter-arithmetic kind="linear-equation" seed="9" count="2" answer-input="formula"><p slot="prompt">Q</p></webwriter-arithmetic>`);
+		const fields = $$(el, "math-input");
+		typeFormula(fields[0], `x=${el.problems[0].answer}`);
+		typeFormula(fields[1], String(el.problems[1].answer));
+		assert.equal(el.checkAnswer(true), 1);
+	});
+});
+
+describe("Coordinate plane", function () {
+	this.timeout(20000);
+	before(() => loadMath());
+	afterEach(unmount);
+
+	it("grades plotted points from the keyboard", async () => {
+		const el = await mountWidget(`<webwriter-coordinate-plane solution='[{"x":2,"y":1}]'><p slot="prompt">Plot (2|1).</p></webwriter-coordinate-plane>`);
+		$$(el, ".controls button")[0].click();
+		await el.updateComplete;
+		const handle = await until(() => $(el, ".handle"), "point");
+		key(handle, "ArrowRight", 2);
+		key(handle, "ArrowUp");
+		await el.updateComplete;
+		assert.include($(el, ".coordinates").textContent, "(2 | 1)");
+		assert.equal(el.checkAnswer(true), 1);
+	});
+
+	it("reads coordinates of marked points", async () => {
+		const el = await mountWidget(`<webwriter-coordinate-plane mode="read" marks='[{"x":-3,"y":2,"label":"P"}]'><p slot="prompt">Read P.</p></webwriter-coordinate-plane>`);
+		const [x, y] = $$<HTMLInputElement>(el, ".read-fields input");
+		typeText(x, "-3");
+		typeText(y, "1");
+		assert.equal(el.checkAnswer(true), 0.5);
+	});
+
+	it("draws a figure without a task card", async () => {
+		const el = await mountWidget(`<webwriter-coordinate-plane mode="display" functions='["f(x) = x^2"]'><p slot="prompt">Caption</p></webwriter-coordinate-plane>`);
+		await until(() => $(el, "path.graph"), "graph");
+		assert.ok($(el, "figure"));
+		assert.notOk($(el, ".task-actions"));
+		assert.equal($(el, "path.graph").getAttribute("d")!.slice(0, 1), "M");
+	});
+});
+
+describe("Number line", function () {
+	this.timeout(20000);
+	afterEach(unmount);
+
+	it("places numbers from the keyboard", async () => {
+		const el = await mountWidget(`<webwriter-number-line min="0" max="10" solution="[3]"><p slot="prompt">Place 3.</p></webwriter-number-line>`);
+		const svg = $(el, "svg");
+		key(svg, "ArrowRight", 3);
+		key(svg, "Enter");
+		await el.updateComplete;
+		assert.equal(el.checkAnswer(true), 1);
+	});
+
+	it("checks jumps", async () => {
+		const el = await mountWidget(`<webwriter-number-line mode="jumps" min="0" max="20" solution="[8,10,15]"><p slot="prompt">8 + 7</p></webwriter-number-line>`);
+		const svg = $(el, "svg");
+		key(svg, "ArrowRight", 8);
+		key(svg, "Enter");
+		key(svg, "ArrowRight", 2);
+		key(svg, "Enter");
+		key(svg, "ArrowRight", 4);
+		key(svg, "Enter");
+		await el.updateComplete;
+		assert.lengthOf($$(el, ".answer .arc"), 2);
+		assert.closeTo(el.checkAnswer(true), 2 / 3, 1e-9);
+	});
+});
+
+describe("Hundred chart", function () {
+	this.timeout(20000);
+	afterEach(unmount);
+
+	it("checks filled-in numbers", async () => {
+		const el = await mountWidget(`<webwriter-hundred-chart mode="fill" size="20" missing="[7,14]"><p slot="prompt">Q</p></webwriter-hundred-chart>`);
+		const inputs = $$<HTMLInputElement>(el, "input");
+		assert.lengthOf(inputs, 2);
+		typeText(inputs[0], "7");
+		typeText(inputs[1], "15");
+		assert.equal(el.checkAnswer(true), 0.5);
+	});
+});
+
+describe("Place-value chart", function () {
+	this.timeout(20000);
+	afterEach(unmount);
+
+	it("bundles counters", async () => {
+		const el = await mountWidget(`<webwriter-place-value start="[0,1,12,3]" solution="223" canonical><p slot="prompt">Q</p></webwriter-place-value>`);
+		const tens = $$(el, ".column")[2];
+		assert.ok(tens, "tens column");
+		const bundle = Array.from(tens.querySelectorAll<HTMLButtonElement>("button")).find(button => button.textContent!.includes("10 → 1"))!;
+		bundle.click();
+		await el.updateComplete;
+		assert.equal(el.checkAnswer(true), 1);
+	});
+
+	it("checks written addition with carries", async () => {
+		const el = await mountWidget(`<webwriter-place-value mode="add" operands="[347,285]" check-carries><p slot="prompt">Q</p></webwriter-place-value>`);
+		const digits = $$<HTMLInputElement>(el, ".row.result input");
+		const carries = $$<HTMLInputElement>(el, ".row.carry input");
+		// 347 + 285 = 632, written in the last three columns; carries into the tens and hundreds.
+		const result = ["", "6", "3", "2"];
+		digits.forEach((input, index) => result[index] && typeText(input, result[index]));
+		const carryInputs = carries.slice(-2);
+		typeText(carryInputs[0], "1");
+		typeText(carryInputs[1], "1");
+		assert.equal(el.checkAnswer(true), 1);
+	});
+});
+
+describe("Problem with steps", function () {
+	this.timeout(30000);
+	before(() => loadMath());
+	afterEach(unmount);
+
+	const problem = `<webwriter-math-problem>
+		<p slot="prompt">Solve x² − 5x + 6 = 0.</p>
+		<p>x₁ = <webwriter-math-blank type="number" solution="2"></webwriter-math-blank>, all: <webwriter-math-blank solution="2; 3"></webwriter-math-blank></p>
+		<webwriter-math-step kind="hint"><p>Factorise.</p></webwriter-math-step>
+		<webwriter-math-step><p>(x − 2)(x − 3) = 0</p></webwriter-math-step>
+	</webwriter-math-problem>`;
+
+	it("gives credit per blank", async () => {
+		const el = await mountWidget(problem);
+		const [first, second] = el.blanks as Any[];
+		await done(first);
+		await done(second);
+		typeText(shadow(first).querySelector("input")!, "2");
+		await until(() => shadow(second).querySelector("math-input"), "formula blank");
+		typeFormula(shadow(second).querySelector("math-input")!, "3; 2");
+		assert.isTrue(el.checkValidity());
+		assert.equal(el.checkAnswer(true), 1);
+		typeFormula(shadow(second).querySelector("math-input")!, "3");
+		assert.equal(el.checkAnswer(true), 0.5);
+	});
+
+	it("reveals steps one at a time", async () => {
+		const el = await mountWidget(problem);
+		const steps = el.stepElements as Any[];
+		await done(steps[0]);
+		assert.isFalse(steps[0].checkVisibility());
+		$(el, "button.show-step").click();
+		await el.updateComplete;
+		await steps[0].updateComplete;
+		assert.isTrue(steps[0].checkVisibility());
+		assert.isFalse(steps[1].checkVisibility());
+		$(el, "button.show-step").click();
+		await el.updateComplete;
+		await steps[1].updateComplete;
+		assert.isTrue(steps[1].checkVisibility());
+	});
+
+	it("grades a WeBWorK problem as the ingest writes it", async () => {
+		const el = await mountWidget(`<webwriter-math-problem steps="after-submit">
+			<webwriter-quiz-hint slot="hint"><p>Use the power rule.</p></webwriter-quiz-hint>
+			<p slot="prompt">Let <math><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>1</mn></math>.</p>
+			<p>f′(x) = <webwriter-math-blank solution="6x-4" label="f′(x)"></webwriter-math-blank></p>
+			<p>f′(2) = <webwriter-math-blank type="number" solution="8" label="f′(2)"></webwriter-math-blank></p>
+			<p>At x = 2, f is <webwriter-math-blank type="choice" choices='["increasing","decreasing"]' solution="increasing" label="behaviour at 2"></webwriter-math-blank>.</p>
+			<webwriter-math-step><p>Differentiate term by term: (3x²)′ = 6x, (−4x)′ = −4 and (1)′ = 0.</p></webwriter-math-step>
+			<webwriter-math-step><p>So f′(x) = 6x − 4.</p></webwriter-math-step>
+			<webwriter-math-step><p>f′(2) = 6 · 2 − 4 = 8 &gt; 0, so f is increasing at 2.</p></webwriter-math-step>
+			<webwriter-quiz-feedback slot="feedback"><p>The derivative of ax² + bx + c is 2ax + b.</p></webwriter-quiz-feedback>
+		</webwriter-math-problem>`);
+		const [formula, number, choice] = el.blanks as Any[];
+		for (const blank of el.blanks) await done(blank);
+		await until(() => shadow(formula).querySelector("math-input"), "formula blank");
+		typeFormula(shadow(formula).querySelector("math-input")!, "2(3x-2)");
+		typeText(shadow(number).querySelector("input")!, "8");
+		const select = shadow(choice).querySelector("select")!;
+		select.value = "increasing";
+		select.dispatchEvent(new Event("change", { bubbles: true, composed: true }));
+		assert.equal(el.checkAnswer(true), 1);
+		assert.isFalse((el.stepElements as Any[])[0].checkVisibility(), "the solution waits for submitting");
+		$(el, "button.check").click();
+		await el.updateComplete;
+		await frame(2);
+		assert.isTrue(el.signals.complete.get());
+		assert.equal(el.signals.score.get(), 1);
+		assert.isTrue((el.stepElements as Any[]).every((step: Any) => step.checkVisibility()), "all steps after submitting");
+	});
+
+	it("is not graded without blanks", async () => {
+		const el = await mountWidget(`<webwriter-math-problem><p slot="prompt">Read the worked example.</p><webwriter-math-step><p>Step</p></webwriter-math-step></webwriter-math-problem>`);
+		assert.isUndefined(el.checkAnswer);
+	});
+});
+
+mocha.run();

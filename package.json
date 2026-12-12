@@ -1,0 +1,148 @@
+{
+  "name": "@webwriter/math-problem",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Maths tasks for quizzes: formula answers, graphs, number lines, place-value charts, generated arithmetic and multi-part problems with worked solutions.",
+  "keywords": [
+    "webwriter-widget",
+    "widget-practical",
+    "isced2011-1",
+    "isced2011-2",
+    "isced2011-3",
+    "isced2011-4",
+    "isced2011-5",
+    "isced2011-6",
+    "iscedf2013-05",
+    "iscedf2013-06",
+    "iscedf2013-07",
+    "iscedf2013-01",
+    "widget-editable",
+    "widget-allows-pointer-input",
+    "widget-allows-keyboard-input",
+    "widget-allows-touch-input",
+    "widget-has-content",
+    "widget-responsive",
+    "widget-themeable",
+    "widget-printable",
+    "widget-stateful",
+    "widget-configurable",
+    "widget-reactive",
+    "widget-testable",
+    "widget-supports-shared-dependencies",
+    "widget-supports-dynamic-loading",
+    "quiz",
+    "math",
+    "mathematics",
+    "formula",
+    "graph",
+    "number-line",
+    "webwork",
+    "widget-lang-en",
+    "widget-lang-en-US",
+    "widget-lang-de"
+  ],
+  "license": "MIT",
+  "author": "Frederic Salmen <frederic@fsalmen.de>",
+  "private": true,
+  "customElements": "custom-elements.json",
+  "scripts": {
+    "prepublishOnly": "npx @webwriter/build --shared-dependencies",
+    "dev": "npx @webwriter/build dev --shared-dependencies",
+    "document": "npx @webwriter/build document",
+    "localize": "npx @lit/localize-tools extract && npx @lit/localize-tools build"
+  },
+  "exports": {
+    "./widgets/webwriter-formula.*": {
+      "source": "./src/widgets/webwriter-formula.ts",
+      "default": "./dist/widgets/webwriter-formula.*"
+    },
+    "./widgets/webwriter-formula.icon.svg": "./src/icons/formula.svg",
+    "./widgets/webwriter-math-problem.*": {
+      "source": "./src/widgets/webwriter-math-problem.ts",
+      "default": "./dist/widgets/webwriter-math-problem.*"
+    },
+    "./widgets/webwriter-math-problem.icon.svg": "./src/icons/math-problem.svg",
+    "./widgets/webwriter-math-blank.*": {
+      "source": "./src/widgets/webwriter-math-blank.ts",
+      "default": "./dist/widgets/webwriter-math-blank.*"
+    },
+    "./widgets/webwriter-math-step.*": {
+      "source": "./src/widgets/webwriter-math-step.ts",
+      "default": "./dist/widgets/webwriter-math-step.*"
+    },
+    "./widgets/webwriter-arithmetic.*": {
+      "source": "./src/widgets/webwriter-arithmetic.ts",
+      "default": "./dist/widgets/webwriter-arithmetic.*"
+    },
+    "./widgets/webwriter-arithmetic.icon.svg": "./src/icons/arithmetic.svg",
+    "./widgets/webwriter-coordinate-plane.*": {
+      "source": "./src/widgets/webwriter-coordinate-plane.ts",
+      "default": "./dist/widgets/webwriter-coordinate-plane.*"
+    },
+    "./widgets/webwriter-coordinate-plane.icon.svg": "./src/icons/coordinate-plane.svg",
+    "./widgets/webwriter-number-line.*": {
+      "source": "./src/widgets/webwriter-number-line.ts",
+      "default": "./dist/widgets/webwriter-number-line.*"
+    },
+    "./widgets/webwriter-number-line.icon.svg": "./src/icons/number-line.svg",
+    "./widgets/webwriter-place-value.*": {
+      "source": "./src/widgets/webwriter-place-value.ts",
+      "default": "./dist/widgets/webwriter-place-value.*"
+    },
+    "./widgets/webwriter-place-value.icon.svg": "./src/icons/place-value.svg",
+    "./widgets/webwriter-hundred-chart.*": {
+      "source": "./src/widgets/webwriter-hundred-chart.ts",
+      "default": "./dist/widgets/webwriter-hundred-chart.*"
+    },
+    "./widgets/webwriter-hundred-chart.icon.svg": "./src/icons/hundred-chart.svg",
+    "./snippets/formula.html": "./snippets/formula.html",
+    "./snippets/formula-unit.html": "./snippets/formula-unit.html",
+    "./snippets/math-problem.html": "./snippets/math-problem.html",
+    "./snippets/worked-example.html": "./snippets/worked-example.html",
+    "./snippets/arithmetic.html": "./snippets/arithmetic.html",
+    "./snippets/linear-equations.html": "./snippets/linear-equations.html",
+    "./snippets/coordinate-plane.html": "./snippets/coordinate-plane.html",
+    "./snippets/function-sketch.html": "./snippets/function-sketch.html",
+    "./snippets/function-figure.html": "./snippets/function-figure.html",
+    "./snippets/number-line.html": "./snippets/number-line.html",
+    "./snippets/number-line-jumps.html": "./snippets/number-line-jumps.html",
+    "./snippets/place-value.html": "./snippets/place-value.html",
+    "./snippets/written-addition.html": "./snippets/written-addition.html",
+    "./snippets/hundred-chart.html": "./snippets/hundred-chart.html",
+    "./tests/model.*": {
+      "source": "./tests/model.test.ts",
+      "default": "./dist/tests/model.*"
+    },
+    "./tests/widgets.*": {
+      "source": "./tests/widgets.test.ts",
+      "default": "./dist/tests/widgets.*"
+    },
+    "./icon": "./icon.svg",
+    "./editing-config.json": "./editing-config.json",
+    "./custom-elements.json": "./custom-elements.json"
+  },
+  "dependencies": {
+    "@cortex-js/compute-engine": "^0.204.4",
+    "@lit/localize": "^0.12.2",
+    "@webwriter/lit": "^3.4.1",
+    "@webwriter/widget": "^1.7.0",
+    "lit": "^3.3.3",
+    "mathlive": "^0.111.4"
+  },
+  "optionalDependencies": {
+    "@webwriter/tasks": "^3.2.0"
+  },
+  "prebuiltDependencies": [
+    "@cortex-js/compute-engine",
+    "mathlive"
+  ],
+  "devDependencies": {
+    "@lit/localize-tools": "^0.8.2",
+    "@types/chai": "^5.2.3",
+    "@types/mocha": "^10.0.10",
+    "@webwriter/build": "^1.16.0",
+    "chai": "^6.3.0",
+    "mocha": "^12.0.3",
+    "typescript": "^7.0.2"
+  }
+}
