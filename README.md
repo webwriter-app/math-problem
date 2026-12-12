@@ -6,7 +6,7 @@ Maths tasks for quizzes: formula answers checked for equivalence, coordinate pla
 <!-- webwriter:metadata:end -->
 
 <!-- webwriter:manual:start -->
-Maths tasks for worksheets, quizzes and self-tests. They work like the tasks of `@webwriter/tasks` and with its `<webwriter-quiz-results>`, `<webwriter-quiz-hint>` and `<webwriter-quiz-feedback>`, so load that package too. Each task is a complete card that goes directly into the document. A task checks itself, unless the document has a `<webwriter-quiz-results>`, which submits and scores the tasks before it as one quiz. Each task publishes the signals `score` (0 to 1) and `complete`. Buttons and helper texts follow the `lang` of the task or document: write only the prompt and content in the learners' language. In German, a comma between digits is a decimal comma, so learners separate list items with `;`.
+Maths tasks for worksheets, quizzes and self-tests. They work like the tasks of `@webwriter/tasks` and with its `<webwriter-quiz-results>`, `<webwriter-quiz-hint>` and `<webwriter-quiz-feedback>`, so documents with hints, feedback or a quiz load that package too; the snippets install it. The package also loads without it. In edit mode, the type switcher in a task's top row turns it into a task of any loaded type, a maths task or one of `@webwriter/tasks`, and the type switcher of `@webwriter/tasks` lists the maths tasks: hint, prompt, feedback, `label`, `points`, `hide-scoring` and `rubric` stay. Each task is a complete card that goes directly into the document. A task checks itself, unless the document has a `<webwriter-quiz-results>`, which submits and scores the tasks before it as one quiz. Each task publishes the signals `score` (0 to 1) and `complete`. Buttons and helper texts follow the `lang` of the task or document: write only the prompt and content in the learners' language. In German, a comma between digits is a decimal comma, so learners separate list items with `;`.
 
 ## Which widget to use
 
@@ -17,12 +17,13 @@ Maths tasks for worksheets, quizzes and self-tests. They work like the tasks of 
 - Marking numbers or filling in missing numbers on a hundred chart: `<webwriter-hundred-chart>`.
 - A set of generated problems (+, −, ×, ÷, or linear equations) from a seed: `<webwriter-arithmetic>`.
 - A statement with several answer blanks, hints and a worked solution, as in a WeBWorK problem, or a faded worked example: `<webwriter-math-problem>` with `<webwriter-math-blank>` and `<webwriter-math-step>`.
+- A figure to work in as part of a problem, such as points to plot before answering: an interactive `<webwriter-coordinate-plane>`, `<webwriter-number-line>`, `<webwriter-place-value>` or `<webwriter-hundred-chart>` in the statement or a step of a `<webwriter-math-problem>`. It is a part of the problem, not a task of its own: it has no top row or buttons, the problem checks it with its blanks (each blank and each part counts once; a part with the share of it that is right), and it locks when the problem is submitted. Its `points`, `label` and `grading-method` do not apply. A figure in `mode="display"` stays a figure.
 
 ## Markup
 
 Every task has the frame of `@webwriter/tasks`, in this order: an optional `<webwriter-quiz-hint slot="hint">` (each paragraph is one hint step that learners reveal one at a time), then `<p slot="prompt">`, then the answer content, then an optional `<webwriter-quiz-feedback slot="feedback">`. Only `<webwriter-math-problem>` has answer content in the document: block content with `<webwriter-math-blank>` elements inline, then its `<webwriter-math-step>` elements, each with block content and optionally blanks of its own.
 
-Write formulas in LaTeX (`\frac{1}{2}x^2`) or plain text (`1/2*x^2`, `sqrt(x)`, `x<=3`); lists with `;` (`2; -2`); units such as `m/s`, `km/h`, `cm²` or `J/(kg*K)`. Write `solution` and the other answer attributes in plain text or plain JSON, in single quotes (`solution='[{"x":2,"y":3}]'`). The widgets obfuscate solutions with the format of `@webwriter/tasks` when an author opens the document, so a plain solution in imported markup is fine. Every task takes `self-assess`, where learners tick the criteria of `rubric` after submitting, and `ungraded` as its `grading-method`.
+Write formulas in LaTeX (`\frac{1}{2}x^2`) or plain text (`1/2*x^2`, `sqrt(x)`, `x<=3`); lists with `;` (`2; -2`); units such as `m/s`, `km/h`, `cm²` or `J/(kg*K)`. Write `solution` and the other answer attributes in plain text or plain JSON, in single quotes (`solution='[{"x":2,"y":3}]'`). The widgets obfuscate solutions with the format of `@webwriter/tasks` when an author opens the document; imported markup should write them obfuscated already (see Solution encoding), but a plain solution still works. Every task takes `self-assess`, where learners tick the criteria of `rubric` after submitting, and `ungraded` as its `grading-method`.
 
 ## How answers are checked
 
@@ -36,6 +37,24 @@ Write formulas in LaTeX (`\frac{1}{2}x^2`) or plain text (`1/2*x^2`, `sqrt(x)`, 
 - Positions that learners read or fill in (marked points, number-line marks, missing numbers of a hundred chart) are visible in the markup.
 - Equivalence by sampling can be fooled by answers that differ only outside the sampled range: set `domain` for functions such as `\ln x` or `\sqrt{x}`.
 - Graphs are expressions in `x`; parametric curves, implicit equations and inequalities as regions are not plotted.
+
+## Solution encoding
+
+The `solution` attribute of `<webwriter-formula>`, `<webwriter-math-blank>`, `<webwriter-coordinate-plane>`, `<webwriter-number-line>`, `<webwriter-place-value>` and `<webwriter-hundred-chart>` is obfuscated with version 3 of the format of `@webwriter/tasks` (`src/components/encrypted-property.ts` in both packages). It keeps solutions out of plain sight in the HTML; the key is part of the value, so it is no protection against a learner who decodes it. Tools that write documents, such as importers, should write solutions this way:
+
+1. Take the attribute's text as it would be written in plain form (`6x-4`, `2.5 m/s`, `[{"x":2,"y":1}]`) and encode it as a JSON string, with its quotes: `"6x-4"`. Let `P` be its UTF-8 bytes.
+2. The frame `F` is the length of `P` as a 4-byte unsigned big-endian integer, then `P`, then at least 2 random padding bytes, so many that the length of `F` is a multiple of 8. (The widgets add another 8 bytes in half of the cases, so that lengths say less.)
+3. The key `K` is 16 random bytes. The state `s0`, `s1`, `s2`, `s3` is `K` read as four unsigned 32-bit big-endian integers; if all four are 0, `s0` is 1.
+4. For each byte of `F`, step xorshift128 in 32-bit unsigned arithmetic: `t = s3; s = s0; s3 = s2; s2 = s1; s1 = s; t ^= t << 11; t ^= t >>> 8; s0 = t ^ s ^ (s >>> 19)`. The byte of the cipher text `C` is the byte of `F` XOR the lowest byte of `s0`.
+5. The attribute's value is the base64 (standard alphabet, with `=` padding) of the byte 3, then `K`, then `C`.
+
+Reading reverses this: base64-decode, require the first byte 3 and at least 21 bytes, apply the same keystream from the key in bytes 1 to 16 to the rest, read the length `n` from the first 4 bytes (at most the rest of the frame), and parse the `n` bytes after it as UTF-8 JSON. A value for which any step fails is read as plain text. `tests/solution-vectors.json` lists key, padding and result for several values; an encoder that writes the same bytes for them is right. Any JSON encoding of the string decodes the same, but to match the vectors byte for byte, escape only what JSON requires (`JSON.stringify`; in Go, a `json.Encoder` with `SetEscapeHTML(false)`, without its trailing newline).
+
+For example, `6x-4` with the key `000102030405060708090a0b0c0d0e0f` and the padding `a0c5ea0f3459` is `AwABAgMEBQYHCAkKCwwNDg96oBkFgqYtZlqqDtZVdAPn`. Real values need fresh random key and padding bytes for every value.
+
+## Development
+
+`npm run build` builds `dist` with `@webwriter/build --shared-dependencies` and minifies it with `scripts/minify.mjs` (the esbuild of `@webwriter/build`). `@cortex-js/compute-engine` and `mathlive` are pinned to exact versions, since their APIs change between minor versions; update them together and run the tests.
 <!-- webwriter:manual:end -->
 
 <!-- webwriter:reference:start -->
@@ -76,6 +95,9 @@ is right when it is equivalent to `solution`: `2(x+1)` answers `2x+2`, `2x=8` an
 
 **Properties:**
 - `signals`: The published signals that `static signals` declares.
+- `problem`: The problem whose statement or steps contain this widget. An interactive figure there, such as a coordinate plane to plot points in, is a part of the problem: the problem checks and scores it with its blanks, and it is not a task of its own.
+- `isPart`: Whether this widget is graded as a part of a problem.
+- `partFilled`: Whether learners have answered the part enough to check it.
 - `defaultLabel`: The task's position when the author has left its label empty.
 
 **Events:** `optionschange`
@@ -83,11 +105,14 @@ is right when it is equivalent to `solution`: `2(x+1)` answers `2x+2`, `2x=8` an
 **Methods:**
 - `checkValidity()`: Whether learners have answered enough to check. The Task Results widget asks before it grades.
 - `reset()`: Clears the answer, as Try again and the Task Results widget's reset do.
+- `gradePart(detailedFeedback)`: The share of the part that is right, 0 to 1, with the marks of detailed feedback.
+- `lockPart(locked)`: Locks or unlocks the part's answer, as its problem is submitted or tried again.
 - `revealTask()`: Shows the task to a learner who has to answer it: brings it into view and focuses it.
+- `switchType(type)`: Turns this task into a task of another type, from this package or another one such as the tasks package, as the type switcher of the tasks package does: the hint, prompt and feedback, the shared settings (`label`, `points`, `hide-scoring`, `rubric`, self-assessment) and `id`, `lang` and `dir` stay. One undo step.
 
 **Other methods:** `checkAnswer(detailedFeedback)`, `showRequiredWarning(show)`, `showScore(score, submitted)`, `resetFeedback()`
 
-**Editing config:** `isolating: true` · `uninsertable: true` · `split: line` · `content: webwriter-quiz-hint? p webwriter-quiz-feedback?` · `resize: inline` · `label: Formula answer`
+**Editing config:** `isolating: true` · `uninsertable: true` · `split: line` · `content: widget? p widget?` · `resize: inline` · `label: Formula answer`
 
 ## `WebwriterMathProblem` (`<webwriter-math-problem>`)
 
@@ -109,21 +134,29 @@ figures) with any number of `webwriter-math-blank` elements for formulas, number
 
 **Properties:**
 - `blanks`: The blanks of the statement and the steps, in document order.
+- `parts`: The interactive figures of the statement and the steps, such as a coordinate plane to plot points in or a number line to mark: parts that this problem checks and scores with its blanks.
 - `signals`: The published signals that `static signals` declares.
+- `problem`: The problem whose statement or steps contain this widget. An interactive figure there, such as a coordinate plane to plot points in, is a part of the problem: the problem checks and scores it with its blanks, and it is not a task of its own.
+- `isPart`: Whether this widget is graded as a part of a problem.
+- `partFilled`: Whether learners have answered the part enough to check it.
 - `defaultLabel`: The task's position when the author has left its label empty.
 
 **Events:** `optionschange`
 
 **Methods:**
 - `checkValidity()`: Whether learners have answered enough to check. The Task Results widget asks before it grades.
+- `checkAnswer(detailedFeedback)`: Checks the blanks and the parts: each blank counts once, each part with the share of it that is right.
 - `reset()`: Clears the answer, as Try again and the Task Results widget's reset do.
 - `addStep()`: Adds a solution step at the end, for authors.
 - `addBlank()`: Adds a blank at the end of the statement, for authors.
+- `gradePart(detailedFeedback)`: The share of the part that is right, 0 to 1, with the marks of detailed feedback.
+- `lockPart(locked)`: Locks or unlocks the part's answer, as its problem is submitted or tried again.
 - `revealTask()`: Shows the task to a learner who has to answer it: brings it into view and focuses it.
+- `switchType(type)`: Turns this task into a task of another type, from this package or another one such as the tasks package, as the type switcher of the tasks package does: the hint, prompt and feedback, the shared settings (`label`, `points`, `hide-scoring`, `rubric`, self-assessment) and `id`, `lang` and `dir` stay. One undo step.
 
-**Other methods:** `checkAnswer(detailedFeedback)`, `showRequiredWarning(show)`, `showScore(score, submitted)`, `resetFeedback()`
+**Other methods:** `showRequiredWarning(show)`, `showScore(score, submitted)`, `resetFeedback()`
 
-**Editing config:** `isolating: true` · `uninsertable: true` · `split: line` · `content: webwriter-quiz-hint? p flow* webwriter-math-step* webwriter-quiz-feedback?` · `resize: inline` · `label: Problem with steps` · `excludedDescendants: webwriter-math-problem, webwriter-formula, webwriter-arithmetic, webwriter-quiz-results, webwriter-choice, webwriter-true-false, webwriter-order, webwriter-text, webwriter-gap, webwriter-numeric, webwriter-mark, webwriter-pairing, webwriter-categorize, webwriter-speech, webwriter-dictation, webwriter-image, webwriter-image-placements, webwriter-drawing`
+**Editing config:** `isolating: true` · `uninsertable: true` · `split: line` · `content: widget? p flow* webwriter-math-step* widget?` · `resize: inline` · `label: Problem with steps` · `excludedDescendants: webwriter-math-problem, webwriter-formula, webwriter-arithmetic, webwriter-quiz-results, webwriter-choice, webwriter-true-false, webwriter-order, webwriter-text, webwriter-gap, webwriter-numeric, webwriter-mark, webwriter-pairing, webwriter-categorize, webwriter-speech, webwriter-dictation, webwriter-image, webwriter-image-placements, webwriter-drawing`
 
 ## `WebwriterMathBlank` (`<webwriter-math-blank>`)
 
@@ -201,6 +234,9 @@ The problems come from `seed`, so the same markup always shows the same problems
 
 **Properties:**
 - `signals`: The published signals that `static signals` declares.
+- `problem`: The problem whose statement or steps contain this widget. An interactive figure there, such as a coordinate plane to plot points in, is a part of the problem: the problem checks and scores it with its blanks, and it is not a task of its own.
+- `isPart`: Whether this widget is graded as a part of a problem.
+- `partFilled`: Whether learners have answered the part enough to check it.
 - `defaultLabel`: The task's position when the author has left its label empty.
 
 **Events:** `optionschange`
@@ -209,11 +245,14 @@ The problems come from `seed`, so the same markup always shows the same problems
 - `newProblems()`: Sets a new seed: new problems in the document.
 - `checkValidity()`: Whether learners have answered enough to check. The Task Results widget asks before it grades.
 - `reset()`: Clears the answer, as Try again and the Task Results widget's reset do.
+- `gradePart(detailedFeedback)`: The share of the part that is right, 0 to 1, with the marks of detailed feedback.
+- `lockPart(locked)`: Locks or unlocks the part's answer, as its problem is submitted or tried again.
 - `revealTask()`: Shows the task to a learner who has to answer it: brings it into view and focuses it.
+- `switchType(type)`: Turns this task into a task of another type, from this package or another one such as the tasks package, as the type switcher of the tasks package does: the hint, prompt and feedback, the shared settings (`label`, `points`, `hide-scoring`, `rubric`, self-assessment) and `id`, `lang` and `dir` stay. One undo step.
 
 **Other methods:** `checkAnswer(detailedFeedback)`, `showRequiredWarning(show)`, `showScore(score, submitted)`, `resetFeedback()`
 
-**Editing config:** `isolating: true` · `uninsertable: true` · `split: line` · `content: webwriter-quiz-hint? p webwriter-quiz-feedback?` · `resize: inline` · `label: Arithmetic practice`
+**Editing config:** `isolating: true` · `uninsertable: true` · `split: line` · `content: widget? p widget?` · `resize: inline` · `label: Arithmetic practice`
 
 ## `WebwriterCoordinatePlane` (`<webwriter-coordinate-plane>`)
 
@@ -250,6 +289,9 @@ it is a figure of graphs and points, not a task.
 
 **Properties:**
 - `signals`: The published signals that `static signals` declares.
+- `problem`: The problem whose statement or steps contain this widget. An interactive figure there, such as a coordinate plane to plot points in, is a part of the problem: the problem checks and scores it with its blanks, and it is not a task of its own.
+- `isPart`: Whether this widget is graded as a part of a problem.
+- `partFilled`: Whether learners have answered the part enough to check it.
 - `defaultLabel`: The task's position when the author has left its label empty.
 
 **Events:** `optionschange`
@@ -257,11 +299,14 @@ it is a figure of graphs and points, not a task.
 **Methods:**
 - `checkValidity()`: Whether learners have answered enough to check. The Task Results widget asks before it grades.
 - `reset()`: Clears the answer, as Try again and the Task Results widget's reset do.
+- `gradePart(detailedFeedback)`: The share of the part that is right, 0 to 1, with the marks of detailed feedback.
+- `lockPart(locked)`: Locks or unlocks the part's answer, as its problem is submitted or tried again.
 - `revealTask()`: Shows the task to a learner who has to answer it: brings it into view and focuses it.
+- `switchType(type)`: Turns this task into a task of another type, from this package or another one such as the tasks package, as the type switcher of the tasks package does: the hint, prompt and feedback, the shared settings (`label`, `points`, `hide-scoring`, `rubric`, self-assessment) and `id`, `lang` and `dir` stay. One undo step.
 
 **Other methods:** `checkAnswer(detailedFeedback)`, `showRequiredWarning(show)`, `showScore(score, submitted)`, `resetFeedback()`
 
-**Editing config:** `isolating: true` · `uninsertable: true` · `split: line` · `content: webwriter-quiz-hint? p? webwriter-quiz-feedback?` · `resize: inline` · `label: Coordinate plane`
+**Editing config:** `isolating: true` · `uninsertable: true` · `split: line` · `content: widget? p? widget?` · `resize: inline` · `label: Coordinate plane`
 
 ## `WebwriterNumberLine` (`<webwriter-number-line>`)
 
@@ -292,6 +337,9 @@ to 9. With `mode="display"` it is a figure, not a task.
 
 **Properties:**
 - `signals`: The published signals that `static signals` declares.
+- `problem`: The problem whose statement or steps contain this widget. An interactive figure there, such as a coordinate plane to plot points in, is a part of the problem: the problem checks and scores it with its blanks, and it is not a task of its own.
+- `isPart`: Whether this widget is graded as a part of a problem.
+- `partFilled`: Whether learners have answered the part enough to check it.
 - `defaultLabel`: The task's position when the author has left its label empty.
 
 **Events:** `optionschange`
@@ -299,11 +347,14 @@ to 9. With `mode="display"` it is a figure, not a task.
 **Methods:**
 - `checkValidity()`: Whether learners have answered enough to check. The Task Results widget asks before it grades.
 - `reset()`: Clears the answer, as Try again and the Task Results widget's reset do.
+- `gradePart(detailedFeedback)`: The share of the part that is right, 0 to 1, with the marks of detailed feedback.
+- `lockPart(locked)`: Locks or unlocks the part's answer, as its problem is submitted or tried again.
 - `revealTask()`: Shows the task to a learner who has to answer it: brings it into view and focuses it.
+- `switchType(type)`: Turns this task into a task of another type, from this package or another one such as the tasks package, as the type switcher of the tasks package does: the hint, prompt and feedback, the shared settings (`label`, `points`, `hide-scoring`, `rubric`, self-assessment) and `id`, `lang` and `dir` stay. One undo step.
 
 **Other methods:** `checkAnswer(detailedFeedback)`, `showRequiredWarning(show)`, `showScore(score, submitted)`, `resetFeedback()`
 
-**Editing config:** `isolating: true` · `uninsertable: true` · `split: line` · `content: webwriter-quiz-hint? p? webwriter-quiz-feedback?` · `resize: inline` · `label: Number line`
+**Editing config:** `isolating: true` · `uninsertable: true` · `split: line` · `content: widget? p? widget?` · `resize: inline` · `label: Number line`
 
 ## `WebwriterPlaceValue` (`<webwriter-place-value>`)
 
@@ -331,6 +382,9 @@ work out a written addition or subtraction digit by digit with its carries (`add
 
 **Properties:**
 - `signals`: The published signals that `static signals` declares.
+- `problem`: The problem whose statement or steps contain this widget. An interactive figure there, such as a coordinate plane to plot points in, is a part of the problem: the problem checks and scores it with its blanks, and it is not a task of its own.
+- `isPart`: Whether this widget is graded as a part of a problem.
+- `partFilled`: Whether learners have answered the part enough to check it.
 - `defaultLabel`: The task's position when the author has left its label empty.
 
 **Events:** `optionschange`
@@ -338,11 +392,14 @@ work out a written addition or subtraction digit by digit with its carries (`add
 **Methods:**
 - `checkValidity()`: Whether learners have answered enough to check. The Task Results widget asks before it grades.
 - `reset()`: Clears the answer, as Try again and the Task Results widget's reset do.
+- `gradePart(detailedFeedback)`: The share of the part that is right, 0 to 1, with the marks of detailed feedback.
+- `lockPart(locked)`: Locks or unlocks the part's answer, as its problem is submitted or tried again.
 - `revealTask()`: Shows the task to a learner who has to answer it: brings it into view and focuses it.
+- `switchType(type)`: Turns this task into a task of another type, from this package or another one such as the tasks package, as the type switcher of the tasks package does: the hint, prompt and feedback, the shared settings (`label`, `points`, `hide-scoring`, `rubric`, self-assessment) and `id`, `lang` and `dir` stay. One undo step.
 
 **Other methods:** `checkAnswer(detailedFeedback)`, `showRequiredWarning(show)`, `showScore(score, submitted)`, `resetFeedback()`
 
-**Editing config:** `isolating: true` · `uninsertable: true` · `split: line` · `content: webwriter-quiz-hint? p? webwriter-quiz-feedback?` · `resize: inline` · `label: Place-value chart`
+**Editing config:** `isolating: true` · `uninsertable: true` · `split: line` · `content: widget? p? widget?` · `resize: inline` · `label: Place-value chart`
 
 ## `WebwriterHundredChart` (`<webwriter-hundred-chart>`)
 
@@ -368,6 +425,9 @@ of 3 (`mode="mark"`), or fill in hidden numbers (`fill`). With `mode="display"` 
 
 **Properties:**
 - `signals`: The published signals that `static signals` declares.
+- `problem`: The problem whose statement or steps contain this widget. An interactive figure there, such as a coordinate plane to plot points in, is a part of the problem: the problem checks and scores it with its blanks, and it is not a task of its own.
+- `isPart`: Whether this widget is graded as a part of a problem.
+- `partFilled`: Whether learners have answered the part enough to check it.
 - `defaultLabel`: The task's position when the author has left its label empty.
 
 **Events:** `optionschange`
@@ -375,11 +435,14 @@ of 3 (`mode="mark"`), or fill in hidden numbers (`fill`). With `mode="display"` 
 **Methods:**
 - `checkValidity()`: Whether learners have answered enough to check. The Task Results widget asks before it grades.
 - `reset()`: Clears the answer, as Try again and the Task Results widget's reset do.
+- `gradePart(detailedFeedback)`: The share of the part that is right, 0 to 1, with the marks of detailed feedback.
+- `lockPart(locked)`: Locks or unlocks the part's answer, as its problem is submitted or tried again.
 - `revealTask()`: Shows the task to a learner who has to answer it: brings it into view and focuses it.
+- `switchType(type)`: Turns this task into a task of another type, from this package or another one such as the tasks package, as the type switcher of the tasks package does: the hint, prompt and feedback, the shared settings (`label`, `points`, `hide-scoring`, `rubric`, self-assessment) and `id`, `lang` and `dir` stay. One undo step.
 
 **Other methods:** `checkAnswer(detailedFeedback)`, `showRequiredWarning(show)`, `showScore(score, submitted)`, `resetFeedback()`
 
-**Editing config:** `isolating: true` · `uninsertable: true` · `split: line` · `content: webwriter-quiz-hint? p? webwriter-quiz-feedback?` · `resize: inline` · `label: Hundred chart`
+**Editing config:** `isolating: true` · `uninsertable: true` · `split: line` · `content: widget? p? widget?` · `resize: inline` · `label: Hundred chart`
 
 ## Shared attributes
 Shared by `<webwriter-formula>`, `<webwriter-math-problem>`, `<webwriter-arithmetic>`, `<webwriter-coordinate-plane>`, `<webwriter-number-line>`, `<webwriter-place-value>`, `<webwriter-hundred-chart>`:
@@ -460,6 +523,29 @@ Markup from the package's snippets: the most complete example of each widget var
 	</webwriter-math-step>
 	<webwriter-math-step>
 		<p>Divide both sides by 3: x = <webwriter-math-blank type="number" solution="5" label="x"></webwriter-math-blank></p>
+	</webwriter-math-step>
+</webwriter-math-problem>
+```
+
+</details>
+
+<details>
+<summary>Problem with a coordinate plane: <code>&lt;webwriter-math-problem&gt;</code></summary>
+
+```html
+<webwriter-math-problem steps="after-submit">
+	<p slot="prompt">The line g passes through A(0|1) and B(2|5).</p>
+	<p>Plot A and B.</p>
+	<webwriter-coordinate-plane mode="plot" x-min="-1" x-max="5" y-min="-1" y-max="7" solution="[{&quot;x&quot;:0,&quot;y&quot;:1},{&quot;x&quot;:2,&quot;y&quot;:5}]"></webwriter-coordinate-plane>
+	<p>Slope: m = <webwriter-math-blank type="number" solution="2" label="slope"></webwriter-math-blank>, equation: g(x) = <webwriter-math-blank solution="2x+1" label="equation of g"></webwriter-math-blank></p>
+	<webwriter-math-step kind="hint">
+		<p>The slope is the rise divided by the run between two points of the line.</p>
+	</webwriter-math-step>
+	<webwriter-math-step>
+		<p>m = (5 − 1) / (2 − 0) = 2.</p>
+	</webwriter-math-step>
+	<webwriter-math-step>
+		<p>g meets the y-axis at A, so g(x) = 2x + 1.</p>
 	</webwriter-math-step>
 </webwriter-math-problem>
 ```
@@ -577,7 +663,7 @@ Markup from the package's snippets: the most complete example of each widget var
 </details>
 
 ## Snippets
-Examples and templates that WebWriter inserts as they are: Formula answer (`@webwriter/math-problem/snippets/formula.html`), Answer with unit (`@webwriter/math-problem/snippets/formula-unit.html`), Problem with steps (`@webwriter/math-problem/snippets/math-problem.html`), Worked example to complete (`@webwriter/math-problem/snippets/worked-example.html`), Arithmetic practice (`@webwriter/math-problem/snippets/arithmetic.html`), Linear equations (`@webwriter/math-problem/snippets/linear-equations.html`), Plot points (`@webwriter/math-problem/snippets/coordinate-plane.html`), Sketch a graph (`@webwriter/math-problem/snippets/function-sketch.html`), Function graphs (figure) (`@webwriter/math-problem/snippets/function-figure.html`), Number line (`@webwriter/math-problem/snippets/number-line.html`), Jumps on the number line (`@webwriter/math-problem/snippets/number-line-jumps.html`), Place-value chart (`@webwriter/math-problem/snippets/place-value.html`), Written addition (`@webwriter/math-problem/snippets/written-addition.html`), Hundred chart (`@webwriter/math-problem/snippets/hundred-chart.html`).
+Examples and templates that WebWriter inserts as they are: Formula answer (`@webwriter/math-problem/snippets/formula.html`), Answer with unit (`@webwriter/math-problem/snippets/formula-unit.html`), Problem with steps (`@webwriter/math-problem/snippets/math-problem.html`), Worked example to complete (`@webwriter/math-problem/snippets/worked-example.html`), Problem with a coordinate plane (`@webwriter/math-problem/snippets/problem-with-figure.html`), Arithmetic practice (`@webwriter/math-problem/snippets/arithmetic.html`), Linear equations (`@webwriter/math-problem/snippets/linear-equations.html`), Plot points (`@webwriter/math-problem/snippets/coordinate-plane.html`), Sketch a graph (`@webwriter/math-problem/snippets/function-sketch.html`), Function graphs (figure) (`@webwriter/math-problem/snippets/function-figure.html`), Number line (`@webwriter/math-problem/snippets/number-line.html`), Jumps on the number line (`@webwriter/math-problem/snippets/number-line-jumps.html`), Place-value chart (`@webwriter/math-problem/snippets/place-value.html`), Written addition (`@webwriter/math-problem/snippets/written-addition.html`), Hundred chart (`@webwriter/math-problem/snippets/hundred-chart.html`).
 
 *Attributes configure a widget in HTML; properties, methods and events are its JavaScript API. Signals are values a widget publishes; a widget with an id publishes them as `#id[signal]`, which another widget's effect attribute reads. Editing config describes how [WebWriter](https://webwriter.app) treats the widget.*
 <!-- webwriter:reference:end -->
