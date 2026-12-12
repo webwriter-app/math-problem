@@ -3,6 +3,7 @@ import "mocha/mocha.js";
 import { getMochaConfig } from "@webwriter/build/test";
 import { assert } from "chai";
 import { decryptValue, encryptValue, encryptedProperty } from "../src/components/encrypted-property";
+import { placeGraphLabels, labelBox, PlaneView } from "../src/components/plane";
 import { carriesOf } from "../src/widgets/webwriter-place-value";
 import { generateProblems, parseOperations, type ArithmeticSettings } from "../src/model/arithmetic";
 import { checkFormula, checkNumber } from "../src/model/check";
@@ -228,6 +229,36 @@ describe("Obfuscated solutions", () => {
 		assert.equal(decryptValue("2x+2"), "2x+2", "plain text stays readable for imports");
 		assert.deepEqual(encryptedProperty.fromAttribute!("[1,2]", Object), [1, 2]);
 		assert.deepEqual(decryptValue(encryptValue([{ x: 1, y: 2 }])), [{ x: 1, y: 2 }]);
+	});
+});
+
+describe("Graph labels", () => {
+	it("keeps labels inside the plane and clear of each other and of points", () => {
+		const view = new PlaneView({ xMin: -4, xMax: 4, yMin: -2, yMax: 6, xStep: 1, yStep: 1 }, 480);
+		// The function-figure snippet: both graphs leave the plane where they intersect, at S₂.
+		const point = { x: view.px(2.414), y: view.py(5.828) };
+		const occupied = [{ x: point.x - 6, y: point.y - 6, width: 12, height: 12 }, labelBox("S₂", point.x + 7, point.y - 7)];
+		const places = placeGraphLabels(view, [{ fn: x => x * x, label: "f" }, { fn: x => 2 * x + 1, label: "g" }], occupied);
+		const boxes = places.map((place, index) => {
+			assert.isNotNull(place);
+			return labelBox(["f", "g"][index], place!.x, place!.y);
+		});
+		const clip = view.clip;
+		const overlap = (a: typeof boxes[0], b: typeof boxes[0]) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+		for (const box of boxes) {
+			assert.isTrue(box.x >= clip.x && box.y >= clip.y && box.x + box.width <= clip.x + clip.width && box.y + box.height <= clip.y + clip.height, "inside the plane");
+			for (const other of occupied) assert.isFalse(overlap(box, other), "clear of the point and its label");
+		}
+		assert.isFalse(overlap(boxes[0], boxes[1]), "clear of each other");
+		for (const box of boxes) {
+			for (const fn of [(x: number) => x * x, (x: number) => 2 * x + 1]) {
+				for (let px = box.x; px <= box.x + box.width; px += 1) {
+					const y = view.py(fn(view.xAt(px)));
+					assert.isFalse(y >= box.y && y <= box.y + box.height, "clear of the graphs");
+				}
+			}
+		}
+		assert.deepEqual(placeGraphLabels(view, [{ fn: () => 100, label: "h" }]), [null], "a graph outside the plane has no label");
 	});
 });
 
