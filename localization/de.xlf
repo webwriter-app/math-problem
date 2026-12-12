@@ -1030,6 +1030,38 @@
   <source>Bundle the columns with more than 9 counters.</source>
         <target>Bündle die Spalten mit mehr als 9 Plättchen.</target>
 </trans-unit>
+<trans-unit id="sfc63e31ac7c956ed">
+  <source>Select</source>
+        <target>Auswählen</target>
+</trans-unit>
+<trans-unit id="s78f9fa174282015c">
+  <source>Write</source>
+        <target>Schreiben</target>
+</trans-unit>
+<trans-unit id="sd42f58d8f01b4e47">
+  <source>Arrange</source>
+        <target>Anordnen</target>
+</trans-unit>
+<trans-unit id="se23357f112296589">
+  <source>Speak</source>
+        <target>Sprechen</target>
+</trans-unit>
+<trans-unit id="s1c0ea772de28e773">
+  <source>Draw</source>
+        <target>Zeichnen</target>
+</trans-unit>
+<trans-unit id="s8a13240ec237a9ef">
+  <source>Other tasks</source>
+        <target>Andere Aufgaben</target>
+</trans-unit>
+<trans-unit id="s7013a0bd5cf697ec">
+  <source>Task type</source>
+        <target>Aufgabentyp</target>
+</trans-unit>
+<trans-unit id="sf5a5e74beadf814c">
+  <source>First step of the solution</source>
+        <target>Erster Schritt der Lösung</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

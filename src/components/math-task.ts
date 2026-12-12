@@ -3,13 +3,16 @@ import { str } from "@lit/localize";
 import { computed, signal } from "@webwriter/lit";
 import { transaction } from "@webwriter/widget/transaction";
 import {
+	getQuizTypes,
 	onQuizMembersChanged,
 	onQuizTypesChanged,
+	quizTypeOf,
 	resultsOf,
 	setQuizTaskConnected,
 	taskGroupOf,
 	tasksOf,
 	type QuizTaskElement,
+	type QuizType,
 } from "@webwriter/tasks/api";
 import { html, nothing, type CSSResultGroup, type PropertyValues, type TemplateResult } from "lit";
 import { property, state } from "lit/decorators.js";
@@ -351,6 +354,79 @@ export abstract class MathTask extends MathElement implements QuizTaskElement {
 		this.hintSteps = [...this.hintSteps, copy];
 	}
 
+	/**
+	 * The entries of the type switcher, as in @webwriter/tasks: each type with its variants, or only the variants
+	 * when a variant is the type's default.
+	 */
+	private get switchableTypes(): QuizType[] {
+		return getQuizTypes().filter(type => !type.layoutOnly).flatMap(type => {
+			const variants = type.subtypes ?? [];
+			return variants.some(variant => variant.id === type.defaultSubtype) ? variants : [type, ...variants];
+		});
+	}
+
+	/**
+	 * Turns this task into a task of another type, from this package or another one such as the tasks package, as
+	 * the type switcher of the tasks package does: the hint, prompt and feedback, the shared settings (`label`,
+	 * `points`, `hide-scoring`, `rubric`, self-assessment) and `id`, `lang` and `dir` stay. One undo step.
+	 */
+	switchType(type: QuizType) {
+		if (!this.isConnected || !this.editing || quizTypeOf(this) === type) return;
+		const next = type.createInstance(this.locale) as HTMLElement;
+		if (next.localName === this.localName) {
+			transaction(this, () => {
+				if (type.applyTo) type.applyTo(this);
+				else for (const attribute of Array.from(next.attributes)) if (attribute.name !== "id") this.setAttribute(attribute.name, attribute.value);
+			});
+			return;
+		}
+		const kept = new Set(["prompt", "hint", "feedback"]);
+		for (const child of Array.from(next.children)) if (kept.has(child.slot)) child.remove();
+		const carried = Array.from(this.children).filter(child => kept.has(child.slot));
+		next.prepend(...carried.filter(child => child.slot !== "feedback"));
+		next.append(...carried.filter(child => child.slot === "feedback"));
+		for (const attribute of ["id", "lang", "dir", "label", "points", "hide-scoring", "rubric"]) {
+			const value = this.getAttribute(attribute);
+			if (value !== null) next.setAttribute(attribute, value);
+		}
+		if (this.isSelfAssessment) next.setAttribute("grading-method", selfAssessmentOption.value);
+		transaction(this, () => this.replaceWith(next));
+	}
+
+	private TypeSwitcher() {
+		const types = this.switchableTypes;
+		const type = quizTypeOf(this);
+		const current = type?.subtypes?.find(variant => variant.id === type.defaultSubtype) ?? type;
+		if (!current || types.length < 2) return nothing;
+		const sections = [
+			{ id: "select", label: this.msg("Select") },
+			{ id: "write", label: this.msg("Write") },
+			{ id: "arrange", label: this.msg("Arrange") },
+			{ id: "speak", label: this.msg("Speak") },
+			{ id: "show", label: this.msg("Draw") },
+			{ id: undefined, label: this.msg("Other tasks") },
+		];
+		const known = new Set(sections.map(section => section.id));
+		// A variant appears in its family's section.
+		const sectionOf = (entry: QuizType) => (entry.parentId ? getQuizTypes().find(family => family.id === entry.parentId)?.section : undefined) ?? entry.section;
+		return html`<select class="type-switch" aria-label=${this.msg("Task type")} @change=${(event: Event) => {
+			const select = event.currentTarget as HTMLSelectElement;
+			const chosen = types.find(entry => entry.id === select.value);
+			if (chosen) this.switchType(chosen);
+			if (this.isConnected) select.value = current.id;
+		}}>
+			${sections.map(section => {
+				const entries = types.filter(entry => {
+					const id = sectionOf(entry);
+					return (known.has(id) ? id : undefined) === section.id;
+				});
+				return entries.length ? html`<optgroup label=${section.label}>
+					${entries.map(entry => html`<option value=${entry.id} ?selected=${entry === current}>${entry.getName(this.locale)}</option>`)}
+				</optgroup>` : nothing;
+			})}
+		</select>`;
+	}
+
 	private Header() {
 		const results = resultsOf(this);
 		const graded = Boolean((this as { checkAnswer?: unknown }).checkAnswer);
@@ -367,6 +443,7 @@ export abstract class MathTask extends MathElement implements QuizTaskElement {
 				: nothing}
 			${results && !this.editing && this.requiredWarning ? html`<span class="badge warning">${this.msg("Unanswered")}</span>` : nothing}
 			${this.editing ? html`<span class="edit-buttons">
+				${this.TypeSwitcher()}
 				${this.hintElement ? nothing : html`<button type="button" class="button small text add-hint" @click=${this.addHint}>${this.msg("Add hint")}</button>`}
 				${this.feedbackElement ? nothing : html`<button type="button" class="button small text add-feedback" @click=${this.addFeedback}>${this.msg("Add feedback")}</button>`}
 			</span>` : nothing}

@@ -28,12 +28,13 @@ registerQuizType({
 	id: "webwriter-math-problem",
 	getName: (locale, translate = messageFor(locale)) => translate("Problem with steps"),
 	icon: ProblemIcon,
-	createInstance: (_locale, translate) => {
+	createInstance: locale => {
+		const translate = messageFor(locale);
 		const element = document.createElement("webwriter-math-problem");
 		const statement = document.createElement("p");
 		statement.append(document.createElement("webwriter-math-blank"));
 		const step = document.createElement("webwriter-math-step");
-		step.append(Object.assign(document.createElement("p"), { textContent: translate?.("First step of the solution") ?? "" }));
+		step.append(Object.assign(document.createElement("p"), { textContent: translate("First step of the solution") }));
 		element.append(statement, step);
 		return element;
 	},

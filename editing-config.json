@@ -15,7 +15,7 @@
     "isolating": true,
     "uninsertable": true,
     "split": "line",
-    "content": "webwriter-quiz-hint? p webwriter-quiz-feedback?",
+    "content": "widget? p widget?",
     "resize": "inline",
     "label": {
       "_": "Formula answer",
@@ -27,7 +27,7 @@
     "isolating": true,
     "uninsertable": true,
     "split": "line",
-    "content": "webwriter-quiz-hint? p flow* webwriter-math-step* webwriter-quiz-feedback?",
+    "content": "widget? p flow* webwriter-math-step* widget?",
     "resize": "inline",
     "label": {
       "_": "Problem with steps",
@@ -84,7 +84,7 @@
     "isolating": true,
     "uninsertable": true,
     "split": "line",
-    "content": "webwriter-quiz-hint? p webwriter-quiz-feedback?",
+    "content": "widget? p widget?",
     "resize": "inline",
     "label": {
       "_": "Arithmetic practice",
@@ -96,7 +96,7 @@
     "isolating": true,
     "uninsertable": true,
     "split": "line",
-    "content": "webwriter-quiz-hint? p? webwriter-quiz-feedback?",
+    "content": "widget? p? widget?",
     "resize": "inline",
     "label": {
       "_": "Coordinate plane",
@@ -108,7 +108,7 @@
     "isolating": true,
     "uninsertable": true,
     "split": "line",
-    "content": "webwriter-quiz-hint? p? webwriter-quiz-feedback?",
+    "content": "widget? p? widget?",
     "resize": "inline",
     "label": {
       "_": "Number line",
@@ -120,7 +120,7 @@
     "isolating": true,
     "uninsertable": true,
     "split": "line",
-    "content": "webwriter-quiz-hint? p? webwriter-quiz-feedback?",
+    "content": "widget? p? widget?",
     "resize": "inline",
     "label": {
       "_": "Place-value chart",
@@ -132,7 +132,7 @@
     "isolating": true,
     "uninsertable": true,
     "split": "line",
-    "content": "webwriter-quiz-hint? p? webwriter-quiz-feedback?",
+    "content": "widget? p? widget?",
     "resize": "inline",
     "label": {
       "_": "Hundred chart",

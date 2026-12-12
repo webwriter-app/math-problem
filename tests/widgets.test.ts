@@ -1,7 +1,8 @@
 /// <reference types="mocha" />
 import "mocha/mocha.js";
 import { getMochaConfig } from "@webwriter/build/test";
-import { resultsOf, tasksOf } from "@webwriter/tasks/api";
+import { findQuizTypeById, resultsOf, tasksOf } from "@webwriter/tasks/api";
+import "@webwriter/tasks/widgets/webwriter-numeric.js";
 import "@webwriter/tasks/widgets/webwriter-quiz-hint.js";
 import "@webwriter/tasks/widgets/webwriter-quiz-feedback.js";
 import "@webwriter/tasks/widgets/webwriter-quiz-results.js";
@@ -39,6 +40,17 @@ describe("Package", () => {
 			const config = (editingConfig as Any)[key.replace(/\.html$/, "")];
 			assert.ok(config, `editing config of ${key}`);
 			assert.deepEqual(config.dependencies, ["@webwriter/tasks"]);
+		}
+	});
+
+	it("names only its own elements, HTML elements and groups in content expressions", () => {
+		// The editor drops every widget package when a content expression names an element it does not know, such
+		// as the hint of @webwriter/tasks before that package is loaded; the `widget` group takes the hint and feedback.
+		const own = Object.keys(packageExports).filter(key => key.startsWith("./widgets/") && key.endsWith(".*")).map(key => key.slice("./widgets/".length, -2));
+		const known = new Set([...own, "p", "widget", "flow", "phrasing", "inline", "block", "text"]);
+		for (const [key, config] of Object.entries(editingConfig as Record<string, { content?: string }>)) {
+			if (typeof config.content !== "string") continue;
+			for (const name of config.content.match(/[a-z][a-z0-9-]*/g) ?? []) assert.isTrue(known.has(name), `${key} names ${name}`);
 		}
 	});
 });
@@ -181,6 +193,65 @@ describe("Task Results", function () {
 		task.showRequiredWarning(true);
 		await task.updateComplete;
 		assert.ok($(task, ".badge.warning"));
+	});
+});
+
+describe("Task types", function () {
+	this.timeout(30000);
+	before(() => loadMath());
+	afterEach(unmount);
+
+	it("turns a task of @webwriter/tasks into a maths task and back, keeping its frame and settings", async () => {
+		const host = mount(`<webwriter-numeric label="Q1" points="3">
+			<webwriter-quiz-hint slot="hint"><p>Hint</p></webwriter-quiz-hint>
+			<p slot="prompt">Prompt</p>
+			<webwriter-quiz-feedback slot="feedback"><p>Feedback</p></webwriter-quiz-feedback>
+		</webwriter-numeric>`);
+		const numeric = host.firstElementChild as Any;
+		await done(numeric);
+		editMode(numeric);
+		await numeric.updateComplete;
+		// The popups of @webwriter/tasks look up their anchors a moment later and fail once they are detached.
+		await frame(3);
+		// The type switcher of @webwriter/tasks lists the maths types and switches with this method.
+		numeric.switchType(findQuizTypeById("webwriter-formula"));
+		const formula = await until(() => host.querySelector<Any>("webwriter-formula"), "formula");
+		await done(formula);
+		assert.notOk(host.querySelector("webwriter-numeric"));
+		assert.equal(formula.getAttribute("label"), "Q1");
+		assert.equal(formula.getAttribute("points"), "3");
+		assert.deepEqual(Array.from(formula.children).map(child => (child as HTMLElement).slot), ["hint", "prompt", "feedback"]);
+		editMode(formula);
+		formula.setAttribute("lang", "de");
+		await formula.updateComplete;
+		const select = $<HTMLSelectElement>(formula, "select.type-switch");
+		const options = Array.from(select.options).map(option => option.value);
+		assert.includeMembers(options, ["webwriter-numeric", "webwriter-formula", "webwriter-math-problem", "webwriter-coordinate-plane"]);
+		assert.equal(select.value, "webwriter-formula");
+		select.value = "webwriter-numeric";
+		select.dispatchEvent(new Event("change"));
+		const back = await until(() => host.querySelector<Any>("webwriter-numeric"), "numeric");
+		assert.notOk(host.querySelector("webwriter-formula"));
+		assert.equal(back.getAttribute("points"), "3");
+		assert.equal(back.getAttribute("lang"), "de");
+		assert.deepEqual(Array.from(back.children).map(child => (child as HTMLElement).slot), ["hint", "prompt", "feedback"]);
+		await done(back);
+		await frame(3);
+	});
+
+	it("has no type switcher in read mode", async () => {
+		const el = await mountWidget(`<webwriter-formula solution="1"><p slot="prompt">Q</p></webwriter-formula>`);
+		assert.notOk($(el, "select.type-switch"));
+	});
+
+	it("publishes signals that Pages can branch on", async () => {
+		const el = await mountWidget(`<webwriter-formula solution="1"><p slot="prompt">Q</p></webwriter-formula>`);
+		// @webwriter/pages reads a signal with `get` and without `set`, and declares it in `static signals`.
+		for (const name of ["score", "complete"]) {
+			assert.property((el.constructor as Any).signals, name);
+			assert.isFunction(el.signals[name].get);
+			assert.notProperty(el.signals[name], "set");
+		}
 	});
 });
 
