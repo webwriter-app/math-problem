@@ -181,6 +181,47 @@ describe("Task Results", function () {
 		assert.equal(formula.signals.score.get(), 0);
 	});
 
+	it("grades an interactive figure in a problem as a part of the problem", async () => {
+		const host = mount(`
+			<webwriter-math-problem id="problem">
+				<p slot="prompt">Plot P(2|1) and give its distance from the origin.</p>
+				<webwriter-coordinate-plane id="plane" solution='[{"x":2,"y":1}]'></webwriter-coordinate-plane>
+				<p>|OP| = <webwriter-math-blank type="number" solution="2.236" tolerance="0.01"></webwriter-math-blank></p>
+			</webwriter-math-problem>
+			<webwriter-quiz-results id="results"></webwriter-quiz-results>`);
+		const problem = host.querySelector<Any>("#problem")!;
+		const plane = host.querySelector<Any>("#plane")!;
+		const results = host.querySelector<Any>("#results")!;
+		for (const el of [problem, plane, results, ...problem.blanks]) await done(el);
+		await frame(3);
+		assert.deepEqual(tasksOf(results).map(task => task.id), ["problem"], "the figure is no task of its own");
+		assert.deepEqual(problem.parts, [plane]);
+		assert.ok($(plane, ".part"));
+		assert.notOk($(plane, ".task-actions"), "no actions of its own");
+		assert.notOk($(plane, ".quiz-header"), "no header of its own");
+		assert.isFalse(problem.checkValidity(), "the point is still missing");
+		typeText(shadow(problem.blanks[0]).querySelector("input")!, "2.24");
+		$$(plane, ".controls button")[0].click();
+		await plane.updateComplete;
+		const handle = await until(() => $(plane, ".handle"), "point");
+		key(handle, "ArrowRight", 2);
+		await plane.updateComplete;
+		assert.isTrue(problem.checkValidity());
+		assert.equal(problem.checkAnswer(false), 0.5, "the blank is right, the point (2|0) is not");
+		key(handle, "ArrowUp");
+		await plane.updateComplete;
+		(await until(() => $(results, ".submit"), "submit button")).click();
+		await until(() => problem.signals.complete.get(), "submitted");
+		assert.equal(problem.signals.score.get(), 1);
+		await plane.updateComplete;
+		assert.notOk($(plane, ".controls button"), "the figure is locked after submitting");
+		$(results, ".reset").click();
+		await until(() => !problem.signals.complete.get(), "reset");
+		await plane.updateComplete;
+		assert.ok($(plane, ".controls button"), "and open again after a reset");
+		assert.notOk($(plane, ".handle"), "without the point");
+	});
+
 	it("flags unanswered tasks", async () => {
 		const host = mount(`
 			<webwriter-arithmetic id="a" seed="1" count="2"><p slot="prompt">Q</p></webwriter-arithmetic>

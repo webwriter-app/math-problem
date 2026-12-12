@@ -104,6 +104,12 @@ export abstract class MathTask extends MathElement implements QuizTaskElement {
 	@state() private accessor checkedRubric = new Set<number>();
 	@state() private accessor hintSteps: Node[] = [];
 
+	/** The task's own grading, also when it is a part of a problem, whatever its grading method. */
+	#grade: ((detailedFeedback: boolean) => number) | undefined;
+
+	/** Set by the problem that this widget is a part of: its answer is locked after the problem was submitted. */
+	@state() private accessor partLocked = false;
+
 	#scoreSignal = signal(0);
 	#completeSignal = signal(false);
 
@@ -130,6 +136,7 @@ export abstract class MathTask extends MathElement implements QuizTaskElement {
 		const proto = Object.getPrototypeOf(this) as { checkAnswer?: (detailedFeedback: boolean) => number };
 		if (typeof proto.checkAnswer === "function") {
 			const method = proto.checkAnswer;
+			this.#grade = method;
 			const assess = () => {
 				method.call(this, false);
 				return this.rubricShare ?? Number.NaN;
@@ -149,6 +156,36 @@ export abstract class MathTask extends MathElement implements QuizTaskElement {
 		return this.gradingMethod === ungradedOption.value;
 	}
 
+	/**
+	 * The problem whose statement or steps contain this widget. An interactive figure there, such as a
+	 * coordinate plane to plot points in, is a part of the problem: the problem checks and scores it with its
+	 * blanks, and it is not a task of its own.
+	 */
+	get problem(): HTMLElement | null {
+		return this.parentElement?.closest<HTMLElement>("webwriter-math-problem") ?? null;
+	}
+
+	/** Whether this widget is graded as a part of a problem. */
+	get isPart() {
+		return this.isTask && this.problem !== null;
+	}
+
+	/** Whether learners have answered the part enough to check it. */
+	get partFilled() {
+		return this.checkValidity();
+	}
+
+	/** The share of the part that is right, 0 to 1, with the marks of detailed feedback. */
+	gradePart(detailedFeedback: boolean): number {
+		const share = this.#grade?.call(this, detailedFeedback) ?? 0;
+		return Number.isFinite(share) ? Math.max(0, Math.min(1, share)) : 0;
+	}
+
+	/** Locks or unlocks the part's answer, as its problem is submitted or tried again. */
+	lockPart(locked: boolean) {
+		this.partLocked = locked;
+	}
+
 	/** Whether the element is a task now. A figure (`mode="display"`) is not: the Task Results widget skips it. */
 	protected get isTask() {
 		return true;
@@ -158,12 +195,15 @@ export abstract class MathTask extends MathElement implements QuizTaskElement {
 
 	/** Joins or leaves the quiz of the Task Results widget when the element starts or stops being a task. */
 	private syncRegistration() {
-		const task = this.isConnected && this.isTask;
+		const part = this.isConnected && this.isPart;
+		if (part) this.#internals.states.add("part");
+		else this.#internals.states.delete("part");
+		const task = this.isConnected && this.isTask && !part;
+		if (task || part) this.#internals.states.delete("display");
+		else this.#internals.states.add("display");
 		if (task === this.#registered) return;
 		this.#registered = task;
 		setQuizTaskConnected(this, task);
-		if (task) this.#internals.states.delete("display");
-		else this.#internals.states.add("display");
 	}
 
 	connectedCallback() {
@@ -259,9 +299,9 @@ export abstract class MathTask extends MathElement implements QuizTaskElement {
 		return this.msg("Answer the task first.");
 	}
 
-	/** Whether the answer is locked: after submitting, and in edit mode. */
+	/** Whether the answer is locked: after submitting (the task's or its problem's), and in edit mode. */
 	protected get locked() {
-		return this.editing || this.submitted;
+		return this.editing || this.submitted || this.partLocked;
 	}
 
 	private resetRubric() {
@@ -567,6 +607,12 @@ export abstract class MathTask extends MathElement implements QuizTaskElement {
 	}
 
 	render(): TemplateResult {
+		if (this.isPart) {
+			return html`<div class="part" part="part">
+				${this.querySelector(":scope > [slot=prompt]") ? html`<div class="part-prompt"><slot name="prompt"></slot></div>` : nothing}
+				<div class="answer" part="answer">${this.renderAnswer()}</div>
+			</div>`;
+		}
 		if (!this.isTask) {
 			return html`<figure class="figure" part="figure">
 				${this.renderAnswer()}

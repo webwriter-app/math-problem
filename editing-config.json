@@ -204,6 +204,22 @@
       "de": "Lösungsbeispiel zum Ergänzen"
     }
   },
+  "./snippets/problem-with-figure": {
+    "iconWidget": "webwriter-math-problem",
+    "category": {
+      "_": "Maths",
+      "en": "Maths",
+      "de": "Mathe"
+    },
+    "dependencies": [
+      "@webwriter/tasks"
+    ],
+    "label": {
+      "_": "Problem with a coordinate plane",
+      "en": "Problem with a coordinate plane",
+      "de": "Aufgabe mit Koordinatensystem"
+    }
+  },
   "./snippets/arithmetic": {
     "iconWidget": "webwriter-arithmetic",
     "category": {
