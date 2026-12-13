@@ -174,7 +174,7 @@ export class WebwriterMathBlank extends MathElement {
 
 	/** `formula` (default), `number`, `choice`, `text`, `interval`, `point`, `vector` or `matrix`. */
 	@property({ type: String, reflect: true, useDefault: true })
-	accessor type: BlankType = "formula";
+	accessor type: "formula" | "number" | "choice" | "text" | "interval" | "point" | "vector" | "matrix" = "formula";
 
 	/**
 	 * The correct answer, obfuscated: a formula in LaTeX or plain text, a number, the text of the correct choice,
@@ -254,7 +254,7 @@ export class WebwriterMathBlank extends MathElement {
 	}
 
 	/** The rows and columns of a matrix blank, from its solution; 1 × 1 without a valid one. */
-	get matrixSize(): [number, number] {
+	private get matrixSize(): [number, number] {
 		const rows = parseMatrix(solutionText(this.solution));
 		return rows ? [rows.length, rows[0].length] : [1, 1];
 	}

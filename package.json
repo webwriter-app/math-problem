@@ -1,6 +1,6 @@
 {
   "name": "@webwriter/math-problem",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "description": "Maths tasks for quizzes: formula answers, graphs, number lines, place-value charts, generated arithmetic and multi-part problems with worked solutions.",
   "keywords": [
