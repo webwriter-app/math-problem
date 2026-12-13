@@ -73,6 +73,12 @@ export class PlaneView {
 		return PAD + ((x - xMin) / (xMax - xMin)) * (this.width - 2 * PAD);
 	}
 
+	/** The x coordinate at the pixel column `px`, the inverse of `px()`. */
+	xAt(px: number) {
+		const { xMin, xMax } = this.bounds;
+		return xMin + ((px - PAD) / (this.width - 2 * PAD)) * (xMax - xMin);
+	}
+
 	py(y: number) {
 		const { yMin, yMax } = this.bounds;
 		return this.height - PAD - ((y - yMin) / (yMax - yMin)) * (this.height - 2 * PAD);
@@ -173,6 +179,63 @@ export class PlaneView {
 	get clip() {
 		return { x: PAD, y: PAD, width: this.width - 2 * PAD, height: this.height - 2 * PAD };
 	}
+}
+
+/** A rectangle in the plane's SVG pixels. */
+export type Box = { x: number; y: number; width: number; height: number };
+
+/** The font size of `.point-label`, in pixels. */
+const LABEL_SIZE = 12;
+
+/** The estimated box of a label of `.point-label` with its start and baseline at (x, y). */
+export function labelBox(text: string, x: number, y: number): Box {
+	return { x, y: y - LABEL_SIZE, width: Array.from(text).length * LABEL_SIZE * 0.62 + 2, height: LABEL_SIZE * 1.3 };
+}
+
+function overlaps(a: Box, b: Box) {
+	return a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+}
+
+/** Whether the graph of `fn` passes through `box`, sampled at every pixel. */
+function crosses(view: PlaneView, fn: (x: number) => number, box: Box) {
+	for (let px = box.x; px <= box.x + box.width; px += 1) {
+		const y = view.py(fn(view.xAt(px)));
+		if (y >= box.y && y <= box.y + box.height) return true;
+	}
+	return false;
+}
+
+function within(box: Box, area: Box) {
+	return box.x >= area.x && box.y >= area.y && box.x + box.width <= area.x + area.width && box.y + box.height <= area.y + area.height;
+}
+
+/**
+ * Where the labels of graphs go: next to their graph, inside the plotting area, clear of each other, of every
+ * graph and of `occupied` (points and their labels). Each label tries places along its graph from the right,
+ * above the curve and then below it; without a free place it takes the first place inside the area, or none.
+ */
+export function placeGraphLabels(view: PlaneView, graphs: { fn: (x: number) => number; label: string }[], occupied: Box[] = []): ({ x: number; y: number } | null)[] {
+	const { xMin, xMax, yMin, yMax } = view.bounds;
+	const area = view.clip;
+	const taken = [...occupied];
+	return graphs.map(({ fn, label }) => {
+		let fallback: { x: number; y: number } | null = null;
+		for (let i = 100; i >= 0; i--) {
+			const x = xMin + (xMax - xMin) * (0.05 + 0.9 * i / 100);
+			const y = fn(x);
+			if (!Number.isFinite(y) || y <= yMin || y >= yMax) continue;
+			for (const place of [{ x: view.px(x) + 4, y: view.py(y) - 6 }, { x: view.px(x) + 4, y: view.py(y) + LABEL_SIZE + 4 }]) {
+				const box = labelBox(label, place.x, place.y);
+				if (!within(box, area)) continue;
+				fallback ??= place;
+				if (taken.some(other => overlaps(box, other)) || graphs.some(graph => crosses(view, graph.fn, box))) continue;
+				taken.push(box);
+				return place;
+			}
+		}
+		if (fallback) taken.push(labelBox(label, fallback.x, fallback.y));
+		return fallback;
+	});
 }
 
 export function ticks(min: number, max: number, step: number): number[] {

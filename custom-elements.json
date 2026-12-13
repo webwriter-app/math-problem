@@ -292,6 +292,78 @@
             },
             {
               "kind": "field",
+              "name": "problem",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "description": "The problem whose statement or steps contain this widget. An interactive figure there, such as a\ncoordinate plane to plot points in, is a part of the problem: the problem checks and scores it with its\nblanks, and it is not a task of its own.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isPart",
+              "description": "Whether this widget is graded as a part of a problem.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "partFilled",
+              "description": "Whether learners have answered the part enough to check it.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "gradePart",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "detailedFeedback",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "The share of the part that is right, 0 to 1, with the marks of detailed feedback.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "lockPart",
+              "parameters": [
+                {
+                  "name": "locked",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Locks or unlocks the part's answer, as its problem is submitted or tried again.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "defaultLabel",
               "description": "The task's position when the author has left its label empty.",
               "readonly": true,
@@ -357,6 +429,23 @@
               "kind": "method",
               "name": "revealTask",
               "description": "Shows the task to a learner who has to answer it: brings it into view and focuses it.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "switchType",
+              "parameters": [
+                {
+                  "name": "type",
+                  "type": {
+                    "text": "QuizType"
+                  }
+                }
+              ],
+              "description": "Turns this task into a task of another type, from this package or another one such as the tasks package, as\nthe type switcher of the tasks package does: the hint, prompt and feedback, the shared settings (`label`,\n`points`, `hide-scoring`, `rubric`, self-assessment) and `id`, `lang` and `dir` stay. One undo step.",
               "inheritedFrom": {
                 "name": "MathTask",
                 "module": "src/components/math-task.ts"
@@ -930,6 +1019,78 @@
             },
             {
               "kind": "field",
+              "name": "problem",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "description": "The problem whose statement or steps contain this widget. An interactive figure there, such as a\ncoordinate plane to plot points in, is a part of the problem: the problem checks and scores it with its\nblanks, and it is not a task of its own.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isPart",
+              "description": "Whether this widget is graded as a part of a problem.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "partFilled",
+              "description": "Whether learners have answered the part enough to check it.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "gradePart",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "detailedFeedback",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "The share of the part that is right, 0 to 1, with the marks of detailed feedback.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "lockPart",
+              "parameters": [
+                {
+                  "name": "locked",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Locks or unlocks the part's answer, as its problem is submitted or tried again.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "defaultLabel",
               "description": "The task's position when the author has left its label empty.",
               "readonly": true,
@@ -995,6 +1156,23 @@
               "kind": "method",
               "name": "revealTask",
               "description": "Shows the task to a learner who has to answer it: brings it into view and focuses it.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "switchType",
+              "parameters": [
+                {
+                  "name": "type",
+                  "type": {
+                    "text": "QuizType"
+                  }
+                }
+              ],
+              "description": "Turns this task into a task of another type, from this package or another one such as the tasks package, as\nthe type switcher of the tasks package does: the hint, prompt and feedback, the shared settings (`label`,\n`points`, `hide-scoring`, `rubric`, self-assessment) and `id`, `lang` and `dir` stay. One undo step.",
               "inheritedFrom": {
                 "name": "MathTask",
                 "module": "src/components/math-task.ts"
@@ -1543,6 +1721,78 @@
             },
             {
               "kind": "field",
+              "name": "problem",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "description": "The problem whose statement or steps contain this widget. An interactive figure there, such as a\ncoordinate plane to plot points in, is a part of the problem: the problem checks and scores it with its\nblanks, and it is not a task of its own.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isPart",
+              "description": "Whether this widget is graded as a part of a problem.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "partFilled",
+              "description": "Whether learners have answered the part enough to check it.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "gradePart",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "detailedFeedback",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "The share of the part that is right, 0 to 1, with the marks of detailed feedback.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "lockPart",
+              "parameters": [
+                {
+                  "name": "locked",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Locks or unlocks the part's answer, as its problem is submitted or tried again.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "defaultLabel",
               "description": "The task's position when the author has left its label empty.",
               "readonly": true,
@@ -1608,6 +1858,23 @@
               "kind": "method",
               "name": "revealTask",
               "description": "Shows the task to a learner who has to answer it: brings it into view and focuses it.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "switchType",
+              "parameters": [
+                {
+                  "name": "type",
+                  "type": {
+                    "text": "QuizType"
+                  }
+                }
+              ],
+              "description": "Turns this task into a task of another type, from this package or another one such as the tasks package, as\nthe type switcher of the tasks package does: the hint, prompt and feedback, the shared settings (`label`,\n`points`, `hide-scoring`, `rubric`, self-assessment) and `id`, `lang` and `dir` stay. One undo step.",
               "inheritedFrom": {
                 "name": "MathTask",
                 "module": "src/components/math-task.ts"
@@ -2038,6 +2305,78 @@
             },
             {
               "kind": "field",
+              "name": "problem",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "description": "The problem whose statement or steps contain this widget. An interactive figure there, such as a\ncoordinate plane to plot points in, is a part of the problem: the problem checks and scores it with its\nblanks, and it is not a task of its own.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isPart",
+              "description": "Whether this widget is graded as a part of a problem.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "partFilled",
+              "description": "Whether learners have answered the part enough to check it.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "gradePart",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "detailedFeedback",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "The share of the part that is right, 0 to 1, with the marks of detailed feedback.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "lockPart",
+              "parameters": [
+                {
+                  "name": "locked",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Locks or unlocks the part's answer, as its problem is submitted or tried again.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "defaultLabel",
               "description": "The task's position when the author has left its label empty.",
               "readonly": true,
@@ -2103,6 +2442,23 @@
               "kind": "method",
               "name": "revealTask",
               "description": "Shows the task to a learner who has to answer it: brings it into view and focuses it.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "switchType",
+              "parameters": [
+                {
+                  "name": "type",
+                  "type": {
+                    "text": "QuizType"
+                  }
+                }
+              ],
+              "description": "Turns this task into a task of another type, from this package or another one such as the tasks package, as\nthe type switcher of the tasks package does: the hint, prompt and feedback, the shared settings (`label`,\n`points`, `hide-scoring`, `rubric`, self-assessment) and `id`, `lang` and `dir` stay. One undo step.",
               "inheritedFrom": {
                 "name": "MathTask",
                 "module": "src/components/math-task.ts"
@@ -2306,7 +2662,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "An answer blank in the statement or a step of a `webwriter-math-problem`: a formula (`type=\"formula\"`, the\ndefault), a number, a choice from a list, or a short text. The problem checks it with its other blanks.",
+          "description": "An answer blank in the statement or a step of a `webwriter-math-problem`: a formula (`type=\"formula\"`, the\ndefault), a number, a choice from a list, a short text, an interval or a union of intervals, a point, a vector\nor a matrix. The problem checks it with its other blanks.",
           "name": "WebwriterMathBlank",
           "members": [
             {
@@ -2325,7 +2681,7 @@
                 "text": "object"
               },
               "static": true,
-              "default": "{ type: { type: \"select\" as const, label: (widget: Msg) => widget.msg(\"Answer type\"), options: [ { value: \"formula\", label: (widget: Msg) => widget.msg(\"Formula\") }, { value: \"number\", label: (widget: Msg) => widget.msg(\"Number\") }, { value: \"choice\", label: (widget: Msg) => widget.msg(\"Choice\") }, { value: \"text\", label: (widget: Msg) => widget.msg(\"Text\") }, ], }, tolerance: { type: Number, min: 0, label: (widget: Msg) => widget.msg(\"Tolerance (±)\") }, toleranceMode: { type: \"select\" as const, label: (widget: Msg) => widget.msg(\"Tolerance type\"), options: [ { value: \"absolute\", label: (widget: Msg) => widget.msg(\"Absolute (± value)\") }, { value: \"relative\", label: (widget: Msg) => widget.msg(\"Relative (± %)\") }, ], }, unit: { type: \"string\" as const, label: (widget: Msg) => widget.msg(\"Unit\") }, width: { type: Number, min: 2, max: 40, label: (widget: Msg) => widget.msg(\"Width (characters)\") }, label: { type: \"string\" as const, label: (widget: Msg) => widget.msg(\"Name for screen readers\") }, unitGiven: { type: Boolean, label: (widget: Msg) => widget.msg(\"Show the unit instead of asking for it\") }, strictUnit: { type: Boolean, label: (widget: Msg) => widget.msg(\"Only this exact unit\") }, ordered: { type: Boolean, label: (widget: Msg) => widget.msg(\"Lists in this order\") }, }"
+              "default": "{ type: { type: \"select\" as const, label: (widget: Msg) => widget.msg(\"Answer type\"), options: [ { value: \"formula\", label: (widget: Msg) => widget.msg(\"Formula\") }, { value: \"number\", label: (widget: Msg) => widget.msg(\"Number\") }, { value: \"choice\", label: (widget: Msg) => widget.msg(\"Choice\") }, { value: \"text\", label: (widget: Msg) => widget.msg(\"Text\") }, { value: \"interval\", label: (widget: Msg) => widget.msg(\"Interval\") }, { value: \"point\", label: (widget: Msg) => widget.msg(\"Point\") }, { value: \"vector\", label: (widget: Msg) => widget.msg(\"Vector\") }, { value: \"matrix\", label: (widget: Msg) => widget.msg(\"Matrix\") }, ], }, tolerance: { type: Number, min: 0, label: (widget: Msg) => widget.msg(\"Tolerance (±)\") }, toleranceMode: { type: \"select\" as const, label: (widget: Msg) => widget.msg(\"Tolerance type\"), options: [ { value: \"absolute\", label: (widget: Msg) => widget.msg(\"Absolute (± value)\") }, { value: \"relative\", label: (widget: Msg) => widget.msg(\"Relative (± %)\") }, ], }, unit: { type: \"string\" as const, label: (widget: Msg) => widget.msg(\"Unit\") }, width: { type: Number, min: 2, max: 40, label: (widget: Msg) => widget.msg(\"Width (characters)\") }, label: { type: \"string\" as const, label: (widget: Msg) => widget.msg(\"Name for screen readers\") }, unitGiven: { type: Boolean, label: (widget: Msg) => widget.msg(\"Show the unit instead of asking for it\") }, strictUnit: { type: Boolean, label: (widget: Msg) => widget.msg(\"Only this exact unit\") }, ordered: { type: Boolean, label: (widget: Msg) => widget.msg(\"Lists in this order\") }, }"
             },
             {
               "kind": "field",
@@ -2336,10 +2692,10 @@
               "kind": "field",
               "name": "type",
               "type": {
-                "text": "\"formula\" | \"number\" | \"choice\" | \"text\""
+                "text": "\"formula\" | \"number\" | \"choice\" | \"text\" | \"interval\" | \"point\" | \"vector\" | \"matrix\""
               },
               "default": "\"formula\"",
-              "description": "`formula` (default), `number`, `choice` or `text`.",
+              "description": "`formula` (default), `number`, `choice`, `text`, `interval`, `point`, `vector` or `matrix`.",
               "attribute": "type",
               "reflects": true
             },
@@ -2350,7 +2706,7 @@
                 "text": "unknown"
               },
               "default": "\"\"",
-              "description": "The correct answer, obfuscated: a formula in LaTeX or plain text, a number, the text of the correct choice,\nor the correct text (several texts as a JSON array of strings).",
+              "description": "The correct answer, obfuscated: a formula in LaTeX or plain text, a number, the text of the correct choice,\nthe correct text (several texts as a JSON array of strings), an interval or union (`(-\\infty, 3] \\cup (5, 7)`),\na point (`(1, 2)`), a vector (`\\langle 1, 2, 3\\rangle`), a list of points or vectors (`(1, 2); (3, 4)`), or a\nmatrix as JSON rows (`[[1, 2], [3, 4]]`) or in LaTeX (`\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}`).",
               "attribute": "solution",
               "reflects": true
             },
@@ -2426,7 +2782,7 @@
                 "text": "boolean"
               },
               "default": "false",
-              "description": "List answers have to be in the order of the solution.",
+              "description": "List answers, also lists of points or vectors, have to be in the order of the solution.",
               "attribute": "ordered",
               "reflects": true
             },
@@ -2472,7 +2828,7 @@
             {
               "kind": "field",
               "name": "filled",
-              "description": "Whether learners have answered.",
+              "description": "Whether learners have answered: for a matrix, every cell.",
               "readonly": true
             },
             {
@@ -2486,7 +2842,7 @@
               "name": "evaluate",
               "return": {
                 "type": {
-                  "text": "FormulaVerdict"
+                  "text": "BlankVerdict"
                 }
               },
               "description": "Checks the answer against the solution."
@@ -2526,10 +2882,10 @@
             {
               "name": "type",
               "type": {
-                "text": "\"formula\" | \"number\" | \"choice\" | \"text\""
+                "text": "\"formula\" | \"number\" | \"choice\" | \"text\" | \"interval\" | \"point\" | \"vector\" | \"matrix\""
               },
               "default": "\"formula\"",
-              "description": "`formula` (default), `number`, `choice` or `text`.",
+              "description": "`formula` (default), `number`, `choice`, `text`, `interval`, `point`, `vector` or `matrix`.",
               "fieldName": "type"
             },
             {
@@ -2538,7 +2894,7 @@
                 "text": "unknown"
               },
               "default": "\"\"",
-              "description": "The correct answer, obfuscated: a formula in LaTeX or plain text, a number, the text of the correct choice,\nor the correct text (several texts as a JSON array of strings).",
+              "description": "The correct answer, obfuscated: a formula in LaTeX or plain text, a number, the text of the correct choice,\nthe correct text (several texts as a JSON array of strings), an interval or union (`(-\\infty, 3] \\cup (5, 7)`),\na point (`(1, 2)`), a vector (`\\langle 1, 2, 3\\rangle`), a list of points or vectors (`(1, 2); (3, 4)`), or a\nmatrix as JSON rows (`[[1, 2], [3, 4]]`) or in LaTeX (`\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}`).",
               "fieldName": "solution"
             },
             {
@@ -2600,7 +2956,7 @@
                 "text": "boolean"
               },
               "default": "false",
-              "description": "List answers have to be in the order of the solution.",
+              "description": "List answers, also lists of points or vectors, have to be in the order of the solution.",
               "fieldName": "ordered"
             },
             {
@@ -2711,6 +3067,15 @@
             },
             {
               "kind": "field",
+              "name": "parts",
+              "type": {
+                "text": "MathTask[]"
+              },
+              "description": "The interactive figures of the statement and the steps, such as a coordinate plane to plot points in or a\nnumber line to mark: parts that this problem checks and scores with its blanks.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
               "name": "stepElements",
               "type": {
                 "text": "WebwriterMathStep[]"
@@ -2741,7 +3106,8 @@
                     "text": "boolean"
                   }
                 }
-              ]
+              ],
+              "description": "Checks the blanks and the parts: each blank counts once, each part with the share of it that is right."
             },
             {
               "kind": "method",
@@ -2842,6 +3208,78 @@
             },
             {
               "kind": "field",
+              "name": "problem",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "description": "The problem whose statement or steps contain this widget. An interactive figure there, such as a\ncoordinate plane to plot points in, is a part of the problem: the problem checks and scores it with its\nblanks, and it is not a task of its own.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isPart",
+              "description": "Whether this widget is graded as a part of a problem.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "partFilled",
+              "description": "Whether learners have answered the part enough to check it.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "gradePart",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "detailedFeedback",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "The share of the part that is right, 0 to 1, with the marks of detailed feedback.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "lockPart",
+              "parameters": [
+                {
+                  "name": "locked",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Locks or unlocks the part's answer, as its problem is submitted or tried again.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "defaultLabel",
               "description": "The task's position when the author has left its label empty.",
               "readonly": true,
@@ -2907,6 +3345,23 @@
               "kind": "method",
               "name": "revealTask",
               "description": "Shows the task to a learner who has to answer it: brings it into view and focuses it.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "switchType",
+              "parameters": [
+                {
+                  "name": "type",
+                  "type": {
+                    "text": "QuizType"
+                  }
+                }
+              ],
+              "description": "Turns this task into a task of another type, from this package or another one such as the tasks package, as\nthe type switcher of the tasks package does: the hint, prompt and feedback, the shared settings (`label`,\n`points`, `hide-scoring`, `rubric`, self-assessment) and `id`, `lang` and `dir` stay. One undo step.",
               "inheritedFrom": {
                 "name": "MathTask",
                 "module": "src/components/math-task.ts"
@@ -3422,6 +3877,78 @@
             },
             {
               "kind": "field",
+              "name": "problem",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "description": "The problem whose statement or steps contain this widget. An interactive figure there, such as a\ncoordinate plane to plot points in, is a part of the problem: the problem checks and scores it with its\nblanks, and it is not a task of its own.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isPart",
+              "description": "Whether this widget is graded as a part of a problem.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "partFilled",
+              "description": "Whether learners have answered the part enough to check it.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "gradePart",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "detailedFeedback",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "The share of the part that is right, 0 to 1, with the marks of detailed feedback.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "lockPart",
+              "parameters": [
+                {
+                  "name": "locked",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Locks or unlocks the part's answer, as its problem is submitted or tried again.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "defaultLabel",
               "description": "The task's position when the author has left its label empty.",
               "readonly": true,
@@ -3487,6 +4014,23 @@
               "kind": "method",
               "name": "revealTask",
               "description": "Shows the task to a learner who has to answer it: brings it into view and focuses it.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "switchType",
+              "parameters": [
+                {
+                  "name": "type",
+                  "type": {
+                    "text": "QuizType"
+                  }
+                }
+              ],
+              "description": "Turns this task into a task of another type, from this package or another one such as the tasks package, as\nthe type switcher of the tasks package does: the hint, prompt and feedback, the shared settings (`label`,\n`points`, `hide-scoring`, `rubric`, self-assessment) and `id`, `lang` and `dir` stay. One undo step.",
               "inheritedFrom": {
                 "name": "MathTask",
                 "module": "src/components/math-task.ts"
@@ -3969,6 +4513,78 @@
             },
             {
               "kind": "field",
+              "name": "problem",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "description": "The problem whose statement or steps contain this widget. An interactive figure there, such as a\ncoordinate plane to plot points in, is a part of the problem: the problem checks and scores it with its\nblanks, and it is not a task of its own.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isPart",
+              "description": "Whether this widget is graded as a part of a problem.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "partFilled",
+              "description": "Whether learners have answered the part enough to check it.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "gradePart",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "detailedFeedback",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "The share of the part that is right, 0 to 1, with the marks of detailed feedback.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "lockPart",
+              "parameters": [
+                {
+                  "name": "locked",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Locks or unlocks the part's answer, as its problem is submitted or tried again.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "defaultLabel",
               "description": "The task's position when the author has left its label empty.",
               "readonly": true,
@@ -4034,6 +4650,23 @@
               "kind": "method",
               "name": "revealTask",
               "description": "Shows the task to a learner who has to answer it: brings it into view and focuses it.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "switchType",
+              "parameters": [
+                {
+                  "name": "type",
+                  "type": {
+                    "text": "QuizType"
+                  }
+                }
+              ],
+              "description": "Turns this task into a task of another type, from this package or another one such as the tasks package, as\nthe type switcher of the tasks package does: the hint, prompt and feedback, the shared settings (`label`,\n`points`, `hide-scoring`, `rubric`, self-assessment) and `id`, `lang` and `dir` stay. One undo step.",
               "inheritedFrom": {
                 "name": "MathTask",
                 "module": "src/components/math-task.ts"

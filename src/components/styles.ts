@@ -38,11 +38,29 @@ export const cardStyles = css`
 		display: none;
 	}
 
-	/* A figure, such as a coordinate plane in display mode, has no card. */
-	:host(:state(display)) {
+	/* A figure, such as a coordinate plane in display mode, and a part of a problem have no card. */
+	:host(:state(display)),
+	:host(:state(part)) {
 		padding: 0;
 		border-color: transparent;
 		background: none;
+	}
+
+	.part {
+		display: grid;
+		gap: var(--sl-spacing-x-small, 0.5rem);
+		margin-block: var(--sl-spacing-small, 0.75rem);
+	}
+
+	.type-switch {
+		max-inline-size: 12rem;
+		padding: 0.1rem 0.25rem;
+		border: 1px solid var(--sl-color-neutral-300, #d4d4d8);
+		border-radius: var(--sl-border-radius-small, 3px);
+		background: var(--sl-color-neutral-0, #fff);
+		color: inherit;
+		font: inherit;
+		font-size: var(--sl-font-size-x-small, 0.75rem);
 	}
 
 	.figure {

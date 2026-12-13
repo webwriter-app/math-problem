@@ -15,7 +15,7 @@
     "isolating": true,
     "uninsertable": true,
     "split": "line",
-    "content": "webwriter-quiz-hint? p webwriter-quiz-feedback?",
+    "content": "widget? p widget?",
     "resize": "inline",
     "label": {
       "_": "Formula answer",
@@ -27,7 +27,7 @@
     "isolating": true,
     "uninsertable": true,
     "split": "line",
-    "content": "webwriter-quiz-hint? p flow* webwriter-math-step* webwriter-quiz-feedback?",
+    "content": "widget? p flow* webwriter-math-step* widget?",
     "resize": "inline",
     "label": {
       "_": "Problem with steps",
@@ -84,7 +84,7 @@
     "isolating": true,
     "uninsertable": true,
     "split": "line",
-    "content": "webwriter-quiz-hint? p webwriter-quiz-feedback?",
+    "content": "widget? p widget?",
     "resize": "inline",
     "label": {
       "_": "Arithmetic practice",
@@ -96,7 +96,7 @@
     "isolating": true,
     "uninsertable": true,
     "split": "line",
-    "content": "webwriter-quiz-hint? p? webwriter-quiz-feedback?",
+    "content": "widget? p? widget?",
     "resize": "inline",
     "label": {
       "_": "Coordinate plane",
@@ -108,7 +108,7 @@
     "isolating": true,
     "uninsertable": true,
     "split": "line",
-    "content": "webwriter-quiz-hint? p? webwriter-quiz-feedback?",
+    "content": "widget? p? widget?",
     "resize": "inline",
     "label": {
       "_": "Number line",
@@ -120,7 +120,7 @@
     "isolating": true,
     "uninsertable": true,
     "split": "line",
-    "content": "webwriter-quiz-hint? p? webwriter-quiz-feedback?",
+    "content": "widget? p? widget?",
     "resize": "inline",
     "label": {
       "_": "Place-value chart",
@@ -132,7 +132,7 @@
     "isolating": true,
     "uninsertable": true,
     "split": "line",
-    "content": "webwriter-quiz-hint? p? webwriter-quiz-feedback?",
+    "content": "widget? p? widget?",
     "resize": "inline",
     "label": {
       "_": "Hundred chart",
@@ -202,6 +202,38 @@
       "_": "Worked example to complete",
       "en": "Worked example to complete",
       "de": "Lösungsbeispiel zum Ergänzen"
+    }
+  },
+  "./snippets/problem-with-figure": {
+    "iconWidget": "webwriter-math-problem",
+    "category": {
+      "_": "Maths",
+      "en": "Maths",
+      "de": "Mathe"
+    },
+    "dependencies": [
+      "@webwriter/tasks"
+    ],
+    "label": {
+      "_": "Problem with a coordinate plane",
+      "en": "Problem with a coordinate plane",
+      "de": "Aufgabe mit Koordinatensystem"
+    }
+  },
+  "./snippets/sets-and-vectors": {
+    "iconWidget": "webwriter-math-problem",
+    "category": {
+      "_": "Maths",
+      "en": "Maths",
+      "de": "Mathe"
+    },
+    "dependencies": [
+      "@webwriter/tasks"
+    ],
+    "label": {
+      "_": "Problem with intervals, points, vectors and a matrix",
+      "en": "Problem with intervals, points, vectors and a matrix",
+      "de": "Aufgabe mit Intervallen, Punkten, Vektoren und einer Matrix"
     }
   },
   "./snippets/arithmetic": {

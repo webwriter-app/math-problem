@@ -28,12 +28,13 @@ registerQuizType({
 	id: "webwriter-math-problem",
 	getName: (locale, translate = messageFor(locale)) => translate("Problem with steps"),
 	icon: ProblemIcon,
-	createInstance: (_locale, translate) => {
+	createInstance: locale => {
+		const translate = messageFor(locale);
 		const element = document.createElement("webwriter-math-problem");
 		const statement = document.createElement("p");
 		statement.append(document.createElement("webwriter-math-blank"));
 		const step = document.createElement("webwriter-math-step");
-		step.append(Object.assign(document.createElement("p"), { textContent: translate?.("First step of the solution") ?? "" }));
+		step.append(Object.assign(document.createElement("p"), { textContent: translate("First step of the solution") }));
 		element.append(statement, step);
 		return element;
 	},
@@ -107,6 +108,12 @@ export class WebwriterMathProblem extends MathTask {
 	constructor() {
 		super();
 		this.addEventListener("blank-input", () => this.showRequiredWarning(false));
+		// The parts report no event of their own: a warning goes once their answers are complete.
+		const answered = () => {
+			if (!this.editing && this.checkValidity()) this.showRequiredWarning(false);
+		};
+		this.addEventListener("input", answered);
+		this.addEventListener("pointerup", answered);
 	}
 
 	/** The blanks of the statement and the steps, in document order. */
@@ -114,12 +121,20 @@ export class WebwriterMathProblem extends MathTask {
 		return Array.from(this.querySelectorAll("webwriter-math-blank")).filter(blank => blank.closest("webwriter-math-problem") === this);
 	}
 
+	/**
+	 * The interactive figures of the statement and the steps, such as a coordinate plane to plot points in or a
+	 * number line to mark: parts that this problem checks and scores with its blanks.
+	 */
+	get parts(): MathTask[] {
+		return Array.from(this.querySelectorAll("*")).filter((element): element is MathTask => element instanceof MathTask && element.isPart && element.problem === this);
+	}
+
 	get stepElements(): WebwriterMathStep[] {
 		return Array.from(this.querySelectorAll<WebwriterMathStep>(":scope > webwriter-math-step"));
 	}
 
 	protected get isUngraded() {
-		return this.gradingMethod === "ungraded" || (!this.editing && this.blanks.length === 0);
+		return this.gradingMethod === "ungraded" || (!this.editing && this.blanks.length === 0 && this.parts.length === 0);
 	}
 
 	/** Whether learners see a step now. */
@@ -129,36 +144,44 @@ export class WebwriterMathProblem extends MathTask {
 		return step.kind === "hint" ? hintIndex < this.revealedHints : this.submitted;
 	}
 
+	/** Whether learners see an element now: outside steps, or in a step they see. */
+	private isOpen(element: Element) {
+		const step = element.closest("webwriter-math-step") as WebwriterMathStep | null;
+		return !step || step.revealed || this.steps === "open";
+	}
+
 	/** The blanks learners can fill in now: those outside steps, and those in steps they see. */
 	private get openBlanks() {
-		return this.blanks.filter(blank => {
-			const step = blank.closest("webwriter-math-step") as WebwriterMathStep | null;
-			return !step || step.revealed || this.steps === "open";
-		});
+		return this.blanks.filter(blank => this.isOpen(blank));
 	}
 
 	checkValidity() {
 		const open = this.openBlanks;
-		return open.every(blank => blank.ready) && (open.length === 0 || open.every(blank => blank.filled));
+		return open.every(blank => blank.ready && blank.filled) && this.parts.filter(part => this.isOpen(part)).every(part => part.partFilled);
 	}
 
 	protected get requiredWarningMessage() {
 		return this.blanks.some(blank => !blank.ready) ? this.msg("The formula checker is still loading.") : this.msg("Fill in all blanks first.");
 	}
 
+	/** Checks the blanks and the parts: each blank counts once, each part with the share of it that is right. */
 	checkAnswer(detailedFeedback: boolean) {
 		const blanks = this.blanks;
 		const verdicts = blanks.map(blank => blank.evaluate());
 		blanks.forEach((blank, index) => (blank.result = detailedFeedback ? verdicts[index] : undefined));
-		const results = verdicts.map(verdict => verdict.correct);
+		const shares = [...verdicts.map(verdict => (verdict.correct ? 1 : 0)), ...this.parts.map(part => part.gradePart(detailedFeedback))];
+		const results = shares.map(share => share >= 1 - 1e-9);
 		this.results = detailedFeedback ? results : undefined;
-		const right = results.filter(Boolean).length;
-		if (!results.length) return 0;
-		if (this.gradingMethod === "pass-fail") return right === results.length ? 1 : 0;
-		return right / results.length;
+		if (!shares.length) return 0;
+		if (this.gradingMethod === "pass-fail") return results.every(Boolean) ? 1 : 0;
+		return shares.reduce((sum, share) => sum + share, 0) / shares.length;
 	}
 
 	reset() {
+		for (const part of this.parts) {
+			part.reset();
+			part.lockPart(false);
+		}
 		for (const blank of this.blanks) blank.clear();
 		this.results = undefined;
 		this.revealedSteps = 0;
@@ -179,6 +202,7 @@ export class WebwriterMathProblem extends MathTask {
 			blank.locked = locked;
 			if (!this.submitted && blank.result) blank.result = undefined;
 		}
+		for (const part of this.parts) part.lockPart(this.submitted);
 	}
 
 	/** Adds a solution step at the end, for authors. */
@@ -250,6 +274,7 @@ export class WebwriterMathProblem extends MathTask {
 	protected renderResultDetail() {
 		if (!this.results || this.isSelfAssessment || this.results.length < 2) return nothing;
 		const right = this.results.filter(Boolean).length;
-		return html`<p class="result-detail">${this.msg(str`${right} of ${this.results.length} blanks are right.`)}</p>`;
+		const message = this.parts.length ? this.msg(str`${right} of ${this.results.length} parts are right.`) : this.msg(str`${right} of ${this.results.length} blanks are right.`);
+		return html`<p class="result-detail">${message}</p>`;
 	}
 }

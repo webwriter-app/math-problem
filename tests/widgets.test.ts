@@ -1,7 +1,8 @@
 /// <reference types="mocha" />
 import "mocha/mocha.js";
 import { getMochaConfig } from "@webwriter/build/test";
-import { resultsOf, tasksOf } from "@webwriter/tasks/api";
+import { findQuizTypeById, resultsOf, tasksOf } from "@webwriter/tasks/api";
+import "@webwriter/tasks/widgets/webwriter-numeric.js";
 import "@webwriter/tasks/widgets/webwriter-quiz-hint.js";
 import "@webwriter/tasks/widgets/webwriter-quiz-feedback.js";
 import "@webwriter/tasks/widgets/webwriter-quiz-results.js";
@@ -39,6 +40,17 @@ describe("Package", () => {
 			const config = (editingConfig as Any)[key.replace(/\.html$/, "")];
 			assert.ok(config, `editing config of ${key}`);
 			assert.deepEqual(config.dependencies, ["@webwriter/tasks"]);
+		}
+	});
+
+	it("names only its own elements, HTML elements and groups in content expressions", () => {
+		// The editor drops every widget package when a content expression names an element it does not know, such
+		// as the hint of @webwriter/tasks before that package is loaded; the `widget` group takes the hint and feedback.
+		const own = Object.keys(packageExports).filter(key => key.startsWith("./widgets/") && key.endsWith(".*")).map(key => key.slice("./widgets/".length, -2));
+		const known = new Set([...own, "p", "widget", "flow", "phrasing", "inline", "block", "text"]);
+		for (const [key, config] of Object.entries(editingConfig as Record<string, { content?: string }>)) {
+			if (typeof config.content !== "string") continue;
+			for (const name of config.content.match(/[a-z][a-z0-9-]*/g) ?? []) assert.isTrue(known.has(name), `${key} names ${name}`);
 		}
 	});
 });
@@ -169,6 +181,47 @@ describe("Task Results", function () {
 		assert.equal(formula.signals.score.get(), 0);
 	});
 
+	it("grades an interactive figure in a problem as a part of the problem", async () => {
+		const host = mount(`
+			<webwriter-math-problem id="problem">
+				<p slot="prompt">Plot P(2|1) and give its distance from the origin.</p>
+				<webwriter-coordinate-plane id="plane" solution='[{"x":2,"y":1}]'></webwriter-coordinate-plane>
+				<p>|OP| = <webwriter-math-blank type="number" solution="2.236" tolerance="0.01"></webwriter-math-blank></p>
+			</webwriter-math-problem>
+			<webwriter-quiz-results id="results"></webwriter-quiz-results>`);
+		const problem = host.querySelector<Any>("#problem")!;
+		const plane = host.querySelector<Any>("#plane")!;
+		const results = host.querySelector<Any>("#results")!;
+		for (const el of [problem, plane, results, ...problem.blanks]) await done(el);
+		await frame(3);
+		assert.deepEqual(tasksOf(results).map(task => task.id), ["problem"], "the figure is no task of its own");
+		assert.deepEqual(problem.parts, [plane]);
+		assert.ok($(plane, ".part"));
+		assert.notOk($(plane, ".task-actions"), "no actions of its own");
+		assert.notOk($(plane, ".quiz-header"), "no header of its own");
+		assert.isFalse(problem.checkValidity(), "the point is still missing");
+		typeText(shadow(problem.blanks[0]).querySelector("input")!, "2.24");
+		$$(plane, ".controls button")[0].click();
+		await plane.updateComplete;
+		const handle = await until(() => $(plane, ".handle"), "point");
+		key(handle, "ArrowRight", 2);
+		await plane.updateComplete;
+		assert.isTrue(problem.checkValidity());
+		assert.equal(problem.checkAnswer(false), 0.5, "the blank is right, the point (2|0) is not");
+		key(handle, "ArrowUp");
+		await plane.updateComplete;
+		(await until(() => $(results, ".submit"), "submit button")).click();
+		await until(() => problem.signals.complete.get(), "submitted");
+		assert.equal(problem.signals.score.get(), 1);
+		await plane.updateComplete;
+		assert.notOk($(plane, ".controls button"), "the figure is locked after submitting");
+		$(results, ".reset").click();
+		await until(() => !problem.signals.complete.get(), "reset");
+		await plane.updateComplete;
+		assert.ok($(plane, ".controls button"), "and open again after a reset");
+		assert.notOk($(plane, ".handle"), "without the point");
+	});
+
 	it("flags unanswered tasks", async () => {
 		const host = mount(`
 			<webwriter-arithmetic id="a" seed="1" count="2"><p slot="prompt">Q</p></webwriter-arithmetic>
@@ -181,6 +234,65 @@ describe("Task Results", function () {
 		task.showRequiredWarning(true);
 		await task.updateComplete;
 		assert.ok($(task, ".badge.warning"));
+	});
+});
+
+describe("Task types", function () {
+	this.timeout(30000);
+	before(() => loadMath());
+	afterEach(unmount);
+
+	it("turns a task of @webwriter/tasks into a maths task and back, keeping its frame and settings", async () => {
+		const host = mount(`<webwriter-numeric label="Q1" points="3">
+			<webwriter-quiz-hint slot="hint"><p>Hint</p></webwriter-quiz-hint>
+			<p slot="prompt">Prompt</p>
+			<webwriter-quiz-feedback slot="feedback"><p>Feedback</p></webwriter-quiz-feedback>
+		</webwriter-numeric>`);
+		const numeric = host.firstElementChild as Any;
+		await done(numeric);
+		editMode(numeric);
+		await numeric.updateComplete;
+		// The popups of @webwriter/tasks look up their anchors a moment later and fail once they are detached.
+		await frame(3);
+		// The type switcher of @webwriter/tasks lists the maths types and switches with this method.
+		numeric.switchType(findQuizTypeById("webwriter-formula"));
+		const formula = await until(() => host.querySelector<Any>("webwriter-formula"), "formula");
+		await done(formula);
+		assert.notOk(host.querySelector("webwriter-numeric"));
+		assert.equal(formula.getAttribute("label"), "Q1");
+		assert.equal(formula.getAttribute("points"), "3");
+		assert.deepEqual(Array.from(formula.children).map(child => (child as HTMLElement).slot), ["hint", "prompt", "feedback"]);
+		editMode(formula);
+		formula.setAttribute("lang", "de");
+		await formula.updateComplete;
+		const select = $<HTMLSelectElement>(formula, "select.type-switch");
+		const options = Array.from(select.options).map(option => option.value);
+		assert.includeMembers(options, ["webwriter-numeric", "webwriter-formula", "webwriter-math-problem", "webwriter-coordinate-plane"]);
+		assert.equal(select.value, "webwriter-formula");
+		select.value = "webwriter-numeric";
+		select.dispatchEvent(new Event("change"));
+		const back = await until(() => host.querySelector<Any>("webwriter-numeric"), "numeric");
+		assert.notOk(host.querySelector("webwriter-formula"));
+		assert.equal(back.getAttribute("points"), "3");
+		assert.equal(back.getAttribute("lang"), "de");
+		assert.deepEqual(Array.from(back.children).map(child => (child as HTMLElement).slot), ["hint", "prompt", "feedback"]);
+		await done(back);
+		await frame(3);
+	});
+
+	it("has no type switcher in read mode", async () => {
+		const el = await mountWidget(`<webwriter-formula solution="1"><p slot="prompt">Q</p></webwriter-formula>`);
+		assert.notOk($(el, "select.type-switch"));
+	});
+
+	it("publishes signals that Pages can branch on", async () => {
+		const el = await mountWidget(`<webwriter-formula solution="1"><p slot="prompt">Q</p></webwriter-formula>`);
+		// @webwriter/pages reads a signal with `get` and without `set`, and declares it in `static signals`.
+		for (const name of ["score", "complete"]) {
+			assert.property((el.constructor as Any).signals, name);
+			assert.isFunction(el.signals[name].get);
+			assert.notProperty(el.signals[name], "set");
+		}
 	});
 });
 
@@ -398,6 +510,39 @@ describe("Problem with steps", function () {
 		assert.isTrue(el.signals.complete.get());
 		assert.equal(el.signals.score.get(), 1);
 		assert.isTrue((el.stepElements as Any[]).every((step: Any) => step.checkVisibility()), "all steps after submitting");
+	});
+
+	it("grades intervals, points, vectors and matrices", async () => {
+		const el = await mountWidget(`<webwriter-math-problem>
+			<p slot="prompt">Answer in the form asked for.</p>
+			<p>Where is x² − 1 &gt; 0? <webwriter-math-blank type="interval" solution="(-\\infty,-1)\\cup(1,\\infty)" label="set"></webwriter-math-blank></p>
+			<p>Vertex: <webwriter-math-blank type="point" solution="(2, -3)" label="vertex"></webwriter-math-blank></p>
+			<p>u + v = <webwriter-math-blank type="vector" solution="\\langle 1, 0, 4\\rangle" label="sum"></webwriter-math-blank></p>
+			<p>A + B = <webwriter-math-blank type="matrix" solution="[[1, 2], [0, 3]]" label="sum of the matrices"></webwriter-math-blank></p>
+		</webwriter-math-problem>`);
+		const [interval, point, vector, matrix] = el.blanks as Any[];
+		for (const blank of el.blanks) await done(blank);
+		for (const blank of [interval, point, vector]) await until(() => shadow(blank).querySelector("math-input"), "formula field");
+		typeFormula(shadow(interval).querySelector("math-input")!, "(1,inf) U (-inf,-1)");
+		typeFormula(shadow(point).querySelector("math-input")!, "\\left(2,-3\\right)");
+		typeFormula(shadow(vector).querySelector("math-input")!, "<1,0,4>");
+		const cells = Array.from(shadow(matrix).querySelectorAll<HTMLInputElement>(".matrix input"));
+		assert.equal(cells.length, 4, "a field per cell of the solution");
+		assert.equal(cells[3].getAttribute("aria-label"), "Row 2, column 2");
+		assert.isFalse(el.checkValidity(), "every cell has to be filled");
+		["1", "2", "0", "2"].forEach((value, index) => typeText(cells[index], value));
+		assert.isTrue(el.checkValidity());
+		assert.equal(el.checkAnswer(true), 0.75);
+		await matrix.updateComplete;
+		assert.isTrue(shadow(matrix).querySelectorAll(".matrix input")[3].classList.contains("wrong"), "the wrong cell is marked");
+		assert.isTrue(shadow(matrix).querySelectorAll(".matrix input")[0].classList.contains("correct"));
+		typeText(cells[3], "3");
+		assert.equal(el.checkAnswer(true), 1);
+		typeFormula(shadow(point).querySelector("math-input")!, "(-3, 2)");
+		assert.equal(el.checkAnswer(true), 0.75);
+		el.reset();
+		await matrix.updateComplete;
+		assert.isFalse(matrix.filled);
 	});
 
 	it("is not graded without blanks", async () => {

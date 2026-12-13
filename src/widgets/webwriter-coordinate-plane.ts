@@ -8,7 +8,7 @@ import { name as packageId } from "../../package.json";
 import { encryptedProperty } from "../components/encrypted-property";
 import { messageFor } from "../components/localization";
 import { MathTask, partialOption, passFailOption, selfAssessmentOption, ungradedOption } from "../components/math-task";
-import { DrawnWidth, GRAPH_COLORS, PlaneView, planeStyles } from "../components/plane";
+import { DrawnWidth, GRAPH_COLORS, labelBox, placeGraphLabels, PlaneView, planeStyles, type Box } from "../components/plane";
 import PlaneIcon from "../icons/coordinate-plane.svg";
 import { evaluate, functionOf, loadMath, mathReady, tryParseMath } from "../model/expression";
 import {
@@ -718,17 +718,26 @@ export class WebwriterCoordinatePlane extends MathTask {
 		return svg`<path class=${`graph ${className}`} style=${`--graph-color: ${color}`} d=${this.view.graphPath(fn)}></path>`;
 	}
 
-	private GraphLabel(fn: (x: number) => number, label: string, color: string) {
+	/** The labels of the graphs, placed clear of each other and of the labelled points. */
+	private GraphLabels(graphs: GraphItem[]) {
 		const view = this.view;
-		const { xMin, xMax, yMin, yMax } = view.bounds;
-		for (let i = 100; i >= 0; i--) {
-			const x = xMin + ((xMax - xMin) * (0.15 + 0.8 * i / 100));
-			const y = fn(x);
-			if (Number.isFinite(y) && y > yMin && y < yMax) {
-				return svg`<text class="point-label" x=${view.px(x) + 4} y=${view.py(y) - 6} style=${`fill: ${color}`}>${label}</text>`;
-			}
-		}
-		return null;
+		const labelled = graphs.flatMap((graph, index) => {
+			const fn = graph.label ? this.compile(graph.expression) : undefined;
+			const values = this.mode === "sliders" && index === 0 ? this.values : {};
+			return fn ? [{ fn: (x: number) => fn(x, values), label: graph.label!, color: GRAPH_COLORS[(index + 1) % GRAPH_COLORS.length] }] : [];
+		});
+		if (!labelled.length) return nothing;
+		const occupied: Box[] = this.shownPoints.flatMap(point => {
+			const x = view.px(point.x);
+			const y = view.py(point.y);
+			const dot = { x: x - 6, y: y - 6, width: 12, height: 12 };
+			return point.label ? [dot, labelBox(point.label, x + 7, y - 7)] : [dot];
+		});
+		const places = placeGraphLabels(view, labelled, occupied);
+		return labelled.map((graph, index) => {
+			const place = places[index];
+			return place ? svg`<text class="point-label" x=${place.x} y=${place.y} style=${`fill: ${graph.color}`}>${graph.label}</text>` : null;
+		});
 	}
 
 	private Plane() {
@@ -775,11 +784,7 @@ export class WebwriterCoordinatePlane extends MathTask {
 				<g class="learner">${learnerGraph}</g>
 				${this.mode === "sketch" ? svg`<g class="learner">${this.strokes.map(stroke => svg`<path class="stroke" d=${view.polyline(stroke)}></path>`)}</g>` : nothing}
 			</g>
-			${graphs.map((graph, index) => {
-				const fn = this.compile(graph.expression);
-				const values = this.mode === "sliders" && index === 0 ? this.values : {};
-				return fn && graph.label ? this.GraphLabel(x => fn(x, values), graph.label, GRAPH_COLORS[(index + 1) % GRAPH_COLORS.length]) : null;
-			})}
+			${this.GraphLabels(graphs)}
 			${this.shownPoints.map(point => svg`<g class="point" role="img" aria-label=${`${point.label ?? this.msg("Point")} ${this.coordinateText(point)}`}>
 				<circle cx=${view.px(point.x)} cy=${view.py(point.y)} r="5" fill="var(--sl-color-neutral-800, #27272a)"></circle>
 				${point.label ? svg`<text class="point-label" x=${view.px(point.x) + 7} y=${view.py(point.y) - 7}>${point.label}</text>` : null}

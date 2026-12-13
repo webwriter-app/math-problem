@@ -1,0 +1,30 @@
+[
+	{
+		"description": "A formula blank",
+		"value": "\\frac{x^2-1}{x+1}",
+		"key": "000102030405060708090a0b0c0d0e0f",
+		"padding": "a0c5ea0f34597ea3",
+		"encoded": "AwABAgMEBQYHCAkKCwwNDg96oBkXgswJLRzpzWjHJQWTONsBd4zHKjHoNi9us9K+4A=="
+	},
+	{
+		"description": "A number with a unit",
+		"value": "3.5 m/s²",
+		"key": "8f3c1d55e0b2a9417c66d0193ab4e27f",
+		"padding": "11365b80a5caef14395e83a8cdf2173c61",
+		"encoded": "A488HVXgsqlBfGbQGTq04n/XlmMsiFTS6YxoPgNXImOtQhEiGH/+2vwLG3JP3Dl7Ag=="
+	},
+	{
+		"description": "Points of a coordinate plane",
+		"value": "[{\"x\":1,\"y\":2},{\"x\":-3,\"y\":0.5}]",
+		"key": "0123456789abcdeffedcba9876543210",
+		"padding": "5c81",
+		"encoded": "AwEjRWeJq83v/ty6mHZUMhDhxTtNu69hBMC6GJsBElkvDPqUzc13vDhxEV1C9D/6jyIqzM2I1gzy4sctu0uD5vc="
+	},
+	{
+		"description": "An all-zero key, whose first state word becomes 1",
+		"value": "42",
+		"key": "00000000000000000000000000000000",
+		"padding": "00254a6f94b9de03",
+		"encoded": "AwAAAAAAAAAAAAAAAAAAAAABAQEMIzwzY0AtSy+U8Z8A"
+	}
+]
