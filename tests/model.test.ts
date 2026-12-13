@@ -7,6 +7,7 @@ import { placeGraphLabels, labelBox, PlaneView } from "../src/components/plane";
 import { carriesOf } from "../src/widgets/webwriter-place-value";
 import { generateProblems, parseOperations, type ArithmeticSettings } from "../src/model/arithmetic";
 import { checkFormula, checkNumber } from "../src/model/check";
+import { checkIntervals, checkMatrix, checkTuples, parseIntervals, parseMatrix, parseTuples } from "../src/model/compound";
 import { compareExpr } from "../src/model/equivalence";
 import { evaluate, functionOf, loadMath, parseMath, toLatex } from "../src/model/expression";
 import { featuresOf, sample, strokeToGraph, compareFeatures } from "../src/model/graph";
@@ -105,6 +106,86 @@ describe("Formulas", function () {
 		assert.deepEqual(parseUnit("J/(kg*K)")!.dimension, [2, 0, -2, 0, -1, 0, 0]);
 		assert.deepEqual(parseUnit("cm²")!.dimension, [2, 0, 0, 0, 0, 0, 0]);
 		assert.isUndefined(parseUnit("blub"));
+	});
+});
+
+describe("Intervals, points, vectors and matrices", function () {
+	this.timeout(20000);
+	before(() => loadMath());
+
+	it("reads intervals and unions in LaTeX and plain text", () => {
+		assert.deepEqual(parseIntervals("(-\\infty, 3]"), [{ low: { value: -Infinity, closed: false }, high: { value: 3, closed: true } }]);
+		assert.deepEqual(parseIntervals("\\left[1,2\\right)\\cup\\left(3,\\infty\\right)").map(({ low, high }) => [low.value, high.value]), [[1, 2], [3, Infinity]]);
+		assert.deepEqual(parseIntervals("(-inf,-1) U (2,inf)").map(({ low, high }) => [low.value, high.value]), [[-Infinity, -1], [2, Infinity]]);
+		assert.deepEqual(parseIntervals("\\lbrack 0, \\frac{\\pi}{2})")[0].high.value, Math.PI / 2);
+		assert.deepEqual(parseIntervals("\\emptyset"), []);
+		assert.deepEqual(parseIntervals("\\mathbb{R}"), [{ low: { value: -Infinity, closed: false }, high: { value: Infinity, closed: false } }]);
+		assert.deepEqual(parseIntervals("\\{1, 2\\}").map(({ low }) => low.value), [1, 2]);
+		assert.deepEqual(parseIntervals("[2,5; 3)", { decimalComma: true })[0].low.value, 2.5);
+		for (const bad of ["(3, 1)", "1, 2", "(1, 2, 3)", "[a, 2]", "(1, 2) (3, 4)", ""]) assert.throws(() => parseIntervals(bad), undefined, undefined, bad);
+	});
+
+	const sameSets: [string, string][] = [
+		["(-\\infty,3]", "(-inf, 3]"],
+		["[1,2)\\cup(2,3]", "[1,2) U (2,3]"],
+		["[1,2]\\cup[2,3]", "[1,3]"],
+		["(2,\\infty)\\cup(-\\infty,-1)", "(-\\infty,-1)\\cup(2,\\infty)"],
+		["[0,0.5]", "[0,\\frac12]"],
+		["(-\\infty,\\infty)", "\\mathbb{R}"],
+		["\\{1\\}\\cup(1,2)", "[1,2)"],
+	];
+	for (const [answer, solution] of sameSets) {
+		it(`accepts the interval ${answer} for ${solution}`, () => assert.isTrue(checkIntervals(answer, solution).correct));
+	}
+	const otherSets: [string, string][] = [
+		["(-\\infty,3)", "(-\\infty,3]"],
+		["[1,2)\\cup(2,3]", "[1,3]"],
+		["(1,2)", "(1,2)\\cup(3,4)"],
+		["[0,0.5]", "[0,0.51]"],
+	];
+	for (const [answer, solution] of otherSets) {
+		it(`rejects the interval ${answer} for ${solution}`, () => assert.isFalse(checkIntervals(answer, solution).correct));
+	}
+
+	it("tells why an interval answer cannot be checked", () => {
+		assert.equal(checkIntervals("x<3", "(-\\infty,3)").reason, "syntax");
+		assert.equal(checkIntervals("(1,2)", "(2,1)").reason, "solution");
+		assert.isTrue(checkIntervals("[0.99,2]", "[1,2]", { tolerance: 0.02 }).correct);
+	});
+
+	it("checks points and vectors component by component", () => {
+		assert.equal(parseTuples("(1, 2)", "point").length, 1);
+		assert.equal(parseTuples("\\left(1,2\\right); (3,4)", "point").length, 2);
+		assert.equal(parseTuples("<1,2,3>", "vector")[0].length, 3);
+		assert.throws(() => parseTuples("<1,2>", "point"));
+		assert.throws(() => parseTuples("(1)", "point"));
+		assert.isTrue(checkTuples("(2, \\frac{1}{2})", "(2, 0.5)", "point").correct);
+		assert.isFalse(checkTuples("(0.5, 2)", "(2, 0.5)", "point").correct);
+		assert.isTrue(checkTuples("\\langle 1, -2, 3\\rangle", "<1,-2,3>", "vector").correct);
+		assert.isTrue(checkTuples("(1, -2, 3)", "\\langle 1,-2,3\\rangle", "vector").correct);
+		assert.isTrue(checkTuples("\\langle 2t, 3t+1\\rangle", "\\langle t+t, 1+3t\\rangle", "vector").correct);
+		assert.isTrue(checkTuples("(3,4), (1,2)", "(1,2); (3,4)", "point").correct);
+		assert.isFalse(checkTuples("(3,4), (1,2)", "(1,2); (3,4)", "point", { ordered: true }).correct);
+		assert.isFalse(checkTuples("(1,2)", "(1,2); (3,4)", "point").correct);
+		assert.isTrue(checkTuples("(2,5; 1)", "(2.5, 1)", "point", { decimalComma: true }).correct);
+		assert.isTrue(checkTuples("(2|1)", "(2, 1)", "point", { decimalComma: true }).correct);
+		assert.equal(checkTuples("(1,", "(1,2)", "point").reason, "syntax");
+		assert.equal(checkTuples("(1,2)", "[1,2", "point").reason, "solution");
+	});
+
+	it("checks matrices cell by cell", () => {
+		assert.deepEqual(parseMatrix("[[1, 2], [3, \"\\\\frac12\"]]"), [["1", "2"], ["3", "\\frac12"]]);
+		assert.deepEqual(parseMatrix("\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}"), [["1", "2"], ["3", "4"]]);
+		assert.deepEqual(parseMatrix("\\left[\\begin{array}{cc}1 & 0\\cr 0 & 1\\cr\\end{array}\\right]"), [["1", "0"], ["0", "1"]]);
+		assert.isUndefined(parseMatrix("[[1, 2], [3]]"));
+		assert.isUndefined(parseMatrix("[[1, \"\"]]"));
+		assert.isUndefined(parseMatrix("1 2 3"));
+		const verdict = checkMatrix([["1", "2"], ["3", "5"]], "[[1, 2], [3, 4]]");
+		assert.isFalse(verdict.correct);
+		assert.deepEqual(verdict.cells, [[true, true], [true, false]]);
+		assert.isTrue(checkMatrix([["0.5", "2/4"]], "\\begin{pmatrix}\\frac12 & 0.5\\end{pmatrix}").correct);
+		assert.equal(checkMatrix([["1"]], "[[1, 2]]").reason, "syntax");
+		assert.equal(checkMatrix([["1"]], "[[1, 2], [3]]").reason, "solution");
 	});
 });
 

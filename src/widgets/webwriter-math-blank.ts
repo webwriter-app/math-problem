@@ -1,3 +1,4 @@
+import { str } from "@lit/localize";
 import { css, html, nothing, type PropertyValues } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import { classMap } from "lit/directives/class-map.js";
@@ -8,6 +9,7 @@ import { MathElement } from "../components/localization";
 import { MathInput } from "../components/math-input";
 import { cardStyles } from "../components/styles";
 import { checkFormula, checkNumber, type FormulaVerdict } from "../model/check";
+import { checkIntervals, checkMatrix, checkTuples, parseIntervals, parseMatrix, parseTuples } from "../model/compound";
 import { loadMath, mathReady, tryParseMath } from "../model/expression";
 import { jsonConverter, solutionText } from "../model/values";
 import { domainOf } from "./webwriter-formula";
@@ -19,7 +21,21 @@ declare global {
 }
 
 type Msg = { msg: WebwriterMathBlank["msg"] };
-type BlankType = "formula" | "number" | "choice" | "text";
+type BlankType = "formula" | "number" | "choice" | "text" | "interval" | "point" | "vector" | "matrix";
+
+/** A blank's verdict; a matrix marks each of its cells. */
+export type BlankVerdict = FormulaVerdict & { cells?: boolean[][] };
+
+/** The types whose answers are formulas or made of formulas, which need the formula checker. */
+const FORMULA_TYPES: BlankType[] = ["formula", "interval", "point", "vector", "matrix"];
+
+/** What the formula field of a type shows before learners type. */
+const PLACEHOLDERS: Partial<Record<BlankType, string>> = { interval: "(a, b]", point: "(x, y)", vector: "⟨a, b⟩" };
+
+/** The marks of the types in edit mode. */
+const TYPE_MARKS: Record<BlankType, string> = {
+	formula: "ƒ", number: "#", choice: "▾", text: "Aa", interval: "( ]", point: "( , )", vector: "⟨ ⟩", matrix: "[ ]",
+};
 
 /** Text answers compare without case, surrounding spaces and repeated spaces. */
 function normalizeText(text: string) {
@@ -28,7 +44,8 @@ function normalizeText(text: string) {
 
 /**
  * An answer blank in the statement or a step of a `webwriter-math-problem`: a formula (`type="formula"`, the
- * default), a number, a choice from a list, or a short text. The problem checks it with its other blanks.
+ * default), a number, a choice from a list, a short text, an interval or a union of intervals, a point, a vector
+ * or a matrix. The problem checks it with its other blanks.
  */
 @customElement("webwriter-math-blank")
 export class WebwriterMathBlank extends MathElement {
@@ -94,6 +111,22 @@ export class WebwriterMathBlank extends MathElement {
 			display: grid;
 			gap: 0.2rem;
 		}
+
+		.matrix {
+			display: inline-grid;
+			grid-template-columns: repeat(var(--matrix-columns, 1), auto);
+			gap: 0.2rem;
+			padding: 0.2rem 0.35rem;
+			border-inline: 2px solid currentColor;
+			border-radius: 0.3rem;
+			vertical-align: middle;
+		}
+
+		.matrix .field {
+			inline-size: var(--blank-width, 4ch);
+			min-inline-size: 3ch;
+			text-align: center;
+		}
 	`];
 
 	static scopedElements = { "math-input": MathInput };
@@ -107,6 +140,10 @@ export class WebwriterMathBlank extends MathElement {
 				{ value: "number", label: (widget: Msg) => widget.msg("Number") },
 				{ value: "choice", label: (widget: Msg) => widget.msg("Choice") },
 				{ value: "text", label: (widget: Msg) => widget.msg("Text") },
+				{ value: "interval", label: (widget: Msg) => widget.msg("Interval") },
+				{ value: "point", label: (widget: Msg) => widget.msg("Point") },
+				{ value: "vector", label: (widget: Msg) => widget.msg("Vector") },
+				{ value: "matrix", label: (widget: Msg) => widget.msg("Matrix") },
 			],
 		},
 		tolerance: { type: Number, min: 0, label: (widget: Msg) => widget.msg("Tolerance (±)") },
@@ -129,18 +166,21 @@ export class WebwriterMathBlank extends MathElement {
 	override get options() {
 		const hidden: string[] = [];
 		if (this.type === "choice" || this.type === "text") hidden.push("tolerance", "toleranceMode", "unit", "unitGiven", "strictUnit", "ordered");
-		if (this.type === "number") hidden.push("ordered");
+		if (this.type === "interval" || this.type === "point" || this.type === "vector" || this.type === "matrix") hidden.push("unit", "unitGiven", "strictUnit");
+		if (this.type === "number" || this.type === "interval" || this.type === "matrix") hidden.push("ordered");
 		if (!this.unit.trim()) hidden.push("unitGiven", "strictUnit");
 		return this.declarationsWithout("options", hidden);
 	}
 
-	/** `formula` (default), `number`, `choice` or `text`. */
+	/** `formula` (default), `number`, `choice`, `text`, `interval`, `point`, `vector` or `matrix`. */
 	@property({ type: String, reflect: true, useDefault: true })
-	accessor type: "formula" | "number" | "choice" | "text" = "formula";
+	accessor type: BlankType = "formula";
 
 	/**
 	 * The correct answer, obfuscated: a formula in LaTeX or plain text, a number, the text of the correct choice,
-	 * or the correct text (several texts as a JSON array of strings).
+	 * the correct text (several texts as a JSON array of strings), an interval or union (`(-\infty, 3] \cup (5, 7)`),
+	 * a point (`(1, 2)`), a vector (`\langle 1, 2, 3\rangle`), a list of points or vectors (`(1, 2); (3, 4)`), or a
+	 * matrix as JSON rows (`[[1, 2], [3, 4]]`) or in LaTeX (`\begin{bmatrix}1&2\\3&4\end{bmatrix}`).
 	 */
 	@property({ type: String, reflect: true, useDefault: true, converter: encryptedProperty })
 	accessor solution: unknown = "";
@@ -169,7 +209,7 @@ export class WebwriterMathBlank extends MathElement {
 	@property({ type: Boolean, attribute: "strict-unit", reflect: true, useDefault: true })
 	accessor strictUnit = false;
 
-	/** List answers have to be in the order of the solution. */
+	/** List answers, also lists of points or vectors, have to be in the order of the solution. */
 	@property({ type: Boolean, reflect: true, useDefault: true })
 	accessor ordered = false;
 
@@ -191,9 +231,10 @@ export class WebwriterMathBlank extends MathElement {
 
 	/** Set by the problem after checking: whether the answer is right; undefined before. @internal */
 	@property({ attribute: false })
-	accessor result: FormulaVerdict | undefined;
+	accessor result: BlankVerdict | undefined;
 
 	@state() private accessor answer = "";
+	@state() private accessor cells: string[][] = [];
 	@state() private accessor answerUnit = "";
 	@state() private accessor editChoices = false;
 	@state() private accessor mathLoaded = mathReady();
@@ -212,18 +253,31 @@ export class WebwriterMathBlank extends MathElement {
 		return Array.isArray(this.choices) ? this.choices.filter((choice): choice is string => typeof choice === "string") : [];
 	}
 
-	/** Whether learners have answered. */
+	/** The rows and columns of a matrix blank, from its solution; 1 × 1 without a valid one. */
+	get matrixSize(): [number, number] {
+		const rows = parseMatrix(solutionText(this.solution));
+		return rows ? [rows.length, rows[0].length] : [1, 1];
+	}
+
+	/** The cells of a matrix answer in the size of the solution. */
+	private get matrixAnswer(): string[][] {
+		const [rows, columns] = this.matrixSize;
+		return Array.from({ length: rows }, (_, row) => Array.from({ length: columns }, (_, column) => this.cells[row]?.[column] ?? ""));
+	}
+
+	/** Whether learners have answered: for a matrix, every cell. */
 	get filled() {
+		if (this.type === "matrix") return this.matrixAnswer.every(row => row.every(cell => cell.trim() !== ""));
 		return this.answer.trim() !== "";
 	}
 
 	/** Whether the blank can be checked: its formula checker has loaded. */
 	get ready() {
-		return this.type !== "formula" || this.mathLoaded;
+		return !FORMULA_TYPES.includes(this.type) || this.mathLoaded;
 	}
 
 	/** Checks the answer against the solution. */
-	evaluate(): FormulaVerdict {
+	evaluate(): BlankVerdict {
 		const solution = solutionText(this.solution);
 		const settings = {
 			tolerance: this.tolerance,
@@ -238,6 +292,13 @@ export class WebwriterMathBlank extends MathElement {
 		switch (this.type) {
 			case "number":
 				return checkNumber(this.answer, solution, settings);
+			case "interval":
+				return checkIntervals(this.answer, solution, settings);
+			case "point":
+			case "vector":
+				return checkTuples(this.answer, solution, this.type, settings);
+			case "matrix":
+				return checkMatrix(this.matrixAnswer, solution, settings);
 			case "choice":
 				return { correct: this.answer !== "" && this.answer === solution };
 			case "text": {
@@ -258,6 +319,7 @@ export class WebwriterMathBlank extends MathElement {
 	clear() {
 		this.answer = "";
 		this.answerUnit = "";
+		this.cells = [];
 		this.result = undefined;
 	}
 
@@ -266,16 +328,38 @@ export class WebwriterMathBlank extends MathElement {
 		this.dispatchEvent(new Event("blank-input", { bubbles: true, composed: true }));
 	}
 
+	private changedCell(row: number, column: number, value: string) {
+		const cells = this.matrixAnswer;
+		cells[row][column] = value;
+		this.cells = cells;
+		this.dispatchEvent(new Event("blank-input", { bubbles: true, composed: true }));
+	}
+
+	/** Whether a solution of a formula-based type can be read; true while the formula checker loads. */
+	private validSolution(solution: string): boolean {
+		if (!solution.trim()) return true;
+		if (this.type === "matrix") return parseMatrix(solution) !== undefined;
+		if (!this.mathLoaded) return true;
+		try {
+			if (this.type === "interval") parseIntervals(solution);
+			else if (this.type === "point" || this.type === "vector") parseTuples(solution, this.type);
+			else return tryParseMath(solution) !== undefined;
+			return true;
+		} catch {
+			return false;
+		}
+	}
+
 	private AuthorControl() {
 		const solution = solutionText(this.solution);
 		const set = (value: string) => {
 			if (this.editing) this.solution = value;
 		};
 		let control;
-		if (this.type === "formula") {
-			const valid = !solution.trim() || !this.mathLoaded || tryParseMath(solution) !== undefined;
-			control = html`<math-input .value=${solution} label=${this.msg("Solution")} state=${valid ? "" : "wrong"}
-				@value-change=${(event: CustomEvent<string>) => set(event.detail)}></math-input>`;
+		if (FORMULA_TYPES.includes(this.type)) {
+			// A matrix is written as JSON rows, which the formula editor would turn into LaTeX.
+			control = html`<math-input .value=${solution} label=${this.msg("Solution")} state=${this.validSolution(solution) ? "" : "wrong"}
+				?plain=${this.type === "matrix"} @value-change=${(event: CustomEvent<string>) => set(event.detail)}></math-input>`;
 		} else if (this.type === "choice") {
 			const choices = this.choiceList;
 			control = this.editChoices
@@ -297,7 +381,7 @@ export class WebwriterMathBlank extends MathElement {
 				@change=${(event: Event) => set((event.currentTarget as HTMLInputElement).value)} />`;
 		}
 		return html`<span class="author" part="solution-editor" title=${this.msg("Solution")}>
-			<span class="type">${this.type === "formula" ? "ƒ" : this.type === "number" ? "#" : this.type === "choice" ? "▾" : "Aa"}</span>
+			<span class="type">${TYPE_MARKS[this.type] ?? TYPE_MARKS.formula}</span>
 			${control}${this.unit.trim() ? html`<span>${this.unit}</span>` : nothing}
 		</span>`;
 	}
@@ -308,9 +392,22 @@ export class WebwriterMathBlank extends MathElement {
 		const label = this.label || this.msg("Answer");
 		const width = this.width && this.width > 0 ? `--blank-width: ${Math.min(40, this.width) + 2}ch` : "";
 		let field;
-		if (this.type === "formula") {
+		if (this.type === "matrix") {
+			const cells = this.matrixAnswer;
+			const marks = this.result?.cells;
+			field = html`<span class="matrix" role="group" aria-label=${label} style=${`--matrix-columns: ${cells[0].length}; ${width}`}>
+				${cells.map((row, rowIndex) => row.map((cell, columnIndex) => {
+					const mark = marks?.[rowIndex]?.[columnIndex];
+					return html`<input class=${classMap({ field: true, correct: mark === true, wrong: mark === false })} type="text"
+						autocomplete="off" spellcheck="false" aria-label=${this.msg(str`Row ${rowIndex + 1}, column ${columnIndex + 1}`)}
+						?disabled=${this.locked} .value=${live(cell)}
+						@input=${(event: Event) => this.changedCell(rowIndex, columnIndex, (event.currentTarget as HTMLInputElement).value)} />`;
+				}))}
+			</span>`;
+		} else if (FORMULA_TYPES.includes(this.type)) {
 			field = html`<math-input style=${width ? `--math-input-width: ${Math.min(40, this.width!) + 2}ch` : "--math-input-width: 6rem"} .value=${this.answer}
-				label=${label} state=${state} ?disabled=${this.locked} @value-change=${(event: CustomEvent<string>) => this.changed(event.detail)}></math-input>`;
+				label=${label} placeholder=${PLACEHOLDERS[this.type] ?? ""} state=${state} ?disabled=${this.locked}
+				@value-change=${(event: CustomEvent<string>) => this.changed(event.detail)}></math-input>`;
 		} else if (this.type === "choice") {
 			field = html`<select class=${classMap({ field: true, correct: state === "correct", wrong: state === "wrong" })} aria-label=${label}
 				?disabled=${this.locked} @change=${(event: Event) => this.changed((event.currentTarget as HTMLSelectElement).value)}>

@@ -1062,6 +1062,22 @@
   <source>First step of the solution</source>
         <target>Erster Schritt der Lösung</target>
 </trans-unit>
+<trans-unit id="sb46d3613edb66558">
+  <source>Interval</source>
+        <target>Intervall</target>
+</trans-unit>
+<trans-unit id="s7b5a2b0634cd6862">
+  <source>Vector</source>
+        <target>Vektor</target>
+</trans-unit>
+<trans-unit id="s519ac76fabe6228c">
+  <source>Matrix</source>
+        <target>Matrix</target>
+</trans-unit>
+<trans-unit id="sdc1c97aeea28f335">
+  <source>Row <x id="0" equiv-text="${rowIndex + 1}"/>, column <x id="1" equiv-text="${columnIndex + 1}"/></source>
+        <target>Zeile <x id="0" equiv-text="${rowIndex + 1}"/>, Spalte <x id="1" equiv-text="${columnIndex + 1}"/></target>
+</trans-unit>
 </body>
 </file>
 </xliff>

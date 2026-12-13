@@ -512,6 +512,39 @@ describe("Problem with steps", function () {
 		assert.isTrue((el.stepElements as Any[]).every((step: Any) => step.checkVisibility()), "all steps after submitting");
 	});
 
+	it("grades intervals, points, vectors and matrices", async () => {
+		const el = await mountWidget(`<webwriter-math-problem>
+			<p slot="prompt">Answer in the form asked for.</p>
+			<p>Where is x² − 1 &gt; 0? <webwriter-math-blank type="interval" solution="(-\\infty,-1)\\cup(1,\\infty)" label="set"></webwriter-math-blank></p>
+			<p>Vertex: <webwriter-math-blank type="point" solution="(2, -3)" label="vertex"></webwriter-math-blank></p>
+			<p>u + v = <webwriter-math-blank type="vector" solution="\\langle 1, 0, 4\\rangle" label="sum"></webwriter-math-blank></p>
+			<p>A + B = <webwriter-math-blank type="matrix" solution="[[1, 2], [0, 3]]" label="sum of the matrices"></webwriter-math-blank></p>
+		</webwriter-math-problem>`);
+		const [interval, point, vector, matrix] = el.blanks as Any[];
+		for (const blank of el.blanks) await done(blank);
+		for (const blank of [interval, point, vector]) await until(() => shadow(blank).querySelector("math-input"), "formula field");
+		typeFormula(shadow(interval).querySelector("math-input")!, "(1,inf) U (-inf,-1)");
+		typeFormula(shadow(point).querySelector("math-input")!, "\\left(2,-3\\right)");
+		typeFormula(shadow(vector).querySelector("math-input")!, "<1,0,4>");
+		const cells = Array.from(shadow(matrix).querySelectorAll<HTMLInputElement>(".matrix input"));
+		assert.equal(cells.length, 4, "a field per cell of the solution");
+		assert.equal(cells[3].getAttribute("aria-label"), "Row 2, column 2");
+		assert.isFalse(el.checkValidity(), "every cell has to be filled");
+		["1", "2", "0", "2"].forEach((value, index) => typeText(cells[index], value));
+		assert.isTrue(el.checkValidity());
+		assert.equal(el.checkAnswer(true), 0.75);
+		await matrix.updateComplete;
+		assert.isTrue(shadow(matrix).querySelectorAll(".matrix input")[3].classList.contains("wrong"), "the wrong cell is marked");
+		assert.isTrue(shadow(matrix).querySelectorAll(".matrix input")[0].classList.contains("correct"));
+		typeText(cells[3], "3");
+		assert.equal(el.checkAnswer(true), 1);
+		typeFormula(shadow(point).querySelector("math-input")!, "(-3, 2)");
+		assert.equal(el.checkAnswer(true), 0.75);
+		el.reset();
+		await matrix.updateComplete;
+		assert.isFalse(matrix.filled);
+	});
+
 	it("is not graded without blanks", async () => {
 		const el = await mountWidget(`<webwriter-math-problem><p slot="prompt">Read the worked example.</p><webwriter-math-step><p>Step</p></webwriter-math-step></webwriter-math-problem>`);
 		assert.isUndefined(el.checkAnswer);

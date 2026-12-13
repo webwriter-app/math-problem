@@ -1,0 +1,20 @@
+<webwriter-math-problem steps="after-submit">
+	<p slot="prompt">Let f(x) = x² − 4x + 1, u = ⟨1, 2, 0⟩ and v = ⟨0, −2, 4⟩.</p>
+	<p>Where is f decreasing? <webwriter-math-blank type="interval" solution="(-\infty, 2]" label="interval where f decreases"></webwriter-math-blank></p>
+	<p>Where is f(x) &gt; 1? <webwriter-math-blank type="interval" solution="(-\infty, 0) \cup (4, \infty)" label="set where f is above 1"></webwriter-math-blank></p>
+	<p>Vertex of the graph: <webwriter-math-blank type="point" solution="(2, -3)" label="vertex"></webwriter-math-blank></p>
+	<p>u + v = <webwriter-math-blank type="vector" solution="\langle 1, 0, 4\rangle" label="u plus v"></webwriter-math-blank></p>
+	<p>The matrix with the columns u and v: <webwriter-math-blank type="matrix" solution="[[1, 0], [2, -2], [0, 4]]" label="matrix of u and v"></webwriter-math-blank></p>
+	<webwriter-math-step kind="hint">
+		<p>Complete the square: f(x) = (x − 2)² − 3.</p>
+	</webwriter-math-step>
+	<webwriter-math-step>
+		<p>f(x) = (x − 2)² − 3 falls up to its vertex (2, −3) and rises after it, so it decreases on (−∞, 2].</p>
+	</webwriter-math-step>
+	<webwriter-math-step>
+		<p>f(x) &gt; 1 means x² − 4x &gt; 0, that is x(x − 4) &gt; 0: x &lt; 0 or x &gt; 4.</p>
+	</webwriter-math-step>
+	<webwriter-math-step>
+		<p>Vectors add component by component: u + v = ⟨1 + 0, 2 − 2, 0 + 4⟩ = ⟨1, 0, 4⟩. Written as columns, u and v give a matrix of three rows and two columns.</p>
+	</webwriter-math-step>
+</webwriter-math-problem>

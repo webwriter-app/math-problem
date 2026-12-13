@@ -220,6 +220,22 @@
       "de": "Aufgabe mit Koordinatensystem"
     }
   },
+  "./snippets/sets-and-vectors": {
+    "iconWidget": "webwriter-math-problem",
+    "category": {
+      "_": "Maths",
+      "en": "Maths",
+      "de": "Mathe"
+    },
+    "dependencies": [
+      "@webwriter/tasks"
+    ],
+    "label": {
+      "_": "Problem with intervals, points, vectors and a matrix",
+      "en": "Problem with intervals, points, vectors and a matrix",
+      "de": "Aufgabe mit Intervallen, Punkten, Vektoren und einer Matrix"
+    }
+  },
   "./snippets/arithmetic": {
     "iconWidget": "webwriter-arithmetic",
     "category": {
