@@ -43,7 +43,6 @@
   ],
   "license": "MIT",
   "author": "Frederic Salmen <frederic@fsalmen.de>",
-  "private": true,
   "customElements": "custom-elements.json",
   "scripts": {
     "build": "npx @webwriter/build --shared-dependencies && node scripts/minify.mjs",
