@@ -220,7 +220,7 @@
 </trans-unit>
 <trans-unit id="se151342d9c25b641">
   <source>Arithmetic</source>
-        <target>Rechnen</target>
+        <target>Arithmetik</target>
 </trans-unit>
 <trans-unit id="s31ed80546883be3f">
   <source>Linear equations</source>
@@ -1077,6 +1077,110 @@
 <trans-unit id="sdc1c97aeea28f335">
   <source>Row <x id="0" equiv-text="${rowIndex + 1}"/>, column <x id="1" equiv-text="${columnIndex + 1}"/></source>
         <target>Zeile <x id="0" equiv-text="${rowIndex + 1}"/>, Spalte <x id="1" equiv-text="${columnIndex + 1}"/></target>
+</trans-unit>
+<trans-unit id="s16fc93b22f0b6007">
+  <source>Algebra</source>
+        <target>Algebra</target>
+</trans-unit>
+<trans-unit id="sbdc034b9c96937b1">
+  <source>Geometry</source>
+        <target>Geometrie</target>
+</trans-unit>
+<trans-unit id="sb5ffbb280b2ed563">
+  <source>Analysis</source>
+        <target>Analysis</target>
+</trans-unit>
+<trans-unit id="s71f4a89a7cd714ee">
+  <source>Area: </source>
+        <target>Fläche: </target>
+</trans-unit>
+<trans-unit id="s447b301ca02b353e">
+  <source>Perimeter: </source>
+        <target>Umfang: </target>
+</trans-unit>
+<trans-unit id="s008bdfcec6017839">
+  <source>Missing lengths and angles</source>
+        <target>Fehlende Längen und Winkel</target>
+</trans-unit>
+<trans-unit id="s06fd2f8b555158a4">
+  <source>Area</source>
+        <target>Flächeninhalt</target>
+</trans-unit>
+<trans-unit id="sfc674c12cf895054">
+  <source>Perimeter</source>
+        <target>Umfang</target>
+</trans-unit>
+<trans-unit id="s2e8965e3fde80e50">
+  <source>Units per grid square</source>
+        <target>Einheiten pro Kästchen</target>
+</trans-unit>
+<trans-unit id="s8818af2947b74b9b">
+  <source>Hide grid</source>
+        <target>Gitter ausblenden</target>
+</trans-unit>
+<trans-unit id="s9666a7185f588510">
+  <source>Mark right angles with a square</source>
+        <target>Rechte Winkel mit einem Quadrat markieren</target>
+</trans-unit>
+<trans-unit id="sd473bc0fce920bad">
+  <source>Draw polygon</source>
+        <target>Vieleck zeichnen</target>
+</trans-unit>
+<trans-unit id="s4616fdc48b092f86">
+  <source>Divider</source>
+        <target>Hilfslinie</target>
+</trans-unit>
+<trans-unit id="s56339226771df73e">
+  <source>Drawing tools</source>
+        <target>Zeichenwerkzeuge</target>
+</trans-unit>
+<trans-unit id="sdc673e73b5c13aea">
+  <source>Delete</source>
+        <target>Löschen</target>
+</trans-unit>
+<trans-unit id="s344ea8f4939cdc98">
+  <source>Color</source>
+        <target>Farbe</target>
+</trans-unit>
+<trans-unit id="s5bb297d85a6de998">
+  <source>Angle</source>
+        <target>Winkel</target>
+</trans-unit>
+<trans-unit id="s202fffd5a2e1c595">
+  <source>Length</source>
+        <target>Länge</target>
+</trans-unit>
+<trans-unit id="s886897f2fd4edb99">
+  <source>Hidden</source>
+        <target>Ausgeblendet</target>
+</trans-unit>
+<trans-unit id="safcd4141e5c00c8d">
+  <source>Show value</source>
+        <target>Wert anzeigen</target>
+</trans-unit>
+<trans-unit id="s3438d732fd8ccf5c">
+  <source>Find the missing value</source>
+        <target>Fehlenden Wert bestimmen</target>
+</trans-unit>
+<trans-unit id="s166e43ffaa91f881">
+  <source>Flip angle</source>
+        <target>Winkel umkehren</target>
+</trans-unit>
+<trans-unit id="sbc775ac7a3f0b52f">
+  <source>Geometry drawing</source>
+        <target>Geometrische Zeichnung</target>
+</trans-unit>
+<trans-unit id="s0a830d0ce43c706a">
+  <source>Select a side or corner and assign a letter to create an answer field.</source>
+        <target>Wähle eine Seite oder Ecke aus und vergib einen Buchstaben für ein Antwortfeld.</target>
+</trans-unit>
+<trans-unit id="s5f4693936320f7ef">
+  <source>Draw one closed polygon.</source>
+        <target>Zeichne ein geschlossenes Vieleck.</target>
+</trans-unit>
+<trans-unit id="s9a5a479ba74390ae">
+  <source>Round to one decimal place if needed.</source>
+        <target>Runde bei Bedarf auf eine Nachkommastelle.</target>
 </trans-unit>
 </body>
 </file>

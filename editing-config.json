@@ -6,9 +6,9 @@
       "de": "Mathe-Aufgaben"
     },
     "description": {
-      "_": "Maths tasks for quizzes: formula answers checked for equivalence, coordinate planes and function graphs, number lines, place-value charts, hundred charts, generated arithmetic practice and problems with blanks and worked solutions.",
-      "en": "Maths tasks for quizzes: formula answers checked for equivalence, coordinate planes and function graphs, number lines, place-value charts, hundred charts, generated arithmetic practice and problems with blanks and worked solutions.",
-      "de": "Mathe-Aufgaben für Quizze: Formelantworten mit Äquivalenzprüfung, Koordinatensysteme und Funktionsgraphen, Zahlenstrahle, Stellenwerttafeln, Hundertertafeln, erzeugte Rechenübungen und Aufgaben mit Lücken und Musterlösungen."
+      "_": "Maths tasks for quizzes: formula answers checked for equivalence, coordinate planes and function graphs, geometry problems with editable figures, number lines, place-value charts, hundred charts, generated arithmetic practice and problems with blanks and worked solutions.",
+      "en": "Maths tasks for quizzes: formula answers checked for equivalence, coordinate planes and function graphs, geometry problems with editable figures, number lines, place-value charts, hundred charts, generated arithmetic practice and problems with blanks and worked solutions.",
+      "de": "Mathe-Aufgaben für Quizze: Formelantworten mit Äquivalenzprüfung, Koordinatensysteme und Funktionsgraphen, Geometrie-Aufgaben mit bearbeitbaren Figuren, Zahlenstrahle, Stellenwerttafeln, Hundertertafeln, erzeugte Rechenübungen und Aufgaben mit Lücken und Musterlösungen."
     }
   },
   "./widgets/webwriter-formula": {
@@ -92,6 +92,18 @@
       "de": "Rechenübung"
     }
   },
+  "./widgets/webwriter-geometry": {
+    "isolating": true,
+    "uninsertable": true,
+    "split": "line",
+    "content": "widget? p? widget?",
+    "resize": "inline",
+    "label": {
+      "_": "Geometry",
+      "en": "Geometry",
+      "de": "Geometrie"
+    }
+  },
   "./widgets/webwriter-coordinate-plane": {
     "isolating": true,
     "uninsertable": true,
@@ -140,108 +152,12 @@
       "de": "Hundertertafel"
     }
   },
-  "./snippets/formula": {
-    "iconWidget": "webwriter-formula",
-    "category": {
-      "_": "Maths",
-      "en": "Maths",
-      "de": "Mathe"
-    },
-    "dependencies": [
-      "@webwriter/tasks"
-    ],
-    "label": {
-      "_": "Formula answer",
-      "en": "Formula answer",
-      "de": "Formelantwort"
-    }
-  },
-  "./snippets/formula-unit": {
-    "iconWidget": "webwriter-formula",
-    "category": {
-      "_": "Maths",
-      "en": "Maths",
-      "de": "Mathe"
-    },
-    "dependencies": [
-      "@webwriter/tasks"
-    ],
-    "label": {
-      "_": "Answer with unit",
-      "en": "Answer with unit",
-      "de": "Antwort mit Einheit"
-    }
-  },
-  "./snippets/math-problem": {
-    "iconWidget": "webwriter-math-problem",
-    "category": {
-      "_": "Maths",
-      "en": "Maths",
-      "de": "Mathe"
-    },
-    "dependencies": [
-      "@webwriter/tasks"
-    ],
-    "label": {
-      "_": "Problem with steps",
-      "en": "Problem with steps",
-      "de": "Aufgabe mit Lösungsschritten"
-    }
-  },
-  "./snippets/worked-example": {
-    "iconWidget": "webwriter-math-problem",
-    "category": {
-      "_": "Maths",
-      "en": "Maths",
-      "de": "Mathe"
-    },
-    "dependencies": [
-      "@webwriter/tasks"
-    ],
-    "label": {
-      "_": "Worked example to complete",
-      "en": "Worked example to complete",
-      "de": "Lösungsbeispiel zum Ergänzen"
-    }
-  },
-  "./snippets/problem-with-figure": {
-    "iconWidget": "webwriter-math-problem",
-    "category": {
-      "_": "Maths",
-      "en": "Maths",
-      "de": "Mathe"
-    },
-    "dependencies": [
-      "@webwriter/tasks"
-    ],
-    "label": {
-      "_": "Problem with a coordinate plane",
-      "en": "Problem with a coordinate plane",
-      "de": "Aufgabe mit Koordinatensystem"
-    }
-  },
-  "./snippets/sets-and-vectors": {
-    "iconWidget": "webwriter-math-problem",
-    "category": {
-      "_": "Maths",
-      "en": "Maths",
-      "de": "Mathe"
-    },
-    "dependencies": [
-      "@webwriter/tasks"
-    ],
-    "label": {
-      "_": "Problem with intervals, points, vectors and a matrix",
-      "en": "Problem with intervals, points, vectors and a matrix",
-      "de": "Aufgabe mit Intervallen, Punkten, Vektoren und einer Matrix"
-    }
-  },
   "./snippets/arithmetic": {
     "iconWidget": "webwriter-arithmetic",
     "category": {
-      "_": "Maths",
-      "en": "Maths",
-      "de": "Mathe"
+      "_": "Arithmetic",
+      "en": "Arithmetic",
+      "de": "Arithmetik"
     },
     "dependencies": [
       "@webwriter/tasks"
@@ -252,76 +168,12 @@
       "de": "Rechenübung"
     }
   },
-  "./snippets/linear-equations": {
-    "iconWidget": "webwriter-arithmetic",
-    "category": {
-      "_": "Maths",
-      "en": "Maths",
-      "de": "Mathe"
-    },
-    "dependencies": [
-      "@webwriter/tasks"
-    ],
-    "label": {
-      "_": "Linear equations",
-      "en": "Linear equations",
-      "de": "Lineare Gleichungen"
-    }
-  },
-  "./snippets/coordinate-plane": {
-    "iconWidget": "webwriter-coordinate-plane",
-    "category": {
-      "_": "Maths",
-      "en": "Maths",
-      "de": "Mathe"
-    },
-    "dependencies": [
-      "@webwriter/tasks"
-    ],
-    "label": {
-      "_": "Plot points",
-      "en": "Plot points",
-      "de": "Punkte eintragen"
-    }
-  },
-  "./snippets/function-sketch": {
-    "iconWidget": "webwriter-coordinate-plane",
-    "category": {
-      "_": "Maths",
-      "en": "Maths",
-      "de": "Mathe"
-    },
-    "dependencies": [
-      "@webwriter/tasks"
-    ],
-    "label": {
-      "_": "Sketch a graph",
-      "en": "Sketch a graph",
-      "de": "Graph skizzieren"
-    }
-  },
-  "./snippets/function-figure": {
-    "iconWidget": "webwriter-coordinate-plane",
-    "category": {
-      "_": "Figures",
-      "en": "Figures",
-      "de": "Abbildungen"
-    },
-    "dependencies": [
-      "@webwriter/tasks"
-    ],
-    "label": {
-      "_": "Function graphs (figure)",
-      "en": "Function graphs (figure)",
-      "de": "Funktionsgraphen (Abbildung)"
-    }
-  },
   "./snippets/number-line": {
     "iconWidget": "webwriter-number-line",
     "category": {
-      "_": "Maths",
-      "en": "Maths",
-      "de": "Mathe"
+      "_": "Arithmetic",
+      "en": "Arithmetic",
+      "de": "Arithmetik"
     },
     "dependencies": [
       "@webwriter/tasks"
@@ -335,9 +187,9 @@
   "./snippets/number-line-jumps": {
     "iconWidget": "webwriter-number-line",
     "category": {
-      "_": "Maths",
-      "en": "Maths",
-      "de": "Mathe"
+      "_": "Arithmetic",
+      "en": "Arithmetic",
+      "de": "Arithmetik"
     },
     "dependencies": [
       "@webwriter/tasks"
@@ -351,9 +203,9 @@
   "./snippets/place-value": {
     "iconWidget": "webwriter-place-value",
     "category": {
-      "_": "Maths",
-      "en": "Maths",
-      "de": "Mathe"
+      "_": "Arithmetic",
+      "en": "Arithmetic",
+      "de": "Arithmetik"
     },
     "dependencies": [
       "@webwriter/tasks"
@@ -367,9 +219,9 @@
   "./snippets/written-addition": {
     "iconWidget": "webwriter-place-value",
     "category": {
-      "_": "Maths",
-      "en": "Maths",
-      "de": "Mathe"
+      "_": "Arithmetic",
+      "en": "Arithmetic",
+      "de": "Arithmetik"
     },
     "dependencies": [
       "@webwriter/tasks"
@@ -383,9 +235,9 @@
   "./snippets/hundred-chart": {
     "iconWidget": "webwriter-hundred-chart",
     "category": {
-      "_": "Maths",
-      "en": "Maths",
-      "de": "Mathe"
+      "_": "Arithmetic",
+      "en": "Arithmetic",
+      "de": "Arithmetik"
     },
     "dependencies": [
       "@webwriter/tasks"
@@ -394,6 +246,246 @@
       "_": "Hundred chart",
       "en": "Hundred chart",
       "de": "Hundertertafel"
+    }
+  },
+  "./snippets/formula-unit": {
+    "iconWidget": "webwriter-formula",
+    "category": {
+      "_": "Arithmetic",
+      "en": "Arithmetic",
+      "de": "Arithmetik"
+    },
+    "dependencies": [
+      "@webwriter/tasks"
+    ],
+    "label": {
+      "_": "Answer with unit",
+      "en": "Answer with unit",
+      "de": "Antwort mit Einheit"
+    }
+  },
+  "./snippets/formula": {
+    "iconWidget": "webwriter-formula",
+    "category": {
+      "_": "Algebra",
+      "en": "Algebra",
+      "de": "Algebra"
+    },
+    "dependencies": [
+      "@webwriter/tasks"
+    ],
+    "label": {
+      "_": "Formula answer",
+      "en": "Formula answer",
+      "de": "Formelantwort"
+    }
+  },
+  "./snippets/linear-equations": {
+    "iconWidget": "webwriter-arithmetic",
+    "category": {
+      "_": "Algebra",
+      "en": "Algebra",
+      "de": "Algebra"
+    },
+    "dependencies": [
+      "@webwriter/tasks"
+    ],
+    "label": {
+      "_": "Linear equations",
+      "en": "Linear equations",
+      "de": "Lineare Gleichungen"
+    }
+  },
+  "./snippets/math-problem": {
+    "iconWidget": "webwriter-math-problem",
+    "category": {
+      "_": "Algebra",
+      "en": "Algebra",
+      "de": "Algebra"
+    },
+    "dependencies": [
+      "@webwriter/tasks"
+    ],
+    "label": {
+      "_": "Problem with steps",
+      "en": "Problem with steps",
+      "de": "Aufgabe mit Lösungsschritten"
+    }
+  },
+  "./snippets/worked-example": {
+    "iconWidget": "webwriter-math-problem",
+    "category": {
+      "_": "Algebra",
+      "en": "Algebra",
+      "de": "Algebra"
+    },
+    "dependencies": [
+      "@webwriter/tasks"
+    ],
+    "label": {
+      "_": "Worked example to complete",
+      "en": "Worked example to complete",
+      "de": "Lösungsbeispiel zum Ergänzen"
+    }
+  },
+  "./snippets/sets-and-vectors": {
+    "iconWidget": "webwriter-math-problem",
+    "category": {
+      "_": "Algebra",
+      "en": "Algebra",
+      "de": "Algebra"
+    },
+    "dependencies": [
+      "@webwriter/tasks"
+    ],
+    "label": {
+      "_": "Problem with intervals, points, vectors and a matrix",
+      "en": "Problem with intervals, points, vectors and a matrix",
+      "de": "Aufgabe mit Intervallen, Punkten, Vektoren und einer Matrix"
+    }
+  },
+  "./snippets/geometry-cloze": {
+    "iconWidget": "webwriter-geometry",
+    "category": {
+      "_": "Geometry",
+      "en": "Geometry",
+      "de": "Geometrie"
+    },
+    "dependencies": [
+      "@webwriter/tasks"
+    ],
+    "label": {
+      "_": "Area of a polygon",
+      "en": "Area of a polygon",
+      "de": "Flächeninhalt eines Vielecks"
+    }
+  },
+  "./snippets/perimeter": {
+    "iconWidget": "webwriter-geometry",
+    "category": {
+      "_": "Geometry",
+      "en": "Geometry",
+      "de": "Geometrie"
+    },
+    "dependencies": [
+      "@webwriter/tasks"
+    ],
+    "label": {
+      "_": "Perimeter of a rectangle",
+      "en": "Perimeter of a rectangle",
+      "de": "Umfang eines Rechtecks"
+    }
+  },
+  "./snippets/polygon": {
+    "iconWidget": "webwriter-geometry",
+    "category": {
+      "_": "Geometry",
+      "en": "Geometry",
+      "de": "Geometrie"
+    },
+    "dependencies": [
+      "@webwriter/tasks"
+    ],
+    "label": {
+      "_": "Missing side lengths",
+      "en": "Missing side lengths",
+      "de": "Fehlende Seitenlängen"
+    }
+  },
+  "./snippets/right-triangle": {
+    "iconWidget": "webwriter-geometry",
+    "category": {
+      "_": "Geometry",
+      "en": "Geometry",
+      "de": "Geometrie"
+    },
+    "dependencies": [
+      "@webwriter/tasks"
+    ],
+    "label": {
+      "_": "Right triangle",
+      "en": "Right triangle",
+      "de": "Rechtwinkliges Dreieck"
+    }
+  },
+  "./snippets/angle": {
+    "iconWidget": "webwriter-geometry",
+    "category": {
+      "_": "Geometry",
+      "en": "Geometry",
+      "de": "Geometrie"
+    },
+    "dependencies": [
+      "@webwriter/tasks"
+    ],
+    "label": {
+      "_": "Missing angle",
+      "en": "Missing angle",
+      "de": "Fehlender Winkel"
+    }
+  },
+  "./snippets/coordinate-plane": {
+    "iconWidget": "webwriter-coordinate-plane",
+    "category": {
+      "_": "Geometry",
+      "en": "Geometry",
+      "de": "Geometrie"
+    },
+    "dependencies": [
+      "@webwriter/tasks"
+    ],
+    "label": {
+      "_": "Plot points",
+      "en": "Plot points",
+      "de": "Punkte eintragen"
+    }
+  },
+  "./snippets/problem-with-figure": {
+    "iconWidget": "webwriter-math-problem",
+    "category": {
+      "_": "Geometry",
+      "en": "Geometry",
+      "de": "Geometrie"
+    },
+    "dependencies": [
+      "@webwriter/tasks"
+    ],
+    "label": {
+      "_": "Problem with a coordinate plane",
+      "en": "Problem with a coordinate plane",
+      "de": "Aufgabe mit Koordinatensystem"
+    }
+  },
+  "./snippets/function-sketch": {
+    "iconWidget": "webwriter-coordinate-plane",
+    "category": {
+      "_": "Analysis",
+      "en": "Analysis",
+      "de": "Analysis"
+    },
+    "dependencies": [
+      "@webwriter/tasks"
+    ],
+    "label": {
+      "_": "Sketch a graph",
+      "en": "Sketch a graph",
+      "de": "Graph skizzieren"
+    }
+  },
+  "./snippets/function-figure": {
+    "iconWidget": "webwriter-coordinate-plane",
+    "category": {
+      "_": "Analysis",
+      "en": "Analysis",
+      "de": "Analysis"
+    },
+    "dependencies": [
+      "@webwriter/tasks"
+    ],
+    "label": {
+      "_": "Function graphs (figure)",
+      "en": "Function graphs (figure)",
+      "de": "Funktionsgraphen (Abbildung)"
     }
   }
 }

@@ -51,6 +51,21 @@ registerQuizType({
 		element.setAttribute("seed", String(newSeed()));
 		return element;
 	},
+	applyTo: element => element.setAttribute("kind", "arithmetic"),
+	subtypes: [{
+		packageId,
+		id: "webwriter-linear-equations",
+		getName: (locale, translate = messageFor(locale)) => translate("Linear equations"),
+		icon: ArithmeticIcon,
+		createInstance: () => {
+			const element = document.createElement("webwriter-arithmetic");
+			element.setAttribute("seed", String(newSeed()));
+			element.setAttribute("kind", "linear-equation");
+			return element;
+		},
+		applyTo: element => element.setAttribute("kind", "linear-equation"),
+		matches: element => element.localName === "webwriter-arithmetic" && element.getAttribute("kind") === "linear-equation",
+	}],
 	matches: element => element.localName === "webwriter-arithmetic",
 });
 

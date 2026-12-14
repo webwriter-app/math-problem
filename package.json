@@ -2,7 +2,7 @@
   "name": "@webwriter/math-problem",
   "version": "0.2.0",
   "type": "module",
-  "description": "Maths tasks for quizzes: formula answers, graphs, number lines, place-value charts, generated arithmetic and multi-part problems with worked solutions.",
+  "description": "Maths tasks for quizzes: formula answers, graphs, geometry, number lines, place-value charts, generated arithmetic and multi-part problems with worked solutions.",
   "keywords": [
     "webwriter-widget",
     "widget-practical",
@@ -34,6 +34,7 @@
     "math",
     "mathematics",
     "formula",
+    "geometry",
     "graph",
     "number-line",
     "webwork",
@@ -75,6 +76,11 @@
       "default": "./dist/widgets/webwriter-arithmetic.*"
     },
     "./widgets/webwriter-arithmetic.icon.svg": "./src/icons/arithmetic.svg",
+    "./widgets/webwriter-geometry.*": {
+      "source": "./src/widgets/webwriter-geometry.ts",
+      "default": "./dist/widgets/webwriter-geometry.*"
+    },
+    "./widgets/webwriter-geometry.icon.svg": "./src/icons/geometry.svg",
     "./widgets/webwriter-coordinate-plane.*": {
       "source": "./src/widgets/webwriter-coordinate-plane.ts",
       "default": "./dist/widgets/webwriter-coordinate-plane.*"
@@ -95,22 +101,27 @@
       "default": "./dist/widgets/webwriter-hundred-chart.*"
     },
     "./widgets/webwriter-hundred-chart.icon.svg": "./src/icons/hundred-chart.svg",
-    "./snippets/formula.html": "./snippets/formula.html",
-    "./snippets/formula-unit.html": "./snippets/formula-unit.html",
-    "./snippets/math-problem.html": "./snippets/math-problem.html",
-    "./snippets/worked-example.html": "./snippets/worked-example.html",
-    "./snippets/problem-with-figure.html": "./snippets/problem-with-figure.html",
-    "./snippets/sets-and-vectors.html": "./snippets/sets-and-vectors.html",
     "./snippets/arithmetic.html": "./snippets/arithmetic.html",
-    "./snippets/linear-equations.html": "./snippets/linear-equations.html",
-    "./snippets/coordinate-plane.html": "./snippets/coordinate-plane.html",
-    "./snippets/function-sketch.html": "./snippets/function-sketch.html",
-    "./snippets/function-figure.html": "./snippets/function-figure.html",
     "./snippets/number-line.html": "./snippets/number-line.html",
     "./snippets/number-line-jumps.html": "./snippets/number-line-jumps.html",
     "./snippets/place-value.html": "./snippets/place-value.html",
     "./snippets/written-addition.html": "./snippets/written-addition.html",
     "./snippets/hundred-chart.html": "./snippets/hundred-chart.html",
+    "./snippets/formula-unit.html": "./snippets/formula-unit.html",
+    "./snippets/formula.html": "./snippets/formula.html",
+    "./snippets/linear-equations.html": "./snippets/linear-equations.html",
+    "./snippets/math-problem.html": "./snippets/math-problem.html",
+    "./snippets/worked-example.html": "./snippets/worked-example.html",
+    "./snippets/sets-and-vectors.html": "./snippets/sets-and-vectors.html",
+    "./snippets/geometry-cloze.html": "./snippets/geometry-cloze.html",
+    "./snippets/perimeter.html": "./snippets/perimeter.html",
+    "./snippets/polygon.html": "./snippets/polygon.html",
+    "./snippets/right-triangle.html": "./snippets/right-triangle.html",
+    "./snippets/angle.html": "./snippets/angle.html",
+    "./snippets/coordinate-plane.html": "./snippets/coordinate-plane.html",
+    "./snippets/problem-with-figure.html": "./snippets/problem-with-figure.html",
+    "./snippets/function-sketch.html": "./snippets/function-sketch.html",
+    "./snippets/function-figure.html": "./snippets/function-figure.html",
     "./tests/model.*": {
       "source": "./tests/model.test.ts",
       "default": "./dist/tests/model.*"

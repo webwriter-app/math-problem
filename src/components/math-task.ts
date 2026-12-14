@@ -16,6 +16,7 @@ import {
 } from "@webwriter/tasks/api";
 import { html, nothing, type CSSResultGroup, type PropertyValues, type TemplateResult } from "lit";
 import { property, state } from "lit/decorators.js";
+import { name as packageId } from "../../package.json";
 import { encryptPlaintextAttributes } from "./encrypted-property";
 import { MathElement } from "./localization";
 import { cardStyles } from "./styles";
@@ -438,6 +439,12 @@ export abstract class MathTask extends MathElement implements QuizTaskElement {
 		const type = quizTypeOf(this);
 		const current = type?.subtypes?.find(variant => variant.id === type.defaultSubtype) ?? type;
 		if (!current || types.length < 2) return nothing;
+		const subjects = [
+			{ label: this.msg("Arithmetic"), ids: ["webwriter-arithmetic", "webwriter-number-line", "webwriter-place-value", "webwriter-hundred-chart"] },
+			{ label: this.msg("Algebra"), ids: ["webwriter-formula", "webwriter-linear-equations", "webwriter-math-problem"] },
+			{ label: this.msg("Geometry"), ids: ["webwriter-geometry", "webwriter-coordinate-plane"] },
+			{ label: this.msg("Analysis"), ids: ["webwriter-function-sketch"] },
+		];
 		const sections = [
 			{ id: "select", label: this.msg("Select") },
 			{ id: "write", label: this.msg("Write") },
@@ -446,24 +453,29 @@ export abstract class MathTask extends MathElement implements QuizTaskElement {
 			{ id: "show", label: this.msg("Draw") },
 			{ id: undefined, label: this.msg("Other tasks") },
 		];
+		const byId = new Map(types.map(entry => [entry.id, entry]));
+		const groups = subjects.map(({ label, ids }) => ({
+			label,
+			entries: ids.map(id => byId.get(id)).filter((entry): entry is QuizType => entry?.packageId === packageId),
+		}));
+		// Keep the interaction sections of other packages, including their variants.
+		const grouped = new Set(groups.flatMap(group => group.entries));
+		const other = types.filter(entry => !grouped.has(entry));
 		const known = new Set(sections.map(section => section.id));
-		// A variant appears in its family's section.
-		const sectionOf = (entry: QuizType) => (entry.parentId ? getQuizTypes().find(family => family.id === entry.parentId)?.section : undefined) ?? entry.section;
+		const sectionOf = (entry: QuizType) => {
+			const id = (entry.parentId ? getQuizTypes().find(family => family.id === entry.parentId)?.section : undefined) ?? entry.section;
+			return known.has(id) ? id : undefined;
+		};
+		for (const { id, label } of sections) groups.push({ label, entries: other.filter(entry => sectionOf(entry) === id) });
 		return html`<select class="type-switch" aria-label=${this.msg("Task type")} @change=${(event: Event) => {
 			const select = event.currentTarget as HTMLSelectElement;
-			const chosen = types.find(entry => entry.id === select.value);
+			const chosen = byId.get(select.value);
 			if (chosen) this.switchType(chosen);
-			if (this.isConnected) select.value = current.id;
+			if (this.isConnected) select.value = quizTypeOf(this)?.id ?? current.id;
 		}}>
-			${sections.map(section => {
-				const entries = types.filter(entry => {
-					const id = sectionOf(entry);
-					return (known.has(id) ? id : undefined) === section.id;
-				});
-				return entries.length ? html`<optgroup label=${section.label}>
-					${entries.map(entry => html`<option value=${entry.id} ?selected=${entry === current}>${entry.getName(this.locale)}</option>`)}
-				</optgroup>` : nothing;
-			})}
+			${groups.map(({ label, entries }) => entries.length ? html`<optgroup label=${label}>
+				${entries.map(entry => html`<option value=${entry.id} ?selected=${entry === current}>${entry.getName(this.locale)}</option>`)}
+			</optgroup>` : nothing)}
 		</select>`;
 	}
 

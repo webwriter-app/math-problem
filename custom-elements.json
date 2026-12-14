@@ -2093,6 +2093,527 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/widgets/webwriter-geometry.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "An editable geometry drawing. Learners find the lengths and angles marked with letters, or the area or\nperimeter of one polygon. Answers are measured from the drawing and rounded to one decimal place.\nWith `mode=\"display\"` the drawing is a figure without answers.",
+          "name": "WebwriterGeometry",
+          "members": [
+            {
+              "kind": "field",
+              "name": "mode",
+              "type": {
+                "text": "\"labels\" | \"area\" | \"perimeter\" | \"display\""
+              },
+              "default": "\"labels\"",
+              "description": "What to find: named sides and angles (`labels`), `area`, `perimeter`, or no task (`display`).",
+              "attribute": "mode",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "figure",
+              "type": {
+                "text": "Figure"
+              },
+              "default": "[]",
+              "description": "The drawing as a JSON array of shapes and divider lines on a 1000 × 700 canvas.",
+              "attribute": "figure",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "scale",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "Length of one grid interval (50 drawing units).",
+              "attribute": "scale",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "hideGrid",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Omit the grid from the drawing.",
+              "attribute": "hidegrid",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "abstractRightAngle",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Show measured right angles as squares.",
+              "attribute": "abstractrightangle",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "gradingMethod",
+              "type": {
+                "text": "string"
+              },
+              "description": "Partial credit per value, all or nothing, self-assessment or ungraded.",
+              "default": "\"partial\"",
+              "attribute": "grading-method",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Whether learners have answered enough to check. The Task Results widget asks before it grades.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkAnswer",
+              "parameters": [
+                {
+                  "name": "detailedFeedback",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "reset",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Clears the answer, as Try again and the Task Results widget's reset do.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The label of the task in its top row. Without it, the label is the task's position in its group (`#1`, `#2`, ...).",
+              "attribute": "label",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "points",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The maximum score for this task, a number above 0. Partial credit is a share of it.",
+              "attribute": "points",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hideScoring",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the points of this task in its header and result; learners still see whether the answer is correct.",
+              "attribute": "hide-scoring",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "rubric",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Self-check criteria for `grading-method=\"self-assess\"`, one per line. Learners tick the ones they met.",
+              "attribute": "rubric",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "signals",
+              "type": {
+                "text": "object"
+              },
+              "default": "{ score: computed(() => this.#scoreSignal.get()), complete: computed(() => this.#completeSignal.get()), }",
+              "description": "The published signals that `static signals` declares.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "problem",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "description": "The problem whose statement or steps contain this widget. An interactive figure there, such as a\ncoordinate plane to plot points in, is a part of the problem: the problem checks and scores it with its\nblanks, and it is not a task of its own.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isPart",
+              "description": "Whether this widget is graded as a part of a problem.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "partFilled",
+              "description": "Whether learners have answered the part enough to check it.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "gradePart",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "detailedFeedback",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "The share of the part that is right, 0 to 1, with the marks of detailed feedback.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "lockPart",
+              "parameters": [
+                {
+                  "name": "locked",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Locks or unlocks the part's answer, as its problem is submitted or tried again.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "defaultLabel",
+              "description": "The task's position when the author has left its label empty.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "maximumPoints",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "showRequiredWarning",
+              "parameters": [
+                {
+                  "name": "show",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "showScore",
+              "parameters": [
+                {
+                  "name": "score",
+                  "type": {
+                    "text": "number | undefined"
+                  }
+                },
+                {
+                  "name": "submitted",
+                  "default": "score !== undefined"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "resetFeedback",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "revealTask",
+              "description": "Shows the task to a learner who has to answer it: brings it into view and focuses it.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "switchType",
+              "parameters": [
+                {
+                  "name": "type",
+                  "type": {
+                    "text": "QuizType"
+                  }
+                }
+              ],
+              "description": "Turns this task into a task of another type, from this package or another one such as the tasks package, as\nthe type switcher of the tasks package does: the hint, prompt and feedback, the shared settings (`label`,\n`points`, `hide-scoring`, `rubric`, self-assessment) and `id`, `lang` and `dir` stay. One undo step.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "inheritedFrom": {
+                "name": "MathElement",
+                "module": "src/components/localization.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "mode",
+              "type": {
+                "text": "\"labels\" | \"area\" | \"perimeter\" | \"display\""
+              },
+              "default": "\"labels\"",
+              "description": "What to find: named sides and angles (`labels`), `area`, `perimeter`, or no task (`display`).",
+              "fieldName": "mode"
+            },
+            {
+              "name": "figure",
+              "type": {
+                "text": "Figure"
+              },
+              "default": "[]",
+              "description": "The drawing as a JSON array of shapes and divider lines on a 1000 × 700 canvas.",
+              "fieldName": "figure"
+            },
+            {
+              "name": "scale",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "Length of one grid interval (50 drawing units).",
+              "fieldName": "scale"
+            },
+            {
+              "name": "hidegrid",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Omit the grid from the drawing.",
+              "fieldName": "hideGrid"
+            },
+            {
+              "name": "abstractrightangle",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Show measured right angles as squares.",
+              "fieldName": "abstractRightAngle"
+            },
+            {
+              "name": "grading-method",
+              "type": {
+                "text": "\"partial\" | \"pass-fail\" | \"self-assess\" | \"ungraded\""
+              },
+              "default": "\"partial\"",
+              "description": "Partial credit per value, all or nothing, self-assessment or ungraded.",
+              "fieldName": "gradingMethod"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The label of the task in its top row. Without it, the label is the task's position in its group (`#1`, `#2`, ...).",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "name": "points",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The maximum score for this task, a number above 0. Partial credit is a share of it.",
+              "fieldName": "points",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "name": "hide-scoring",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the points of this task in its header and result; learners still see whether the answer is correct.",
+              "fieldName": "hideScoring",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "name": "rubric",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Self-check criteria for `grading-method=\"self-assess\"`, one per line. Learners tick the ones they met.",
+              "fieldName": "rubric",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "MathTask",
+            "module": "/src/components/math-task"
+          },
+          "tagName": "webwriter-geometry",
+          "customElement": true,
+          "events": [
+            {
+              "name": "optionschange",
+              "type": {
+                "text": "Event"
+              },
+              "inheritedFrom": {
+                "name": "MathElement",
+                "module": "src/components/localization.ts"
+              }
+            }
+          ],
+          "signals": [
+            {
+              "name": "score",
+              "shape": "number",
+              "description": "Share of the points reached, 0 to 1; 0 until submitted and when ungraded."
+            },
+            {
+              "name": "complete",
+              "shape": "boolean",
+              "description": "Whether the task was submitted."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "WebwriterGeometry",
+          "declaration": {
+            "name": "WebwriterGeometry",
+            "module": "src/widgets/webwriter-geometry.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "webwriter-geometry",
+          "declaration": {
+            "name": "WebwriterGeometry",
+            "module": "src/widgets/webwriter-geometry.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/widgets/webwriter-hundred-chart.ts",
       "declarations": [
         {

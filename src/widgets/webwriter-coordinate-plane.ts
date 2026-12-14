@@ -49,6 +49,20 @@ registerQuizType({
 	getName: (locale, translate = messageFor(locale)) => translate("Coordinate plane"),
 	icon: PlaneIcon,
 	createInstance: () => document.createElement("webwriter-coordinate-plane"),
+	applyTo: element => element.setAttribute("mode", "plot"),
+	subtypes: [{
+		packageId,
+		id: "webwriter-function-sketch",
+		getName: (locale, translate = messageFor(locale)) => translate("Sketch a graph"),
+		icon: PlaneIcon,
+		createInstance: () => {
+			const element = document.createElement("webwriter-coordinate-plane");
+			element.setAttribute("mode", "sketch");
+			return element;
+		},
+		applyTo: element => element.setAttribute("mode", "sketch"),
+		matches: element => element.localName === "webwriter-coordinate-plane" && element.getAttribute("mode") === "sketch",
+	}],
 	matches: element => element.localName === "webwriter-coordinate-plane" && element.getAttribute("mode") !== "display",
 });
 
