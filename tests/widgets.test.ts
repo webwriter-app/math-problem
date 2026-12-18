@@ -83,18 +83,18 @@ describe("Formula answer", function () {
 
 	it("accepts equivalent answers and publishes score and complete", async () => {
 		const el = await mountWidget(`<webwriter-formula solution="2x+2"><p slot="prompt">Multiply out 2(x+1).</p></webwriter-formula>`);
-		assert.equal(el.signals.score.get(), 0);
-		assert.isFalse(el.signals.complete.get());
+		assert.equal(el.signals.score.signal.get(), 0);
+		assert.isFalse(el.signals.complete.signal.get());
 		typeFormula($(el, "math-input"), "2(x+1)");
 		await el.updateComplete;
 		$(el, "button.check").click();
 		await el.updateComplete;
-		assert.equal(el.signals.score.get(), 1);
-		assert.isTrue(el.signals.complete.get());
+		assert.equal(el.signals.score.signal.get(), 1);
+		assert.isTrue(el.signals.complete.signal.get());
 		assert.equal($(el, ".result").dataset.state, "correct");
 		$(el, "button.retry").click();
 		await el.updateComplete;
-		assert.isFalse(el.signals.complete.get());
+		assert.isFalse(el.signals.complete.signal.get());
 		typeFormula($(el, "math-input"), "2x+1");
 		assert.equal(el.checkAnswer(true), 0);
 	});
@@ -149,6 +149,24 @@ describe("Formula answer", function () {
 		assert.equal(decryptValue(el.getAttribute("solution")), "x^2-1");
 	});
 
+	it("gives the symbol toolbar one Tab stop and exposes both the symbol and its name", async () => {
+		const el = await mountWidget(`<webwriter-formula solution="x"><p slot="prompt">Q</p></webwriter-formula>`);
+		const root = shadow($(el, "math-input"));
+		const strip = await until(() => root.querySelector<HTMLElement>('[role="toolbar"]'), "symbols");
+		const buttons = [...strip.querySelectorAll("button")];
+		assert.equal(strip.getAttribute("focusgroup"), "toolbar wrap");
+		for (const button of buttons) {
+			assert.include(button.getAttribute("aria-label"), button.textContent!.trim());
+			assert.include(button.getAttribute("aria-label"), button.title);
+		}
+		if ("focusGroup" in HTMLElement.prototype) return;
+		buttons[0].focus();
+		buttons[0].dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
+		await frame();
+		assert.equal(root.activeElement, buttons.at(-1));
+		assert.deepEqual(buttons.filter(button => button.tabIndex === 0), [buttons.at(-1)]);
+	});
+
 	it("keeps MathLive inside the widget", async () => {
 		const sheets = document.adoptedStyleSheets.length;
 		const bodyChildren = document.body.children.length;
@@ -193,13 +211,13 @@ describe("Task Results", function () {
 		await formula.updateComplete;
 		const submit = await until(() => $(results, ".submit"), "submit button");
 		submit.click();
-		await until(() => formula.signals.complete.get(), "submitted");
-		assert.equal(formula.signals.score.get(), 1);
-		assert.equal(chart.signals.score.get(), 0.5);
-		assert.isTrue(chart.signals.complete.get());
+		await until(() => formula.signals.complete.signal.get(), "submitted");
+		assert.equal(formula.signals.score.signal.get(), 1);
+		assert.equal(chart.signals.score.signal.get(), 0.5);
+		assert.isTrue(chart.signals.complete.signal.get());
 		$(results, ".reset").click();
-		await until(() => !formula.signals.complete.get(), "reset");
-		assert.equal(formula.signals.score.get(), 0);
+		await until(() => !formula.signals.complete.signal.get(), "reset");
+		assert.equal(formula.signals.score.signal.get(), 0);
 	});
 
 	it("grades an interactive figure in a problem as a part of the problem", async () => {
@@ -232,12 +250,12 @@ describe("Task Results", function () {
 		key(handle, "ArrowUp");
 		await plane.updateComplete;
 		(await until(() => $(results, ".submit"), "submit button")).click();
-		await until(() => problem.signals.complete.get(), "submitted");
-		assert.equal(problem.signals.score.get(), 1);
+		await until(() => problem.signals.complete.signal.get(), "submitted");
+		assert.equal(problem.signals.score.signal.get(), 1);
 		await plane.updateComplete;
 		assert.notOk($(plane, ".controls button"), "the figure is locked after submitting");
 		$(results, ".reset").click();
-		await until(() => !problem.signals.complete.get(), "reset");
+		await until(() => !problem.signals.complete.signal.get(), "reset");
 		await plane.updateComplete;
 		assert.ok($(plane, ".controls button"), "and open again after a reset");
 		assert.notOk($(plane, ".handle"), "without the point");
@@ -349,11 +367,10 @@ describe("Task types", function () {
 
 	it("publishes signals that Pages can branch on", async () => {
 		const el = await mountWidget(`<webwriter-formula solution="1"><p slot="prompt">Q</p></webwriter-formula>`);
-		// @webwriter/pages reads a signal with `get` and without `set`, and declares it in `static signals`.
-		for (const name of ["score", "complete"]) {
-			assert.property((el.constructor as Any).signals, name);
-			assert.isFunction(el.signals[name].get);
-			assert.notProperty(el.signals[name], "set");
+		for (const [name, shape] of [["score", "number"], ["complete", "boolean"]]) {
+			assert.equal(el.signals[name].shape, shape);
+			assert.isFunction(el.signals[name].signal.get);
+			assert.notProperty(el.signals[name].signal, "set");
 		}
 	});
 });
@@ -478,6 +495,16 @@ describe("Place-value chart", function () {
 	this.timeout(20000);
 	afterEach(unmount);
 
+	it("only adds a keyboard stop while the static chart overflows", async () => {
+		const el = await mountWidget(`<webwriter-place-value mode="display" start="[0,1,2,3]"></webwriter-place-value>`);
+		const chart = $(el, ".chart");
+		chart.style.inlineSize = "150px";
+		await until(() => chart.tabIndex === 0, "keyboard scrolling");
+		assert.isAbove(chart.scrollWidth, chart.clientWidth);
+		chart.style.inlineSize = "600px";
+		await until(() => !chart.hasAttribute("tabindex"), "no extra stop");
+	});
+
 	it("bundles counters", async () => {
 		const el = await mountWidget(`<webwriter-place-value start="[0,1,12,3]" solution="223" canonical><p slot="prompt">Q</p></webwriter-place-value>`);
 		const tens = $$(el, ".column")[2];
@@ -569,8 +596,8 @@ describe("Problem with steps", function () {
 		$(el, "button.check").click();
 		await el.updateComplete;
 		await frame(2);
-		assert.isTrue(el.signals.complete.get());
-		assert.equal(el.signals.score.get(), 1);
+		assert.isTrue(el.signals.complete.signal.get());
+		assert.equal(el.signals.score.signal.get(), 1);
 		assert.isTrue((el.stepElements as Any[]).every((step: Any) => step.checkVisibility()), "all steps after submitting");
 	});
 
@@ -630,7 +657,7 @@ describe("Geometry", () => {
 			typeText(input, answer);
 			$(el, "button.check").click();
 			await done(el);
-			assert.equal(el.signals.score.get(), 1);
+			assert.equal(el.signals.score.signal.get(), 1);
 			assert.isTrue(input.disabled);
 			$(el, "button.retry").click();
 			await done(el);

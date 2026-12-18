@@ -3,6 +3,7 @@ import { registerQuizType } from "@webwriter/tasks/api";
 import { css, html, nothing, type PropertyValues } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import { classMap } from "lit/directives/class-map.js";
+import { ref } from "lit/directives/ref.js";
 import { name as packageId } from "../../package.json";
 import { encryptedProperty } from "../components/encrypted-property";
 import { messageFor } from "../components/localization";
@@ -17,7 +18,6 @@ declare global {
 	}
 }
 
-type Msg = { msg: WebwriterPlaceValue["msg"] };
 type Mode = "build" | "add" | "subtract" | "display";
 
 const MAX_COLUMNS = 7;
@@ -80,10 +80,15 @@ export class WebwriterPlaceValue extends MathTask {
 		.chart {
 			display: grid;
 			grid-auto-flow: column;
-			grid-auto-columns: minmax(4.5rem, 1fr);
+			grid-auto-columns: minmax(max(4.5rem, 51px + 0.5rem), 1fr);
 			border: 1px solid var(--sl-color-neutral-300, #d4d4d8);
 			border-radius: var(--math-radius);
 			overflow-x: auto;
+		}
+
+		.chart:focus-visible {
+			outline: 2px solid var(--sl-color-primary-700, Highlight);
+			outline-offset: 2px;
 		}
 
 		.column {
@@ -96,9 +101,9 @@ export class WebwriterPlaceValue extends MathTask {
 				border-inline-start: none;
 			}
 
-			&:nth-child(3n + 1) .head { background: #dbeafe; }
-			&:nth-child(3n + 2) .head { background: #dcfce7; }
-			&:nth-child(3n + 3) .head { background: #fef3c7; }
+			&:nth-child(3n + 1) .head { background: var(--math-primary-soft); }
+			&:nth-child(3n + 2) .head { background: var(--math-success-soft); }
+			&:nth-child(3n + 3) .head { background: var(--math-warning-soft); }
 		}
 
 		.head {
@@ -125,7 +130,7 @@ export class WebwriterPlaceValue extends MathTask {
 		}
 
 		.column.over .counters {
-			background: var(--sl-color-warning-50, #fffbeb);
+			background: var(--math-warning-soft);
 		}
 
 		.column-actions {
@@ -136,7 +141,8 @@ export class WebwriterPlaceValue extends MathTask {
 			border-block-start: 1px dashed var(--sl-color-neutral-200, #e4e4e7);
 
 			.button {
-				min-block-size: 1.6rem;
+				min-block-size: max(24px, 1.6rem);
+				min-inline-size: 24px;
 				padding: 0;
 			}
 
@@ -168,7 +174,7 @@ export class WebwriterPlaceValue extends MathTask {
 
 		.row {
 			display: grid;
-			grid-template-columns: 1.6rem repeat(var(--columns), 2.2rem);
+			grid-template-columns: 1.6rem repeat(var(--columns), max(26px, 2.2rem));
 			align-items: center;
 			justify-items: center;
 		}
@@ -181,25 +187,25 @@ export class WebwriterPlaceValue extends MathTask {
 		}
 
 		.row.carry input {
-			inline-size: 1.4rem;
-			block-size: 1.4rem;
+			inline-size: max(24px, 1.4rem);
+			block-size: max(24px, 1.4rem);
 			font-size: 0.8rem;
 		}
 
 		.row.result {
-			border-block-start: 2px solid var(--sl-color-neutral-800, #27272a);
+			border-block-start: 2px solid var(--sl-color-neutral-800, CanvasText);
 			padding-block-start: 4px;
 		}
 
 		.written input {
-			inline-size: 2rem;
-			block-size: 2.2rem;
+			inline-size: max(24px, 2rem);
+			block-size: max(24px, 2.2rem);
 			padding: 0;
 			text-align: center;
 			font: inherit;
 			border: 1px solid var(--math-input-border);
 			border-radius: var(--math-radius);
-			background: var(--sl-input-background-color, #fff);
+			background: var(--math-input-surface);
 
 			&.correct {
 				border-color: var(--math-success);
@@ -213,34 +219,36 @@ export class WebwriterPlaceValue extends MathTask {
 		}
 	`];
 
-	static options = {
-		...MathTask.options,
-		mode: {
-			type: "select" as const,
-			label: (widget: Msg) => widget.msg("Activity"),
-			options: [
-				{ value: "build", label: (widget: Msg) => widget.msg("Show a number") },
-				{ value: "add", label: (widget: Msg) => widget.msg("Written addition") },
-				{ value: "subtract", label: (widget: Msg) => widget.msg("Written subtraction") },
-				{ value: "display", label: (widget: Msg) => widget.msg("Figure (no task)") },
-			],
-		},
-		gradingMethod: {
-			type: "select" as const,
-			label: (widget: Msg) => widget.msg("Grading Method"),
-			options: [partialOption, passFailOption, selfAssessmentOption, ungradedOption],
-		},
-		columns: { type: Number, min: 1, max: MAX_COLUMNS, label: (widget: Msg) => widget.msg("Columns") },
-		canonical: { type: Boolean, label: (widget: Msg) => widget.msg("At most 9 counters per column") },
-		checkCarries: { type: Boolean, label: (widget: Msg) => widget.msg("Check the carries") },
-	};
+	get #optionDefinitions() {
+		return {
+			...super.options,
+			mode: {
+				type: "select" as const,
+				label: this.msg("Activity"),
+				options: [
+					{ value: "build", label: this.msg("Show a number") },
+					{ value: "add", label: this.msg("Written addition") },
+					{ value: "subtract", label: this.msg("Written subtraction") },
+					{ value: "display", label: this.msg("Figure (no task)") },
+				],
+			},
+			gradingMethod: {
+				type: "select" as const,
+				label: this.msg("Grading Method"),
+				options: [partialOption(this.msg), passFailOption(this.msg), selfAssessmentOption(this.msg), ungradedOption(this.msg)],
+			},
+			columns: { type: "number" as const, min: 1, max: MAX_COLUMNS, label: this.msg("Columns") },
+			canonical: { type: "checkbox" as const, label: this.msg("At most 9 counters per column") },
+			checkCarries: { type: "checkbox" as const, label: this.msg("Check the carries") },
+		};
+	}
 
 	override get options() {
 		const hidden: string[] = [];
 		if (this.mode === "display") hidden.push("gradingMethod", "points", "hideScoring", "rubric", "label", "canonical", "checkCarries");
 		if (this.mode !== "build") hidden.push("canonical");
 		if (this.mode !== "add" && this.mode !== "subtract") hidden.push("checkCarries");
-		return this.declarationsWithout("options", hidden);
+		return this.visibleOptions(this.#optionDefinitions, hidden);
 	}
 
 	/** `build` (default), `add`, `subtract`, or `display` for a figure. */
@@ -411,10 +419,34 @@ export class WebwriterPlaceValue extends MathTask {
 		this.touched = true;
 	}
 
+	// Without counter buttons a wide chart needs its own keyboard scroll target.
+	private readonly chartSize = new ResizeObserver(() => this.syncChartScroll());
+
+	private readonly observeChart = (chart?: Element) => {
+		this.chartSize.disconnect();
+		if (chart) {
+			this.chartSize.observe(chart);
+			const column = chart.querySelector(".column");
+			if (column) this.chartSize.observe(column);
+		}
+	};
+
+	private syncChartScroll() {
+		const chart = this.shadowRoot?.querySelector<HTMLElement>(".chart");
+		if (!chart) return;
+		if (chart.scrollWidth > chart.clientWidth && !chart.querySelector("button:enabled")) chart.tabIndex = 0;
+		else chart.removeAttribute("tabindex");
+	}
+
+	protected updated(changed: PropertyValues) {
+		super.updated(changed);
+		this.syncChartScroll();
+	}
+
 	private Chart() {
 		const columns = Array.from({ length: this.counts.length }, (_, i) => this.counts.length - 1 - i);
 		const interactive = !this.locked && this.mode === "build";
-		return html`<div class="chart" role="group" aria-label=${this.msg("Place-value chart")}>
+		return html`<div ${ref(this.observeChart)} class="chart" role="group" aria-label=${this.msg("Place-value chart")}>
 			${columns.map(index => {
 				const count = this.counts[index] ?? 0;
 				return html`<div class=${classMap({ column: true, over: count > 9 })} role="group" aria-label=${`${this.columnTitle(index)}: ${count}`}>

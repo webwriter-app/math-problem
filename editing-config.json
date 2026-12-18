@@ -153,7 +153,6 @@
     }
   },
   "./snippets/arithmetic": {
-    "iconWidget": "webwriter-arithmetic",
     "category": {
       "_": "Arithmetic",
       "en": "Arithmetic",
@@ -169,7 +168,6 @@
     }
   },
   "./snippets/number-line": {
-    "iconWidget": "webwriter-number-line",
     "category": {
       "_": "Arithmetic",
       "en": "Arithmetic",
@@ -185,7 +183,6 @@
     }
   },
   "./snippets/number-line-jumps": {
-    "iconWidget": "webwriter-number-line",
     "category": {
       "_": "Arithmetic",
       "en": "Arithmetic",
@@ -201,7 +198,6 @@
     }
   },
   "./snippets/place-value": {
-    "iconWidget": "webwriter-place-value",
     "category": {
       "_": "Arithmetic",
       "en": "Arithmetic",
@@ -217,7 +213,6 @@
     }
   },
   "./snippets/written-addition": {
-    "iconWidget": "webwriter-place-value",
     "category": {
       "_": "Arithmetic",
       "en": "Arithmetic",
@@ -233,7 +228,6 @@
     }
   },
   "./snippets/hundred-chart": {
-    "iconWidget": "webwriter-hundred-chart",
     "category": {
       "_": "Arithmetic",
       "en": "Arithmetic",
@@ -249,7 +243,6 @@
     }
   },
   "./snippets/formula-unit": {
-    "iconWidget": "webwriter-formula",
     "category": {
       "_": "Arithmetic",
       "en": "Arithmetic",
@@ -265,7 +258,6 @@
     }
   },
   "./snippets/formula": {
-    "iconWidget": "webwriter-formula",
     "category": {
       "_": "Algebra",
       "en": "Algebra",
@@ -281,7 +273,6 @@
     }
   },
   "./snippets/linear-equations": {
-    "iconWidget": "webwriter-arithmetic",
     "category": {
       "_": "Algebra",
       "en": "Algebra",
@@ -297,7 +288,6 @@
     }
   },
   "./snippets/math-problem": {
-    "iconWidget": "webwriter-math-problem",
     "category": {
       "_": "Algebra",
       "en": "Algebra",
@@ -313,7 +303,6 @@
     }
   },
   "./snippets/worked-example": {
-    "iconWidget": "webwriter-math-problem",
     "category": {
       "_": "Algebra",
       "en": "Algebra",
@@ -329,7 +318,6 @@
     }
   },
   "./snippets/sets-and-vectors": {
-    "iconWidget": "webwriter-math-problem",
     "category": {
       "_": "Algebra",
       "en": "Algebra",
@@ -345,7 +333,6 @@
     }
   },
   "./snippets/geometry-cloze": {
-    "iconWidget": "webwriter-geometry",
     "category": {
       "_": "Geometry",
       "en": "Geometry",
@@ -361,7 +348,6 @@
     }
   },
   "./snippets/perimeter": {
-    "iconWidget": "webwriter-geometry",
     "category": {
       "_": "Geometry",
       "en": "Geometry",
@@ -377,7 +363,6 @@
     }
   },
   "./snippets/polygon": {
-    "iconWidget": "webwriter-geometry",
     "category": {
       "_": "Geometry",
       "en": "Geometry",
@@ -393,7 +378,6 @@
     }
   },
   "./snippets/right-triangle": {
-    "iconWidget": "webwriter-geometry",
     "category": {
       "_": "Geometry",
       "en": "Geometry",
@@ -409,7 +393,6 @@
     }
   },
   "./snippets/angle": {
-    "iconWidget": "webwriter-geometry",
     "category": {
       "_": "Geometry",
       "en": "Geometry",
@@ -425,7 +408,6 @@
     }
   },
   "./snippets/coordinate-plane": {
-    "iconWidget": "webwriter-coordinate-plane",
     "category": {
       "_": "Geometry",
       "en": "Geometry",
@@ -441,7 +423,6 @@
     }
   },
   "./snippets/problem-with-figure": {
-    "iconWidget": "webwriter-math-problem",
     "category": {
       "_": "Geometry",
       "en": "Geometry",
@@ -457,7 +438,6 @@
     }
   },
   "./snippets/function-sketch": {
-    "iconWidget": "webwriter-coordinate-plane",
     "category": {
       "_": "Analysis",
       "en": "Analysis",
@@ -473,7 +453,6 @@
     }
   },
   "./snippets/function-figure": {
-    "iconWidget": "webwriter-coordinate-plane",
     "category": {
       "_": "Analysis",
       "en": "Analysis",

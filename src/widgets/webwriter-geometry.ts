@@ -20,7 +20,6 @@ declare global {
 	}
 }
 
-type Msg = { msg: WebwriterGeometry["msg"] };
 type Target = { label: string; value: number; angle?: boolean };
 
 registerQuizType({
@@ -48,10 +47,11 @@ export class WebwriterGeometry extends MathTask {
 			justify-self: center;
 			border: 1px solid var(--math-input-border);
 			border-radius: var(--math-radius);
-			background: white;
+			background: var(--math-surface);
 			break-inside: avoid;
 		}
 		canvas {
+			background: white;
 			display: block;
 			inline-size: 100%;
 			aspect-ratio: 10 / 7;
@@ -74,27 +74,29 @@ export class WebwriterGeometry extends MathTask {
 		@media print { .tools { display: none; } }
 	`];
 
-	static options = {
-		...MathTask.options,
-		mode: {
-			type: "select" as const,
-			label: (widget: Msg) => widget.msg("Activity"),
-			options: [
-				{ value: "labels", label: (widget: Msg) => widget.msg("Missing lengths and angles") },
-				{ value: "area", label: (widget: Msg) => widget.msg("Area") },
-				{ value: "perimeter", label: (widget: Msg) => widget.msg("Perimeter") },
-				{ value: "display", label: (widget: Msg) => widget.msg("Figure (no task)") },
-			],
-		},
-		gradingMethod: {
-			type: "select" as const,
-			label: (widget: Msg) => widget.msg("Grading Method"),
-			options: [partialOption, passFailOption, selfAssessmentOption, ungradedOption],
-		},
-		scale: { type: Number, min: 0.01, step: 0.01, label: (widget: Msg) => widget.msg("Units per grid square") },
-		hideGrid: { type: Boolean, label: (widget: Msg) => widget.msg("Hide grid") },
-		abstractRightAngle: { type: Boolean, label: (widget: Msg) => widget.msg("Mark right angles with a square") },
-	};
+	get options() {
+		return this.visibleOptions({
+			...super.options,
+			mode: {
+				type: "select",
+				label: this.msg("Activity"),
+				options: [
+					{ value: "labels", label: this.msg("Missing lengths and angles") },
+					{ value: "area", label: this.msg("Area") },
+					{ value: "perimeter", label: this.msg("Perimeter") },
+					{ value: "display", label: this.msg("Figure (no task)") },
+				],
+			},
+			gradingMethod: {
+				type: "select",
+				label: this.msg("Grading Method"),
+				options: [partialOption(this.msg), passFailOption(this.msg), selfAssessmentOption(this.msg), ungradedOption(this.msg)],
+			},
+			scale: { type: "number", min: 0.01, step: 0.01, label: this.msg("Units per grid square") },
+			hideGrid: { type: "checkbox", label: this.msg("Hide grid") },
+			abstractRightAngle: { type: "checkbox", label: this.msg("Mark right angles with a square") },
+		});
+	}
 
 	/** What to find: named sides and angles (`labels`), `area`, `perimeter`, or no task (`display`). */
 	@property({ reflect: true, useDefault: true })
@@ -182,16 +184,20 @@ export class WebwriterGeometry extends MathTask {
 		this.results = undefined;
 	}
 
+	private printWindow?: Window | null;
+
 	connectedCallback() {
 		super.connectedCallback();
-		window.addEventListener("beforeprint", this.beforePrint);
-		window.addEventListener("afterprint", this.afterPrint);
+		this.printWindow = this.ownerDocument.defaultView;
+		this.printWindow?.addEventListener("beforeprint", this.beforePrint);
+		this.printWindow?.addEventListener("afterprint", this.afterPrint);
 		this.requestUpdate();
 	}
 
 	disconnectedCallback() {
-		window.removeEventListener("beforeprint", this.beforePrint);
-		window.removeEventListener("afterprint", this.afterPrint);
+		this.printWindow?.removeEventListener("beforeprint", this.beforePrint);
+		this.printWindow?.removeEventListener("afterprint", this.afterPrint);
+		this.printWindow = null;
 		this.manager?.unmount();
 		this.manager = undefined;
 		super.disconnectedCallback();

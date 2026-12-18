@@ -1,6 +1,6 @@
 <!-- webwriter:metadata:start -->
-# Maths tasks (`@webwriter/math-problem@0.2.0`)
-[License: MIT](LICENSE) · Version 0.2.0 · `npm install @webwriter/math-problem`
+# Maths tasks (`@webwriter/math-problem@0.3.0`)
+[License: MIT](LICENSE) · Version 0.3.0 · `npm install @webwriter/math-problem`
 
 Maths tasks for quizzes: formula answers checked for equivalence, coordinate planes and function graphs, geometry problems with editable figures, number lines, place-value charts, hundred charts, generated arithmetic practice and problems with blanks and worked solutions.
 <!-- webwriter:metadata:end -->
@@ -110,7 +110,6 @@ is right when it is equivalent to `solution`: `2(x+1)` answers `2x+2`, `2x=8` an
 - `complete` (boolean): Whether the task was submitted.
 
 **Properties:**
-- `signals`: The published signals that `static signals` declares.
 - `problem`: The problem whose statement or steps contain this widget. An interactive figure there, such as a coordinate plane to plot points in, is a part of the problem: the problem checks and scores it with its blanks, and it is not a task of its own.
 - `isPart`: Whether this widget is graded as a part of a problem.
 - `partFilled`: Whether learners have answered the part enough to check it.
@@ -151,7 +150,6 @@ figures) with any number of `webwriter-math-blank` elements for formulas, number
 **Properties:**
 - `blanks`: The blanks of the statement and the steps, in document order.
 - `parts`: The interactive figures of the statement and the steps, such as a coordinate plane to plot points in or a number line to mark: parts that this problem checks and scores with its blanks.
-- `signals`: The published signals that `static signals` declares.
 - `problem`: The problem whose statement or steps contain this widget. An interactive figure there, such as a coordinate plane to plot points in, is a part of the problem: the problem checks and scores it with its blanks, and it is not a task of its own.
 - `isPart`: Whether this widget is graded as a part of a problem.
 - `partFilled`: Whether learners have answered the part enough to check it.
@@ -250,7 +248,6 @@ The problems come from `seed`, so the same markup always shows the same problems
 - `complete` (boolean): Whether the task was submitted.
 
 **Properties:**
-- `signals`: The published signals that `static signals` declares.
 - `problem`: The problem whose statement or steps contain this widget. An interactive figure there, such as a coordinate plane to plot points in, is a part of the problem: the problem checks and scores it with its blanks, and it is not a task of its own.
 - `isPart`: Whether this widget is graded as a part of a problem.
 - `partFilled`: Whether learners have answered the part enough to check it.
@@ -293,7 +290,6 @@ With `mode="display"` the drawing is a figure without answers.
 - `complete` (boolean): Whether the task was submitted.
 
 **Properties:**
-- `signals`: The published signals that `static signals` declares.
 - `problem`: The problem whose statement or steps contain this widget. An interactive figure there, such as a coordinate plane to plot points in, is a part of the problem: the problem checks and scores it with its blanks, and it is not a task of its own.
 - `isPart`: Whether this widget is graded as a part of a problem.
 - `partFilled`: Whether learners have answered the part enough to check it.
@@ -347,7 +343,6 @@ it is a figure of graphs and points, not a task.
 - `complete` (boolean): Whether the task was submitted.
 
 **Properties:**
-- `signals`: The published signals that `static signals` declares.
 - `problem`: The problem whose statement or steps contain this widget. An interactive figure there, such as a coordinate plane to plot points in, is a part of the problem: the problem checks and scores it with its blanks, and it is not a task of its own.
 - `isPart`: Whether this widget is graded as a part of a problem.
 - `partFilled`: Whether learners have answered the part enough to check it.
@@ -395,7 +390,6 @@ to 9. With `mode="display"` it is a figure, not a task.
 - `complete` (boolean): Whether the task was submitted.
 
 **Properties:**
-- `signals`: The published signals that `static signals` declares.
 - `problem`: The problem whose statement or steps contain this widget. An interactive figure there, such as a coordinate plane to plot points in, is a part of the problem: the problem checks and scores it with its blanks, and it is not a task of its own.
 - `isPart`: Whether this widget is graded as a part of a problem.
 - `partFilled`: Whether learners have answered the part enough to check it.
@@ -440,7 +434,6 @@ work out a written addition or subtraction digit by digit with its carries (`add
 - `complete` (boolean): Whether the task was submitted.
 
 **Properties:**
-- `signals`: The published signals that `static signals` declares.
 - `problem`: The problem whose statement or steps contain this widget. An interactive figure there, such as a coordinate plane to plot points in, is a part of the problem: the problem checks and scores it with its blanks, and it is not a task of its own.
 - `isPart`: Whether this widget is graded as a part of a problem.
 - `partFilled`: Whether learners have answered the part enough to check it.
@@ -483,7 +476,6 @@ of 3 (`mode="mark"`), or fill in hidden numbers (`fill`). With `mode="display"` 
 - `complete` (boolean): Whether the task was submitted.
 
 **Properties:**
-- `signals`: The published signals that `static signals` declares.
 - `problem`: The problem whose statement or steps contain this widget. An interactive figure there, such as a coordinate plane to plot points in, is a part of the problem: the problem checks and scores it with its blanks, and it is not a task of its own.
 - `isPart`: Whether this widget is graded as a part of a problem.
 - `partFilled`: Whether learners have answered the part enough to check it.
@@ -861,4 +853,4 @@ Examples and templates that WebWriter inserts as they are: Arithmetic practice (
 <!-- webwriter:reference:end -->
 
 ---
-*Generated with @webwriter/build@1.16.0*
+*Generated with @webwriter/build@2.0.0*

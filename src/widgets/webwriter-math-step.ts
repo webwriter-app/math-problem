@@ -1,3 +1,4 @@
+import { widgetInternals } from "@webwriter/widget";
 import { str } from "@lit/localize";
 import { css, html, nothing, type PropertyValues } from "lit";
 import { customElement, property } from "lit/decorators.js";
@@ -10,7 +11,6 @@ declare global {
 	}
 }
 
-type Msg = { msg: WebwriterMathStep["msg"] };
 
 /**
  * A step of the worked solution of a `webwriter-math-problem` (`kind="solution"`, the default), or a hint
@@ -27,13 +27,13 @@ export class WebwriterMathStep extends MathElement {
 			border: none;
 			border-inline-start: 3px solid var(--sl-color-primary-400, #38bdf8);
 			border-radius: 0;
-			background: var(--sl-color-primary-50, #f0f9ff);
+			background: var(--math-primary-soft);
 			container-type: normal;
 		}
 
 		:host([kind="hint"]) {
 			border-inline-start-color: var(--sl-color-warning-400, #fbbf24);
-			background: var(--sl-color-warning-50, #fffbeb);
+			background: var(--math-warning-soft);
 		}
 
 		:host(:state(concealed)) {
@@ -57,16 +57,18 @@ export class WebwriterMathStep extends MathElement {
 		}
 	`];
 
-	static options = {
-		kind: {
-			type: "select" as const,
-			label: (widget: Msg) => widget.msg("Step type"),
-			options: [
-				{ value: "solution", label: (widget: Msg) => widget.msg("Solution step") },
-				{ value: "hint", label: (widget: Msg) => widget.msg("Hint") },
-			],
-		},
-	};
+	get options() {
+		return this.visibleOptions({
+			kind: {
+				type: "select",
+				label: this.msg("Step type"),
+				options: [
+					{ value: "solution", label: this.msg("Solution step") },
+					{ value: "hint", label: this.msg("Hint") },
+				],
+			},
+		});
+	}
 
 	/** `solution` (default) or `hint`. */
 	@property({ type: String, reflect: true, useDefault: true })
@@ -80,7 +82,7 @@ export class WebwriterMathStep extends MathElement {
 	@property({ attribute: false })
 	accessor number = 1;
 
-	#internals = this.attachInternals();
+	#internals = widgetInternals(this);
 
 	/** Whether learners see the step: in edit mode always, outside a problem always, otherwise when the problem reveals it. */
 	private get visible() {

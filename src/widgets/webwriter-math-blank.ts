@@ -20,7 +20,6 @@ declare global {
 	}
 }
 
-type Msg = { msg: WebwriterMathBlank["msg"] };
 type BlankType = "formula" | "number" | "choice" | "text" | "interval" | "point" | "vector" | "matrix";
 
 /** A blank's verdict; a matrix marks each of its cells. */
@@ -90,7 +89,7 @@ export class WebwriterMathBlank extends MathElement {
 		}
 
 		.type {
-			color: var(--sl-color-primary-800, #075985);
+			color: var(--sl-color-primary-800, var(--math-primary));
 			font-size: var(--sl-font-size-x-small, 0.75rem);
 			text-transform: uppercase;
 		}
@@ -131,37 +130,39 @@ export class WebwriterMathBlank extends MathElement {
 
 	static scopedElements = { "math-input": MathInput };
 
-	static options = {
-		type: {
-			type: "select" as const,
-			label: (widget: Msg) => widget.msg("Answer type"),
-			options: [
-				{ value: "formula", label: (widget: Msg) => widget.msg("Formula") },
-				{ value: "number", label: (widget: Msg) => widget.msg("Number") },
-				{ value: "choice", label: (widget: Msg) => widget.msg("Choice") },
-				{ value: "text", label: (widget: Msg) => widget.msg("Text") },
-				{ value: "interval", label: (widget: Msg) => widget.msg("Interval") },
-				{ value: "point", label: (widget: Msg) => widget.msg("Point") },
-				{ value: "vector", label: (widget: Msg) => widget.msg("Vector") },
-				{ value: "matrix", label: (widget: Msg) => widget.msg("Matrix") },
-			],
-		},
-		tolerance: { type: Number, min: 0, label: (widget: Msg) => widget.msg("Tolerance (±)") },
-		toleranceMode: {
-			type: "select" as const,
-			label: (widget: Msg) => widget.msg("Tolerance type"),
-			options: [
-				{ value: "absolute", label: (widget: Msg) => widget.msg("Absolute (± value)") },
-				{ value: "relative", label: (widget: Msg) => widget.msg("Relative (± %)") },
-			],
-		},
-		unit: { type: "string" as const, label: (widget: Msg) => widget.msg("Unit") },
-		width: { type: Number, min: 2, max: 40, label: (widget: Msg) => widget.msg("Width (characters)") },
-		label: { type: "string" as const, label: (widget: Msg) => widget.msg("Name for screen readers") },
-		unitGiven: { type: Boolean, label: (widget: Msg) => widget.msg("Show the unit instead of asking for it") },
-		strictUnit: { type: Boolean, label: (widget: Msg) => widget.msg("Only this exact unit") },
-		ordered: { type: Boolean, label: (widget: Msg) => widget.msg("Lists in this order") },
-	};
+	get #optionDefinitions() {
+		return {
+			type: {
+				type: "select" as const,
+				label: this.msg("Answer type"),
+				options: [
+					{ value: "formula", label: this.msg("Formula") },
+					{ value: "number", label: this.msg("Number") },
+					{ value: "choice", label: this.msg("Choice") },
+					{ value: "text", label: this.msg("Text") },
+					{ value: "interval", label: this.msg("Interval") },
+					{ value: "point", label: this.msg("Point") },
+					{ value: "vector", label: this.msg("Vector") },
+					{ value: "matrix", label: this.msg("Matrix") },
+				],
+			},
+			tolerance: { type: "number" as const, min: 0, label: this.msg("Tolerance (±)") },
+			toleranceMode: {
+				type: "select" as const,
+				label: this.msg("Tolerance type"),
+				options: [
+					{ value: "absolute", label: this.msg("Absolute (± value)") },
+					{ value: "relative", label: this.msg("Relative (± %)") },
+				],
+			},
+			unit: { type: "text" as const, label: this.msg("Unit") },
+			width: { type: "number" as const, min: 2, max: 40, label: this.msg("Width (characters)") },
+			label: { type: "text" as const, label: this.msg("Name for screen readers") },
+			unitGiven: { type: "checkbox" as const, label: this.msg("Show the unit instead of asking for it") },
+			strictUnit: { type: "checkbox" as const, label: this.msg("Only this exact unit") },
+			ordered: { type: "checkbox" as const, label: this.msg("Lists in this order") },
+		};
+	}
 
 	override get options() {
 		const hidden: string[] = [];
@@ -169,7 +170,7 @@ export class WebwriterMathBlank extends MathElement {
 		if (this.type === "interval" || this.type === "point" || this.type === "vector" || this.type === "matrix") hidden.push("unit", "unitGiven", "strictUnit");
 		if (this.type === "number" || this.type === "interval" || this.type === "matrix") hidden.push("ordered");
 		if (!this.unit.trim()) hidden.push("unitGiven", "strictUnit");
-		return this.declarationsWithout("options", hidden);
+		return this.visibleOptions(this.#optionDefinitions, hidden);
 	}
 
 	/** `formula` (default), `number`, `choice`, `text`, `interval`, `point`, `vector` or `matrix`. */

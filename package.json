@@ -1,6 +1,6 @@
 {
   "name": "@webwriter/math-problem",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "description": "Maths tasks for quizzes: formula answers, graphs, geometry, number lines, place-value charts, generated arithmetic and multi-part problems with worked solutions.",
   "keywords": [
@@ -20,14 +20,10 @@
     "widget-allows-pointer-input",
     "widget-allows-keyboard-input",
     "widget-allows-touch-input",
-    "widget-has-content",
     "widget-responsive",
     "widget-themeable",
     "widget-printable",
     "widget-stateful",
-    "widget-configurable",
-    "widget-reactive",
-    "widget-testable",
     "widget-supports-shared-dependencies",
     "widget-supports-dynamic-loading",
     "quiz",
@@ -137,13 +133,13 @@
   "dependencies": {
     "@cortex-js/compute-engine": "0.204.4",
     "@lit/localize": "^0.12.2",
-    "@webwriter/lit": "^3.4.1",
-    "@webwriter/widget": "^1.7.0",
+    "@webwriter/lit": "^4.0.0",
+    "@webwriter/widget": "^2.0.0",
     "lit": "^3.3.3",
     "mathlive": "0.111.4"
   },
   "optionalDependencies": {
-    "@webwriter/tasks": "^3.2.0"
+    "@webwriter/tasks": "^3.3.0"
   },
   "prebuiltDependencies": [
     "@cortex-js/compute-engine",
@@ -153,7 +149,7 @@
     "@lit/localize-tools": "^0.8.2",
     "@types/chai": "^5.2.3",
     "@types/mocha": "^10.0.10",
-    "@webwriter/build": "^1.16.0",
+    "@webwriter/build": "^2.0.0",
     "chai": "^6.3.0",
     "mocha": "^12.0.3",
     "typescript": "^7.0.2"

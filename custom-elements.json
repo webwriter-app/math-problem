@@ -22,12 +22,12 @@
             },
             {
               "kind": "field",
-              "name": "actions",
-              "type": {
-                "text": "object"
-              },
-              "static": true,
-              "default": "{ newProblems: { label: (widget: Msg) => widget.msg(\"New problems\") }, }"
+              "name": "options",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
             },
             {
               "kind": "field",
@@ -272,19 +272,6 @@
               "description": "Self-check criteria for `grading-method=\"self-assess\"`, one per line. Learners tick the ones they met.",
               "attribute": "rubric",
               "reflects": true,
-              "inheritedFrom": {
-                "name": "MathTask",
-                "module": "src/components/math-task.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "signals",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ score: computed(() => this.#scoreSignal.get()), complete: computed(() => this.#completeSignal.get()), }",
-              "description": "The published signals that `static signals` declares.",
               "inheritedFrom": {
                 "name": "MathTask",
                 "module": "src/components/math-task.ts"
@@ -719,6 +706,15 @@
           "members": [
             {
               "kind": "field",
+              "name": "options",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "mode",
               "type": {
                 "text": "\"display\" | \"plot\" | \"read\" | \"line\" | \"parabola\" | \"sliders\" | \"sketch\""
@@ -999,19 +995,6 @@
               "description": "Self-check criteria for `grading-method=\"self-assess\"`, one per line. Learners tick the ones they met.",
               "attribute": "rubric",
               "reflects": true,
-              "inheritedFrom": {
-                "name": "MathTask",
-                "module": "src/components/math-task.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "signals",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ score: computed(() => this.#scoreSignal.get()), complete: computed(() => this.#completeSignal.get()), }",
-              "description": "The published signals that `static signals` declares.",
               "inheritedFrom": {
                 "name": "MathTask",
                 "module": "src/components/math-task.ts"
@@ -1495,6 +1478,15 @@
             },
             {
               "kind": "field",
+              "name": "options",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "gradingMethod",
               "type": {
                 "text": "string"
@@ -1701,19 +1693,6 @@
               "description": "Self-check criteria for `grading-method=\"self-assess\"`, one per line. Learners tick the ones they met.",
               "attribute": "rubric",
               "reflects": true,
-              "inheritedFrom": {
-                "name": "MathTask",
-                "module": "src/components/math-task.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "signals",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ score: computed(() => this.#scoreSignal.get()), complete: computed(() => this.#completeSignal.get()), }",
-              "description": "The published signals that `static signals` declares.",
               "inheritedFrom": {
                 "name": "MathTask",
                 "module": "src/components/math-task.ts"
@@ -2102,6 +2081,15 @@
           "members": [
             {
               "kind": "field",
+              "name": "options",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "mode",
               "type": {
                 "text": "\"labels\" | \"area\" | \"perimeter\" | \"display\""
@@ -2265,19 +2253,6 @@
               "description": "Self-check criteria for `grading-method=\"self-assess\"`, one per line. Learners tick the ones they met.",
               "attribute": "rubric",
               "reflects": true,
-              "inheritedFrom": {
-                "name": "MathTask",
-                "module": "src/components/math-task.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "signals",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ score: computed(() => this.#scoreSignal.get()), complete: computed(() => this.#completeSignal.get()), }",
-              "description": "The published signals that `static signals` declares.",
               "inheritedFrom": {
                 "name": "MathTask",
                 "module": "src/components/math-task.ts"
@@ -2623,6 +2598,15 @@
           "members": [
             {
               "kind": "field",
+              "name": "options",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "mode",
               "type": {
                 "text": "\"mark\" | \"fill\" | \"display\""
@@ -2806,19 +2790,6 @@
               "description": "Self-check criteria for `grading-method=\"self-assess\"`, one per line. Learners tick the ones they met.",
               "attribute": "rubric",
               "reflects": true,
-              "inheritedFrom": {
-                "name": "MathTask",
-                "module": "src/components/math-task.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "signals",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ score: computed(() => this.#scoreSignal.get()), complete: computed(() => this.#completeSignal.get()), }",
-              "description": "The published signals that `static signals` declares.",
               "inheritedFrom": {
                 "name": "MathTask",
                 "module": "src/components/math-task.ts"
@@ -3198,15 +3169,6 @@
             {
               "kind": "field",
               "name": "options",
-              "type": {
-                "text": "object"
-              },
-              "static": true,
-              "default": "{ type: { type: \"select\" as const, label: (widget: Msg) => widget.msg(\"Answer type\"), options: [ { value: \"formula\", label: (widget: Msg) => widget.msg(\"Formula\") }, { value: \"number\", label: (widget: Msg) => widget.msg(\"Number\") }, { value: \"choice\", label: (widget: Msg) => widget.msg(\"Choice\") }, { value: \"text\", label: (widget: Msg) => widget.msg(\"Text\") }, { value: \"interval\", label: (widget: Msg) => widget.msg(\"Interval\") }, { value: \"point\", label: (widget: Msg) => widget.msg(\"Point\") }, { value: \"vector\", label: (widget: Msg) => widget.msg(\"Vector\") }, { value: \"matrix\", label: (widget: Msg) => widget.msg(\"Matrix\") }, ], }, tolerance: { type: Number, min: 0, label: (widget: Msg) => widget.msg(\"Tolerance (±)\") }, toleranceMode: { type: \"select\" as const, label: (widget: Msg) => widget.msg(\"Tolerance type\"), options: [ { value: \"absolute\", label: (widget: Msg) => widget.msg(\"Absolute (± value)\") }, { value: \"relative\", label: (widget: Msg) => widget.msg(\"Relative (± %)\") }, ], }, unit: { type: \"string\" as const, label: (widget: Msg) => widget.msg(\"Unit\") }, width: { type: Number, min: 2, max: 40, label: (widget: Msg) => widget.msg(\"Width (characters)\") }, label: { type: \"string\" as const, label: (widget: Msg) => widget.msg(\"Name for screen readers\") }, unitGiven: { type: Boolean, label: (widget: Msg) => widget.msg(\"Show the unit instead of asking for it\") }, strictUnit: { type: Boolean, label: (widget: Msg) => widget.msg(\"Only this exact unit\") }, ordered: { type: Boolean, label: (widget: Msg) => widget.msg(\"Lists in this order\") }, }"
-            },
-            {
-              "kind": "field",
-              "name": "options",
               "readonly": true
             },
             {
@@ -3544,12 +3506,12 @@
           "members": [
             {
               "kind": "field",
-              "name": "actions",
-              "type": {
-                "text": "object"
-              },
-              "static": true,
-              "default": "{ addStep: { label: (widget: Msg) => widget.msg(\"Add step\") }, addBlank: { label: (widget: Msg) => widget.msg(\"Add blank\") }, }"
+              "name": "options",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
             },
             {
               "kind": "field",
@@ -3709,19 +3671,6 @@
               "description": "Self-check criteria for `grading-method=\"self-assess\"`, one per line. Learners tick the ones they met.",
               "attribute": "rubric",
               "reflects": true,
-              "inheritedFrom": {
-                "name": "MathTask",
-                "module": "src/components/math-task.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "signals",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ score: computed(() => this.#scoreSignal.get()), complete: computed(() => this.#completeSignal.get()), }",
-              "description": "The published signals that `static signals` declares.",
               "inheritedFrom": {
                 "name": "MathTask",
                 "module": "src/components/math-task.ts"
@@ -4032,11 +3981,7 @@
             {
               "kind": "field",
               "name": "options",
-              "type": {
-                "text": "object"
-              },
-              "static": true,
-              "default": "{ kind: { type: \"select\" as const, label: (widget: Msg) => widget.msg(\"Step type\"), options: [ { value: \"solution\", label: (widget: Msg) => widget.msg(\"Solution step\") }, { value: \"hint\", label: (widget: Msg) => widget.msg(\"Hint\") }, ], }, }"
+              "readonly": true
             },
             {
               "kind": "field",
@@ -4152,6 +4097,15 @@
           "description": "A number line with any range and ticks. Learners place numbers on it (`mode=\"place\"`), read the values of\nmarked points (`read`), or draw jumps from number to number (`jumps`), such as 3 + 4 + 2 as jumps from 3 to 7\nto 9. With `mode=\"display\"` it is a figure, not a task.",
           "name": "WebwriterNumberLine",
           "members": [
+            {
+              "kind": "field",
+              "name": "options",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
             {
               "kind": "field",
               "name": "mode",
@@ -4378,19 +4332,6 @@
               "description": "Self-check criteria for `grading-method=\"self-assess\"`, one per line. Learners tick the ones they met.",
               "attribute": "rubric",
               "reflects": true,
-              "inheritedFrom": {
-                "name": "MathTask",
-                "module": "src/components/math-task.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "signals",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ score: computed(() => this.#scoreSignal.get()), complete: computed(() => this.#completeSignal.get()), }",
-              "description": "The published signals that `static signals` declares.",
               "inheritedFrom": {
                 "name": "MathTask",
                 "module": "src/components/math-task.ts"
@@ -4831,6 +4772,15 @@
           "members": [
             {
               "kind": "field",
+              "name": "options",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "mode",
               "type": {
                 "text": "\"build\" | \"add\" | \"subtract\" | \"display\""
@@ -5014,19 +4964,6 @@
               "description": "Self-check criteria for `grading-method=\"self-assess\"`, one per line. Learners tick the ones they met.",
               "attribute": "rubric",
               "reflects": true,
-              "inheritedFrom": {
-                "name": "MathTask",
-                "module": "src/components/math-task.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "signals",
-              "type": {
-                "text": "object"
-              },
-              "default": "{ score: computed(() => this.#scoreSignal.get()), complete: computed(() => this.#completeSignal.get()), }",
-              "description": "The published signals that `static signals` declares.",
               "inheritedFrom": {
                 "name": "MathTask",
                 "module": "src/components/math-task.ts"

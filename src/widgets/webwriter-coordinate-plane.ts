@@ -33,7 +33,6 @@ declare global {
 	}
 }
 
-type Msg = { msg: WebwriterCoordinatePlane["msg"] };
 type Mode = "display" | "plot" | "read" | "line" | "parabola" | "sliders" | "sketch";
 type Parameter = { min: number; max: number; step: number; value: number };
 type GraphItem = { expression: string; label?: string };
@@ -201,49 +200,51 @@ export class WebwriterCoordinatePlane extends MathTask {
 		}
 	`];
 
-	static options = {
-		...MathTask.options,
-		mode: {
-			type: "select" as const,
-			label: (widget: Msg) => widget.msg("Activity"),
-			options: [
-				{ value: "plot", label: (widget: Msg) => widget.msg("Plot points") },
-				{ value: "read", label: (widget: Msg) => widget.msg("Read coordinates") },
-				{ value: "line", label: (widget: Msg) => widget.msg("Place a line") },
-				{ value: "parabola", label: (widget: Msg) => widget.msg("Place a parabola") },
-				{ value: "sliders", label: (widget: Msg) => widget.msg("Fit with sliders") },
-				{ value: "sketch", label: (widget: Msg) => widget.msg("Sketch a graph") },
-				{ value: "display", label: (widget: Msg) => widget.msg("Figure (no task)") },
-			],
-		},
-		gradingMethod: {
-			type: "select" as const,
-			label: (widget: Msg) => widget.msg("Grading Method"),
-			options: [partialOption, passFailOption, selfAssessmentOption, ungradedOption],
-		},
-		xMin: { type: Number, label: (widget: Msg) => widget.msg("x from") },
-		xMax: { type: Number, label: (widget: Msg) => widget.msg("x to") },
-		yMin: { type: Number, label: (widget: Msg) => widget.msg("y from") },
-		yMax: { type: Number, label: (widget: Msg) => widget.msg("y to") },
-		xStep: { type: Number, min: 0, label: (widget: Msg) => widget.msg("x grid step") },
-		yStep: { type: Number, min: 0, label: (widget: Msg) => widget.msg("y grid step") },
-		xLabel: { type: "string" as const, label: (widget: Msg) => widget.msg("x-axis label") },
-		yLabel: { type: "string" as const, label: (widget: Msg) => widget.msg("y-axis label") },
-		snap: { type: Number, min: 0, label: (widget: Msg) => widget.msg("Snap to"), description: (widget: Msg) => widget.msg("Points move in steps of this size; 0 moves freely.") },
-		tolerance: { type: Number, min: 0, label: (widget: Msg) => widget.msg("Tolerance (±)") },
-		features: {
-			type: "string" as const,
-			label: (widget: Msg) => widget.msg("Features to check"),
-			description: (widget: Msg) => widget.msg("Any of: zeros y-intercept extrema monotonicity"),
-		},
-	};
+	get #optionDefinitions() {
+		return {
+			...super.options,
+			mode: {
+				type: "select" as const,
+				label: this.msg("Activity"),
+				options: [
+					{ value: "plot", label: this.msg("Plot points") },
+					{ value: "read", label: this.msg("Read coordinates") },
+					{ value: "line", label: this.msg("Place a line") },
+					{ value: "parabola", label: this.msg("Place a parabola") },
+					{ value: "sliders", label: this.msg("Fit with sliders") },
+					{ value: "sketch", label: this.msg("Sketch a graph") },
+					{ value: "display", label: this.msg("Figure (no task)") },
+				],
+			},
+			gradingMethod: {
+				type: "select" as const,
+				label: this.msg("Grading Method"),
+				options: [partialOption(this.msg), passFailOption(this.msg), selfAssessmentOption(this.msg), ungradedOption(this.msg)],
+			},
+			xMin: { type: "number" as const, label: this.msg("x from") },
+			xMax: { type: "number" as const, label: this.msg("x to") },
+			yMin: { type: "number" as const, label: this.msg("y from") },
+			yMax: { type: "number" as const, label: this.msg("y to") },
+			xStep: { type: "number" as const, min: 0, label: this.msg("x grid step") },
+			yStep: { type: "number" as const, min: 0, label: this.msg("y grid step") },
+			xLabel: { type: "text" as const, label: this.msg("x-axis label") },
+			yLabel: { type: "text" as const, label: this.msg("y-axis label") },
+			snap: { type: "number" as const, min: 0, label: this.msg("Snap to"), description: this.msg("Points move in steps of this size; 0 moves freely.") },
+			tolerance: { type: "number" as const, min: 0, label: this.msg("Tolerance (±)") },
+			features: {
+				type: "text" as const,
+				label: this.msg("Features to check"),
+				description: this.msg("Any of: zeros y-intercept extrema monotonicity"),
+			},
+		};
+	}
 
 	override get options() {
 		const hidden: string[] = [];
 		if (this.mode === "display") hidden.push("gradingMethod", "points", "hideScoring", "rubric", "label", "tolerance", "snap", "features");
 		if (this.mode !== "sketch") hidden.push("features");
 		if (this.mode === "read" || this.mode === "sliders" || this.mode === "sketch") hidden.push("snap");
-		return this.declarationsWithout("options", hidden);
+		return this.visibleOptions(this.#optionDefinitions, hidden);
 	}
 
 	/** The activity: `plot` (default), `read`, `line`, `parabola`, `sliders`, `sketch`, or `display` for a figure. */
@@ -800,7 +801,7 @@ export class WebwriterCoordinatePlane extends MathTask {
 			</g>
 			${this.GraphLabels(graphs)}
 			${this.shownPoints.map(point => svg`<g class="point" role="img" aria-label=${`${point.label ?? this.msg("Point")} ${this.coordinateText(point)}`}>
-				<circle cx=${view.px(point.x)} cy=${view.py(point.y)} r="5" fill="var(--sl-color-neutral-800, #27272a)"></circle>
+				<circle cx=${view.px(point.x)} cy=${view.py(point.y)} r="5" fill="var(--sl-color-neutral-800, CanvasText)"></circle>
 				${point.label ? svg`<text class="point-label" x=${view.px(point.x) + 7} y=${view.py(point.y) - 7}>${point.label}</text>` : null}
 			</g>`)}
 			${this.mode === "plot" || this.mode === "line" || this.mode === "parabola"

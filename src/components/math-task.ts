@@ -1,6 +1,6 @@
 import type { MsgFn } from "@lit/localize";
 import { str } from "@lit/localize";
-import { computed, signal } from "@webwriter/lit";
+import { widgetInternals, computed, signal } from "@webwriter/lit";
 import { transaction } from "@webwriter/widget/transaction";
 import {
 	getQuizTypes,
@@ -21,32 +21,31 @@ import { encryptPlaintextAttributes } from "./encrypted-property";
 import { MathElement } from "./localization";
 import { cardStyles } from "./styles";
 
-type Msg = { msg: MsgFn };
 
 /** The grading method of self-assessment, as in @webwriter/tasks. */
-export const selfAssessmentOption = {
+export const selfAssessmentOption = (msg: MsgFn) => ({
 	value: "self-assess",
-	label: (widget: Msg) => widget.msg("Self-assessment"),
-	description: (widget: Msg) => widget.msg("Score is based on self-check rubric items checked after submitting."),
-} as const;
+	label: msg("Self-assessment"),
+	description: msg("Score is based on self-check rubric items checked after submitting."),
+} as const);
 
-export const ungradedOption = {
+export const ungradedOption = (msg: MsgFn) => ({
 	value: "ungraded",
-	label: (widget: Msg) => widget.msg("Ungraded"),
-	description: (widget: Msg) => widget.msg("Responses are recorded without scoring."),
-} as const;
+	label: msg("Ungraded"),
+	description: msg("Responses are recorded without scoring."),
+} as const);
 
-export const partialOption = {
+export const partialOption = (msg: MsgFn) => ({
 	value: "partial",
-	label: (widget: Msg) => widget.msg("Partial credit"),
-	description: (widget: Msg) => widget.msg("Each correct part earns its share of the points."),
-} as const;
+	label: msg("Partial credit"),
+	description: msg("Each correct part earns its share of the points."),
+} as const);
 
-export const passFailOption = {
+export const passFailOption = (msg: MsgFn) => ({
 	value: "pass-fail",
-	label: (widget: Msg) => widget.msg("All or nothing"),
-	description: (widget: Msg) => widget.msg("Full points only when every part is correct."),
-} as const;
+	label: msg("All or nothing"),
+	description: msg("Full points only when every part is correct."),
+} as const);
 
 /**
  * The base of the maths tasks: the card of @webwriter/tasks with its frame (hint, prompt, answer, feedback), its
@@ -56,29 +55,23 @@ export const passFailOption = {
 export abstract class MathTask extends MathElement implements QuizTaskElement {
 	static styles: CSSResultGroup = [cardStyles];
 
-	static signals = {
-		/** Share of the points reached, 0 to 1; 0 until submitted and when ungraded. */
-		score: { shape: "number", label: { _: "Score" } },
-		/** Whether the task was submitted. */
-		complete: { shape: "boolean", label: { _: "Submitted" } },
-	};
-
-	static options = {
-		label: {
-			type: "string" as const,
-			label: (widget: Msg) => widget.msg("Task label"),
-			placeholder: (widget: MathTask) => widget.defaultLabel,
-		},
-		points: { type: Number, min: 0, label: (widget: Msg) => widget.msg("Points") },
-		hideScoring: { type: Boolean, label: (widget: Msg) => widget.msg("Hide scoring") },
-		rubric: {
-			type: "string" as const,
-			multiline: true,
-			label: (widget: Msg) => widget.msg("Self-check criteria"),
-			description: (widget: Msg) => widget.msg("One criterion per line. Learners tick the ones they met after submitting."),
-			hidden: (widget: MathTask) => !widget.isSelfAssessment,
-		},
-	};
+	get options() {
+		return this.visibleOptions({
+			label: {
+				type: "text",
+				label: this.msg("Task label"),
+				placeholder: this.defaultLabel,
+			},
+			points: { type: "number", min: 0, label: this.msg("Points") },
+			hideScoring: { type: "checkbox", label: this.msg("Hide scoring") },
+			rubric: {
+				type: "textarea",
+				label: this.msg("Self-check criteria"),
+				description: this.msg("One criterion per line. Learners tick the ones they met after submitting."),
+				hidden: !this.isSelfAssessment,
+			},
+		});
+	}
 
 	/** The label of the task in its top row. Without it, the label is the task's position in its group (`#1`, `#2`, ...). */
 	@property({ type: String, reflect: true, useDefault: true })
@@ -114,13 +107,14 @@ export abstract class MathTask extends MathElement implements QuizTaskElement {
 	#scoreSignal = signal(0);
 	#completeSignal = signal(false);
 
-	/** The published signals that `static signals` declares. */
-	signals = {
-		score: computed(() => this.#scoreSignal.get()),
-		complete: computed(() => this.#completeSignal.get()),
+	readonly signals = {
+		/** Share of the points reached, 0 to 1; 0 until submitted and when ungraded. */
+		score: { signal: computed(() => this.#scoreSignal.get()), shape: "number", label: { _: "Score" } },
+		/** Whether the task was submitted. */
+		complete: { signal: computed(() => this.#completeSignal.get()), shape: "boolean", label: { _: "Submitted" } },
 	};
 
-	#internals = this.attachInternals();
+	#internals = widgetInternals(this);
 	#unsubscribe: (() => void)[] = [];
 	#observer = new MutationObserver(records => {
 		if (records.some(record => record.target === this || record.target.parentNode === this || this.observesSubtree)) this.requestUpdate();
@@ -150,11 +144,11 @@ export abstract class MathTask extends MathElement implements QuizTaskElement {
 	}
 
 	protected get isSelfAssessment() {
-		return this.gradingMethod === selfAssessmentOption.value;
+		return this.gradingMethod === "self-assess";
 	}
 
 	protected get isUngraded(): boolean {
-		return this.gradingMethod === ungradedOption.value;
+		return this.gradingMethod === "ungraded";
 	}
 
 	/**
@@ -430,7 +424,7 @@ export abstract class MathTask extends MathElement implements QuizTaskElement {
 			const value = this.getAttribute(attribute);
 			if (value !== null) next.setAttribute(attribute, value);
 		}
-		if (this.isSelfAssessment) next.setAttribute("grading-method", selfAssessmentOption.value);
+		if (this.isSelfAssessment) next.setAttribute("grading-method", "self-assess");
 		transaction(this, () => this.replaceWith(next));
 	}
 
