@@ -1,6 +1,6 @@
 <!-- webwriter:metadata:start -->
-# Maths tasks (`@webwriter/math-problem@0.3.0`)
-[License: MIT](LICENSE) · Version 0.3.0 · `npm install @webwriter/math-problem`
+# Maths tasks (`@webwriter/math-problem@0.4.0`)
+[License: MIT](LICENSE) · Version 0.4.0 · `npm install @webwriter/math-problem`
 
 Maths tasks for quizzes: formula answers checked for equivalence, coordinate planes and function graphs, geometry problems with editable figures, number lines, place-value charts, hundred charts, probability, statistics, generated arithmetic practice and problems with blanks and worked solutions.
 <!-- webwriter:metadata:end -->
