@@ -7,4 +7,5 @@ declare module "*/localization/generated/locale-codes" {
 // @webwriter/build ships its test helper without declarations.
 declare module "@webwriter/build/test" {
 	export const getMochaConfig: () => Mocha.MochaOptions;
+	export function connectEffect(widget: HTMLElement, attribute: string, source: import("@webwriter/lit").SignalDeclaration): { disconnect(): void };
 }

@@ -107,12 +107,14 @@ export abstract class MathTask extends MathElement implements QuizTaskElement {
 	#scoreSignal = signal(0);
 	#completeSignal = signal(false);
 
-	readonly signals = {
+	private readonly taskSignals = {
 		/** Share of the points reached, 0 to 1; 0 until submitted and when ungraded. */
 		score: { signal: computed(() => this.#scoreSignal.get()), shape: "number", label: { _: "Score" } },
 		/** Whether the task was submitted. */
 		complete: { signal: computed(() => this.#completeSignal.get()), shape: "boolean", label: { _: "Submitted" } },
 	};
+
+	get signals() { return this.taskSignals; }
 
 	#internals = widgetInternals(this);
 	#unsubscribe: (() => void)[] = [];
@@ -438,6 +440,7 @@ export abstract class MathTask extends MathElement implements QuizTaskElement {
 			{ label: this.msg("Algebra"), ids: ["webwriter-formula", "webwriter-linear-equations", "webwriter-math-problem"] },
 			{ label: this.msg("Geometry"), ids: ["webwriter-geometry", "webwriter-coordinate-plane"] },
 			{ label: this.msg("Analysis"), ids: ["webwriter-function-sketch"] },
+			{ label: this.msg("Stochastics"), ids: ["webwriter-random-experiment", "webwriter-statistics"] },
 		];
 		const sections = [
 			{ id: "select", label: this.msg("Select") },

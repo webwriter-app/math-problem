@@ -1,6 +1,6 @@
 /// <reference types="mocha" />
 import "mocha/mocha.js";
-import { getMochaConfig } from "@webwriter/build/test";
+import { connectEffect, getMochaConfig } from "@webwriter/build/test";
 import { findQuizTypeById, resultsOf, tasksOf } from "@webwriter/tasks/api";
 import "@webwriter/tasks/widgets/webwriter-numeric.js";
 import "@webwriter/tasks/widgets/webwriter-quiz-hint.js";
@@ -12,6 +12,8 @@ import "../src/widgets/webwriter-arithmetic";
 import "../src/widgets/webwriter-coordinate-plane";
 import "../src/widgets/webwriter-formula";
 import "../src/widgets/webwriter-geometry";
+import dice from "../snippets/random-experiment.html";
+import statistics from "../snippets/statistics.html";
 import angle from "../snippets/angle.html";
 import area from "../snippets/geometry-cloze.html";
 import perimeter from "../snippets/perimeter.html";
@@ -21,6 +23,8 @@ import "../src/widgets/webwriter-hundred-chart";
 import "../src/widgets/webwriter-math-problem";
 import "../src/widgets/webwriter-number-line";
 import "../src/widgets/webwriter-place-value";
+import "../src/widgets/webwriter-random-experiment";
+import "../src/widgets/webwriter-statistics";
 import editingConfig from "../editing-config.json";
 import { exports as packageExports } from "../package.json";
 import { assert, done, editMode, frame, key, mount, typeFormula, typeText, unmount, until, type Any } from "./helpers";
@@ -53,8 +57,8 @@ describe("Package", () => {
 		const snippets = Object.keys(packageExports).filter(key => key.startsWith("./snippets/"));
 		const categories = snippets.map(key => (editingConfig as Any)[key.replace(/\.html$/, "")].category);
 		for (const [locale, names] of Object.entries({
-			en: ["Arithmetic", "Algebra", "Geometry", "Analysis"],
-			de: ["Arithmetik", "Algebra", "Geometrie", "Analysis"],
+			en: ["Arithmetic", "Algebra", "Geometry", "Analysis", "Stochastics"],
+			de: ["Arithmetik", "Algebra", "Geometrie", "Analysis", "Stochastik"],
 		})) {
 			const labels = categories.map(category => category[locale]);
 			assert.deepEqual(labels.filter((name, i) => name !== labels[i - 1]), names);
@@ -325,8 +329,8 @@ describe("Task types", function () {
 		editMode(el);
 		await done(el);
 		const select = $<HTMLSelectElement>(el, "select.type-switch");
-		assert.deepEqual(Array.from(select.querySelectorAll("optgroup"), group => group.label).slice(0, 4),
-			["Arithmetic", "Algebra", "Geometry", "Analysis"]);
+		assert.deepEqual(Array.from(select.querySelectorAll("optgroup"), group => group.label).slice(0, 5),
+			["Arithmetic", "Algebra", "Geometry", "Analysis", "Stochastics"]);
 		const choose = (id: string) => {
 			select.value = id;
 			select.dispatchEvent(new Event("change"));
@@ -754,6 +758,173 @@ describe("Geometry", () => {
 		editMode(restored);
 		await done(restored);
 		assert.equal($<HTMLInputElement>(restored, ".measurements input").value, changed);
+	});
+});
+
+describe("Stochastics", function () {
+	this.timeout(10000);
+	afterEach(unmount);
+
+	it("marks ordered pairs, awards credit separately and locks until retry", async () => {
+		const el = await mountWidget(dice);
+		const saved = el.outerHTML;
+		assert.lengthOf($$(el, ".pick"), 36);
+		assert.isFalse(el.checkValidity());
+		const pairs = $$(el, ".pick");
+		for (const i of [5, 10, 15, 20, 25, 30]) pairs[i].click();
+		typeText($(el, "#probability"), "1/5");
+		assert.equal(el.checkAnswer(false), .5);
+		typeText($(el, "#probability"), "1/6");
+		$(el, ".check").click();
+		await done(el);
+		assert.equal(el.signals.score.signal.get(), 1);
+		assert.isTrue($<HTMLButtonElement>(el, ".pick").disabled);
+		assert.equal(el.outerHTML, saved);
+		$(el, ".retry").click();
+		await done(el);
+		assert.isFalse(el.checkValidity());
+		assert.isEmpty($$(el, ".pick[aria-pressed=true]"));
+		assert.equal($<HTMLInputElement>(el, "#probability").value, "");
+	});
+
+	it("grades observed frequencies against the actual sample and publishes it to statistics", async () => {
+		const experiment = await mountWidget(`<webwriter-random-experiment experiment="coins" draws="1" target="1" trials="10" seed="8" answers="frequency probability"></webwriter-random-experiment>`);
+		const stats = await mountWidget(`<webwriter-statistics data="3 4" measures="mean"></webwriter-statistics>`);
+		const link = connectEffect(stats, "data-from", experiment.signals.results);
+		await done(stats);
+		assert.isFalse(stats.checkValidity());
+		assert.notOk($(experiment, "#frequency"));
+		$$(experiment, ".run")[1].click();
+		await done(experiment);
+		const series = experiment.signals.results.signal.get() as number[];
+		assert.lengthOf(series, 10);
+		const hits = series.filter(n => n === 1).length;
+		typeText($(experiment, "#frequency"), `${hits}/10`);
+		typeText($(experiment, "#probability"), "50%");
+		assert.equal(experiment.checkAnswer(true), 1);
+		typeText($(stats, "#mean"), String(series.reduce((a, b) => a + b) / 10));
+		$(stats, ".check").click();
+		await done(stats);
+		assert.equal(stats.signals.score.signal.get(), 1);
+		experiment.reset();
+		await done(experiment);
+		assert.isEmpty(experiment.signals.results.signal.get());
+		assert.equal(stats.signals.score.signal.get(), 1);
+		$(stats, ".retry").click();
+		await done(stats);
+		assert.isFalse(stats.checkValidity());
+		link.disconnect();
+		await done(stats);
+		typeText($(stats, "#mean"), "3,5");
+		assert.equal(stats.checkAnswer(true), 1);
+	});
+
+	it("uses conditional probabilities, manual events, payoffs and live settings", async () => {
+		const el = await mountWidget(`<webwriter-random-experiment experiment="urn" weights="3 2" without-replacement
+			view="tree" missing="branch-1-2 branch-2-2" answers="probability expected" payoffs="8 -2"
+			comparison="manual" event="1-1" grading-method="pass-fail"></webwriter-random-experiment>`);
+		typeText($(el, "#branch-1-2"), "1/2");
+		typeText($(el, "#branch-2-2"), "1/4");
+		typeText($(el, "#probability"), "0,3");
+		typeText($(el, "#expected"), "0");
+		assert.equal(el.checkAnswer(false), 0);
+		typeText($(el, "#expected"), "1");
+		assert.equal(el.checkAnswer(true), 1);
+		el.removeAttribute("without-replacement");
+		await done(el);
+		assert.isFalse(el.checkValidity());
+		assert.equal($<HTMLInputElement>(el, "#probability").value, "");
+		el.setAttribute("weights", "3 0");
+		await done(el);
+		assert.isFalse(el.checkValidity());
+		assert.notOk($(el, ".run"));
+	});
+
+	it("uses the same experiment for chart blanks and object answers", async () => {
+		const el = await mountWidget(`<webwriter-random-experiment view="chart" missing="p-7" answers="expected count"></webwriter-random-experiment>`);
+		typeText($(el, "#p-7"), "1/6");
+		typeText($(el, "#expected"), "7");
+		typeText($(el, "#count"), "36");
+		assert.equal(el.checkAnswer(true), 1);
+		el.view = "objects";
+		await done(el);
+		assert.notOk($(el, "#p-7"));
+		assert.isFalse(el.checkValidity());
+	});
+
+	it("checks the exported table, supports editing cells and round-trips the settings", async () => {
+		const el = await mountWidget(statistics);
+		typeText($(el, "#count-2"), "4");
+		typeText($(el, "#rel-count-4"), "40%");
+		typeText($(el, "#mean"), "49/15");
+		typeText($(el, "#median"), "4");
+		assert.equal(el.checkAnswer(true), 1);
+		editMode(el);
+		await done(el);
+		const cells = $$(el, "td button");
+		cells[0].click();
+		await done(el);
+		assert.include(el.getAttribute("missing"), "count-1");
+		const saved = el.outerHTML;
+		assert.notInclude(saved, "49/15");
+		unmount();
+		const restored = await mountWidget(saved.replace('contenteditable=""', ""));
+		assert.ok($(restored, "#count-1"));
+		assert.equal($<HTMLInputElement>(restored, "#mean").value, "");
+	});
+
+	it("changes examples in place, preserving prompts and grouping only two choices under Stochastics", async () => {
+		const el = await mountWidget(dice);
+		editMode(el);
+		await done(el);
+		const group = $(el, 'optgroup[label="Stochastics"]');
+		assert.deepEqual(Array.from(group.children, option => option.getAttribute("value")), ["webwriter-random-experiment", "webwriter-statistics"]);
+		const prompt = el.querySelector("p");
+		const preset = $<HTMLSelectElement>(el, ".author select");
+		preset.selectedIndex = 2;
+		preset.dispatchEvent(new Event("change"));
+		await done(el);
+		assert.equal(el.getAttribute("experiment"), "coins");
+		assert.strictEqual(el.querySelector("p"), prompt);
+		assert.ok($(el, ".coins"));
+		assert.ok($(el, ".run"));
+		el.lang = "de";
+		await until(() => $(el, 'optgroup[label="Stochastik"]'), "German Stochastics");
+	});
+
+	it("accepts generated samples and adjustable charts, including a constant box plot", async () => {
+		const el = await mountWidget(`<webwriter-statistics source="generated" min="2" max="2" count="5" view="bars"
+			measures="modes" missing="count-2"></webwriter-statistics>`);
+		const range = $<HTMLInputElement>(el, 'input[type="range"]');
+		typeText(range, "5");
+		typeText($(el, "#modes"), "2");
+		assert.equal(el.checkAnswer(true), 1);
+		el.view = "box";
+		await done(el);
+		assert.notInclude($(el, ".boxplot").outerHTML, "NaN");
+		el.view = "dots";
+		await done(el);
+		assert.ok($(el, ".bars"));
+		el.view = "histogram";
+		await done(el);
+		assert.ok($(el, ".histogram"));
+	});
+
+	it("includes parts in a problem and excludes display figures from the quiz", async () => {
+		const host = mount(`<webwriter-math-problem><p slot="prompt">Q</p>
+			<webwriter-statistics view="list" measures="mean" data="1 3"></webwriter-statistics>
+		</webwriter-math-problem><webwriter-random-experiment mode="display"></webwriter-random-experiment>
+		<webwriter-quiz-results></webwriter-quiz-results>`);
+		const problem = host.querySelector<Any>("webwriter-math-problem");
+		const stats = host.querySelector<Any>("webwriter-statistics");
+		const results = host.querySelector<Any>("webwriter-quiz-results");
+		const figure = host.querySelector<Any>("webwriter-random-experiment");
+		for (const el of [problem, stats, results, figure]) await done(el);
+		assert.deepEqual(tasksOf(results), [problem]);
+		assert.notOk($(figure, "button"));
+		assert.notOk($(stats, ".quiz-header"));
+		typeText($(stats, "#mean"), "2");
+		assert.equal(problem.checkAnswer(true), 1);
 	});
 });
 

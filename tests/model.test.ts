@@ -13,6 +13,7 @@ import { evaluate, functionOf, loadMath, parseMath, toLatex } from "../src/model
 import { featuresOf, sample, strokeToGraph, compareFeatures } from "../src/model/graph";
 import { formatFraction, parseNumber, snap } from "../src/model/numbers";
 import { Random } from "../src/model/random";
+import { acceptsNumber, describe as summarize, distribution, histogram, outcomes, sampleOutcome } from "../src/model/stochastics";
 import { convert, parseUnit } from "../src/model/units";
 import vectors from "./solution-vectors.json";
 
@@ -354,6 +355,44 @@ describe("Graph labels", () => {
 			}
 		}
 		assert.deepEqual(placeGraphLabels(view, [{ fn: () => 100, label: "h" }]), [null], "a graph outside the plane has no label");
+	});
+});
+
+describe("Stochastics", () => {
+	it("weighs ordered paths with and without replacement", () => {
+		const space = outcomes([3, 2], 2, false, "occurrences", 0);
+		assert.deepEqual(space[0].branches, [.6, .5]);
+		assert.closeTo(space[0].probability, .3, 1e-12);
+		assert.closeTo(outcomes([3, 2], 2, true, "occurrences", 0)[0].probability, .36, 1e-12);
+		assert.closeTo(space.reduce((p, o) => p + o.probability, 0), 1, 1e-12);
+		assert.deepEqual(outcomes([1, 1], 2, false, "product", 0).map(o => o.value), [2, 2]);
+		assert.isEmpty(outcomes([1, 1], 3, false, "sum", 0));
+		assert.isEmpty(outcomes([0, 1], 1, true, "sum", 0));
+		assert.isEmpty(outcomes(Array(6).fill(1), 8, true, "sum", 0));
+	});
+
+	it("groups two dice by sum and samples reproducibly", () => {
+		const dice = outcomes(Array(6).fill(1), 2, true, "sum", 0);
+		assert.lengthOf(dice, 36);
+		assert.closeTo(new Map(distribution(dice)).get(7)!, 1/6, 1e-12);
+		const roll = (random: Random) => Array.from({ length: 10 }, () => sampleOutcome(dice, random).value);
+		assert.deepEqual(roll(new Random(5)), roll(new Random(5)));
+	});
+
+	it("uses interpolated quartiles, all modes and population variance", () => {
+		const values = [5, 1, 1, 5];
+		assert.deepEqual(summarize(values), { min: 1, q1: 1, median: 3, q3: 5, max: 5, mean: 3, modes: [1, 5], range: 4, variance: 4, deviation: 2 });
+		assert.equal(summarize([1, 2, 3, 4]).q1, 1.75);
+		assert.deepEqual(values, [5, 1, 1, 5]);
+		assert.deepEqual(histogram([0, 1, 2, 3, 4], 2).map(b => b.count), [2, 3]);
+		assert.equal(histogram([3, 3], 8)[0].count, 2);
+	});
+
+	it("accepts fractions and localized percentages within tolerance", () => {
+		assert.isTrue(acceptsNumber("1/6", 1/6, 0));
+		assert.isTrue(acceptsNumber("16,67 %", 1/6, .0005));
+		assert.isFalse(acceptsNumber("1/0", 0, 1));
+		assert.isFalse(acceptsNumber("", 0, 0));
 	});
 });
 

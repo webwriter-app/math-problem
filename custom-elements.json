@@ -5321,6 +5321,1579 @@
           }
         }
       ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/widgets/webwriter-random-experiment.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Draw from a finite sample space. Branches, event probability and simulated results use the same weights.",
+          "name": "WebwriterRandomExperiment",
+          "members": [
+            {
+              "kind": "field",
+              "name": "experiment",
+              "type": {
+                "text": "\"dice\" | \"coins\" | \"urn\" | \"spinner\" | \"cards\" | \"custom\""
+              },
+              "default": "\"dice\"",
+              "attribute": "experiment",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "view",
+              "type": {
+                "text": "\"objects\" | \"grid\" | \"tree\" | \"chart\""
+              },
+              "default": "\"objects\"",
+              "attribute": "view",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "draws",
+              "type": {
+                "text": "number"
+              },
+              "default": "2",
+              "attribute": "draws",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "faces",
+              "type": {
+                "text": "number"
+              },
+              "default": "6",
+              "attribute": "faces",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "weights",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Positive integer counts for pools or relative weights for coins and spinners.",
+              "attribute": "weights",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Semicolon-separated names, in face order.",
+              "attribute": "labels",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "withoutReplacement",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "without-replacement",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "statistic",
+              "type": {
+                "text": "Statistic"
+              },
+              "default": "\"sum\"",
+              "attribute": "statistic",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "face",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "Face to count, numbered from one.",
+              "attribute": "face",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "comparison",
+              "type": {
+                "text": "keyof typeof comparisons | \"manual\""
+              },
+              "default": "\"eq\"",
+              "attribute": "comparison",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "target",
+              "type": {
+                "text": "number"
+              },
+              "default": "7",
+              "attribute": "target",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "event",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Ordered outcomes in a manually chosen event, e.g. \"1-2 2-1\".",
+              "attribute": "event",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "answers",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"probability\"",
+              "description": "Space-separated tasks: mark, probability, frequency, count and expected.",
+              "attribute": "answers",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "simulation",
+              "type": {
+                "text": "\"off\" | \"single\" | \"batch\""
+              },
+              "default": "\"batch\"",
+              "attribute": "simulation",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "trials",
+              "type": {
+                "text": "number"
+              },
+              "default": "100",
+              "description": "Number of trials until the run stops.",
+              "attribute": "trials",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "payoffs",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Optional payoffs for event and complement, separated by a space.",
+              "attribute": "payoffs",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "options",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Whether learners have answered enough to check. The Task Results widget asks before it grades.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkAnswer",
+              "parameters": [
+                {
+                  "name": "detailedFeedback",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "StochasticTask",
+                "module": "src/components/stochastic-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reset",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Clears the answer, as Try again and the Task Results widget's reset do.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "mode",
+              "type": {
+                "text": "\"task\" | \"display\""
+              },
+              "default": "\"task\"",
+              "description": "A figure is excluded from quiz scoring.",
+              "attribute": "mode",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "StochasticTask",
+                "module": "src/components/stochastic-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "gradingMethod",
+              "type": {
+                "text": "string"
+              },
+              "description": "How the answer is graded. Each task declares its own methods; `self-assess` and `ungraded` exist in all.",
+              "default": "\"partial\"",
+              "attribute": "grading-method",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "tolerance",
+              "type": {
+                "text": "number"
+              },
+              "default": ".0005",
+              "description": "Absolute error allowed for rounded answers.",
+              "attribute": "tolerance",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "StochasticTask",
+                "module": "src/components/stochastic-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "seed",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "Seed for generated data. Experiments use a fresh seed for each run when zero.",
+              "attribute": "seed",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "StochasticTask",
+                "module": "src/components/stochastic-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "missing",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Space-separated keys of values to fill in.",
+              "attribute": "missing",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "StochasticTask",
+                "module": "src/components/stochastic-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The label of the task in its top row. Without it, the label is the task's position in its group (`#1`, `#2`, ...).",
+              "attribute": "label",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "points",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The maximum score for this task, a number above 0. Partial credit is a share of it.",
+              "attribute": "points",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hideScoring",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the points of this task in its header and result; learners still see whether the answer is correct.",
+              "attribute": "hide-scoring",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "rubric",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Self-check criteria for `grading-method=\"self-assess\"`, one per line. Learners tick the ones they met.",
+              "attribute": "rubric",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "problem",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "description": "The problem whose statement or steps contain this widget. An interactive figure there, such as a\ncoordinate plane to plot points in, is a part of the problem: the problem checks and scores it with its\nblanks, and it is not a task of its own.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isPart",
+              "description": "Whether this widget is graded as a part of a problem.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "partFilled",
+              "description": "Whether learners have answered the part enough to check it.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "gradePart",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "detailedFeedback",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "The share of the part that is right, 0 to 1, with the marks of detailed feedback.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "lockPart",
+              "parameters": [
+                {
+                  "name": "locked",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Locks or unlocks the part's answer, as its problem is submitted or tried again.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "defaultLabel",
+              "description": "The task's position when the author has left its label empty.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "maximumPoints",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "showRequiredWarning",
+              "parameters": [
+                {
+                  "name": "show",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "showScore",
+              "parameters": [
+                {
+                  "name": "score",
+                  "type": {
+                    "text": "number | undefined"
+                  }
+                },
+                {
+                  "name": "submitted",
+                  "default": "score !== undefined"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "resetFeedback",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "revealTask",
+              "description": "Shows the task to a learner who has to answer it: brings it into view and focuses it.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "switchType",
+              "parameters": [
+                {
+                  "name": "type",
+                  "type": {
+                    "text": "QuizType"
+                  }
+                }
+              ],
+              "description": "Turns this task into a task of another type, from this package or another one such as the tasks package, as\nthe type switcher of the tasks package does: the hint, prompt and feedback, the shared settings (`label`,\n`points`, `hide-scoring`, `rubric`, self-assessment) and `id`, `lang` and `dir` stay. One undo step.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "inheritedFrom": {
+                "name": "MathElement",
+                "module": "src/components/localization.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "experiment",
+              "type": {
+                "text": "\"dice\" | \"coins\" | \"urn\" | \"spinner\" | \"cards\" | \"custom\""
+              },
+              "default": "\"dice\"",
+              "fieldName": "experiment"
+            },
+            {
+              "name": "view",
+              "type": {
+                "text": "\"objects\" | \"grid\" | \"tree\" | \"chart\""
+              },
+              "default": "\"objects\"",
+              "fieldName": "view"
+            },
+            {
+              "name": "draws",
+              "type": {
+                "text": "number"
+              },
+              "default": "2",
+              "fieldName": "draws"
+            },
+            {
+              "name": "faces",
+              "type": {
+                "text": "number"
+              },
+              "default": "6",
+              "fieldName": "faces"
+            },
+            {
+              "name": "weights",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Positive integer counts for pools or relative weights for coins and spinners.",
+              "fieldName": "weights"
+            },
+            {
+              "name": "labels",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Semicolon-separated names, in face order.",
+              "fieldName": "labels"
+            },
+            {
+              "name": "without-replacement",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "withoutReplacement"
+            },
+            {
+              "name": "statistic",
+              "type": {
+                "text": "Statistic"
+              },
+              "default": "\"sum\"",
+              "fieldName": "statistic"
+            },
+            {
+              "name": "face",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "Face to count, numbered from one.",
+              "fieldName": "face"
+            },
+            {
+              "name": "comparison",
+              "type": {
+                "text": "keyof typeof comparisons | \"manual\""
+              },
+              "default": "\"eq\"",
+              "fieldName": "comparison"
+            },
+            {
+              "name": "target",
+              "type": {
+                "text": "number"
+              },
+              "default": "7",
+              "fieldName": "target"
+            },
+            {
+              "name": "event",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Ordered outcomes in a manually chosen event, e.g. \"1-2 2-1\".",
+              "fieldName": "event"
+            },
+            {
+              "name": "answers",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"probability\"",
+              "description": "Space-separated tasks: mark, probability, frequency, count and expected.",
+              "fieldName": "answers"
+            },
+            {
+              "name": "simulation",
+              "type": {
+                "text": "\"off\" | \"single\" | \"batch\""
+              },
+              "default": "\"batch\"",
+              "fieldName": "simulation"
+            },
+            {
+              "name": "trials",
+              "type": {
+                "text": "number"
+              },
+              "default": "100",
+              "description": "Number of trials until the run stops.",
+              "fieldName": "trials"
+            },
+            {
+              "name": "payoffs",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Optional payoffs for event and complement, separated by a space.",
+              "fieldName": "payoffs"
+            },
+            {
+              "name": "mode",
+              "type": {
+                "text": "\"task\" | \"display\""
+              },
+              "default": "\"task\"",
+              "description": "A figure is excluded from quiz scoring.",
+              "fieldName": "mode",
+              "inheritedFrom": {
+                "name": "StochasticTask",
+                "module": "src/components/stochastic-task.ts"
+              }
+            },
+            {
+              "name": "grading-method",
+              "type": {
+                "text": "\"partial\" | \"pass-fail\" | \"self-assess\" | \"ungraded\""
+              },
+              "default": "\"partial\"",
+              "fieldName": "gradingMethod",
+              "inheritedFrom": {
+                "name": "StochasticTask",
+                "module": "src/components/stochastic-task.ts"
+              }
+            },
+            {
+              "name": "tolerance",
+              "type": {
+                "text": "number"
+              },
+              "default": ".0005",
+              "description": "Absolute error allowed for rounded answers.",
+              "fieldName": "tolerance",
+              "inheritedFrom": {
+                "name": "StochasticTask",
+                "module": "src/components/stochastic-task.ts"
+              }
+            },
+            {
+              "name": "seed",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "Seed for generated data. Experiments use a fresh seed for each run when zero.",
+              "fieldName": "seed",
+              "inheritedFrom": {
+                "name": "StochasticTask",
+                "module": "src/components/stochastic-task.ts"
+              }
+            },
+            {
+              "name": "missing",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Space-separated keys of values to fill in.",
+              "fieldName": "missing",
+              "inheritedFrom": {
+                "name": "StochasticTask",
+                "module": "src/components/stochastic-task.ts"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The label of the task in its top row. Without it, the label is the task's position in its group (`#1`, `#2`, ...).",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "name": "points",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The maximum score for this task, a number above 0. Partial credit is a share of it.",
+              "fieldName": "points",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "name": "hide-scoring",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the points of this task in its header and result; learners still see whether the answer is correct.",
+              "fieldName": "hideScoring",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "name": "rubric",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Self-check criteria for `grading-method=\"self-assess\"`, one per line. Learners tick the ones they met.",
+              "fieldName": "rubric",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "StochasticTask",
+            "module": "/src/components/stochastic-task"
+          },
+          "signals": [
+            {
+              "name": "score",
+              "shape": "number",
+              "description": "Share of the points reached, 0 to 1; 0 until submitted and when ungraded."
+            },
+            {
+              "name": "complete",
+              "shape": "boolean",
+              "description": "Whether the task was submitted."
+            },
+            {
+              "name": "results",
+              "shape": "series",
+              "description": "Values recorded since the last reset."
+            }
+          ],
+          "tagName": "webwriter-random-experiment",
+          "customElement": true,
+          "events": [
+            {
+              "name": "optionschange",
+              "type": {
+                "text": "Event"
+              },
+              "inheritedFrom": {
+                "name": "MathElement",
+                "module": "src/components/localization.ts"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "WebwriterRandomExperiment",
+          "declaration": {
+            "name": "WebwriterRandomExperiment",
+            "module": "src/widgets/webwriter-random-experiment.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "webwriter-random-experiment",
+          "declaration": {
+            "name": "WebwriterRandomExperiment",
+            "module": "src/widgets/webwriter-random-experiment.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/widgets/webwriter-statistics.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Read a data set, complete a frequency table or chart and calculate selected descriptive measures.",
+          "name": "WebwriterStatistics",
+          "members": [
+            {
+              "kind": "field",
+              "name": "data",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"1 2 4 3 2 5 4 2 3 4 4 2 4 5 4\"",
+              "description": "Manual numbers separated by spaces or semicolons.",
+              "attribute": "data",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "source",
+              "type": {
+                "text": "\"manual\" | \"generated\""
+              },
+              "default": "\"manual\"",
+              "attribute": "source",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "count",
+              "type": {
+                "text": "number"
+              },
+              "default": "20",
+              "attribute": "count",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "attribute": "min",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "default": "6",
+              "attribute": "max",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "bins",
+              "type": {
+                "text": "number"
+              },
+              "default": "5",
+              "attribute": "bins",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "view",
+              "type": {
+                "text": "\"list\" | \"table\" | \"bars\" | \"histogram\" | \"dots\" | \"box\""
+              },
+              "default": "\"table\"",
+              "attribute": "view",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "measures",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"mean median\"",
+              "description": "Measures to calculate, separated by spaces.",
+              "attribute": "measures",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "showData",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Also show the observations above the diagram.",
+              "attribute": "show-data",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "dataFrom",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "attribute": "data-from"
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Whether learners have answered enough to check. The Task Results widget asks before it grades.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "mode",
+              "type": {
+                "text": "\"task\" | \"display\""
+              },
+              "default": "\"task\"",
+              "description": "A figure is excluded from quiz scoring.",
+              "attribute": "mode",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "StochasticTask",
+                "module": "src/components/stochastic-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "gradingMethod",
+              "type": {
+                "text": "string"
+              },
+              "description": "How the answer is graded. Each task declares its own methods; `self-assess` and `ungraded` exist in all.",
+              "default": "\"partial\"",
+              "attribute": "grading-method",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "tolerance",
+              "type": {
+                "text": "number"
+              },
+              "default": ".0005",
+              "description": "Absolute error allowed for rounded answers.",
+              "attribute": "tolerance",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "StochasticTask",
+                "module": "src/components/stochastic-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "seed",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "Seed for generated data. Experiments use a fresh seed for each run when zero.",
+              "attribute": "seed",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "StochasticTask",
+                "module": "src/components/stochastic-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "missing",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Space-separated keys of values to fill in.",
+              "attribute": "missing",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "StochasticTask",
+                "module": "src/components/stochastic-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "options",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reset",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Clears the answer, as Try again and the Task Results widget's reset do.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkAnswer",
+              "parameters": [
+                {
+                  "name": "detailedFeedback",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "StochasticTask",
+                "module": "src/components/stochastic-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The label of the task in its top row. Without it, the label is the task's position in its group (`#1`, `#2`, ...).",
+              "attribute": "label",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "points",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The maximum score for this task, a number above 0. Partial credit is a share of it.",
+              "attribute": "points",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hideScoring",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the points of this task in its header and result; learners still see whether the answer is correct.",
+              "attribute": "hide-scoring",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "rubric",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Self-check criteria for `grading-method=\"self-assess\"`, one per line. Learners tick the ones they met.",
+              "attribute": "rubric",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "problem",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "description": "The problem whose statement or steps contain this widget. An interactive figure there, such as a\ncoordinate plane to plot points in, is a part of the problem: the problem checks and scores it with its\nblanks, and it is not a task of its own.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isPart",
+              "description": "Whether this widget is graded as a part of a problem.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "partFilled",
+              "description": "Whether learners have answered the part enough to check it.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "gradePart",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "detailedFeedback",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "The share of the part that is right, 0 to 1, with the marks of detailed feedback.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "lockPart",
+              "parameters": [
+                {
+                  "name": "locked",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Locks or unlocks the part's answer, as its problem is submitted or tried again.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "defaultLabel",
+              "description": "The task's position when the author has left its label empty.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "maximumPoints",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "showRequiredWarning",
+              "parameters": [
+                {
+                  "name": "show",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "showScore",
+              "parameters": [
+                {
+                  "name": "score",
+                  "type": {
+                    "text": "number | undefined"
+                  }
+                },
+                {
+                  "name": "submitted",
+                  "default": "score !== undefined"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "resetFeedback",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "revealTask",
+              "description": "Shows the task to a learner who has to answer it: brings it into view and focuses it.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "switchType",
+              "parameters": [
+                {
+                  "name": "type",
+                  "type": {
+                    "text": "QuizType"
+                  }
+                }
+              ],
+              "description": "Turns this task into a task of another type, from this package or another one such as the tasks package, as\nthe type switcher of the tasks package does: the hint, prompt and feedback, the shared settings (`label`,\n`points`, `hide-scoring`, `rubric`, self-assessment) and `id`, `lang` and `dir` stay. One undo step.",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "localize",
+              "inheritedFrom": {
+                "name": "MathElement",
+                "module": "src/components/localization.ts"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "data",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"1 2 4 3 2 5 4 2 3 4 4 2 4 5 4\"",
+              "description": "Manual numbers separated by spaces or semicolons.",
+              "fieldName": "data"
+            },
+            {
+              "name": "source",
+              "type": {
+                "text": "\"manual\" | \"generated\""
+              },
+              "default": "\"manual\"",
+              "fieldName": "source"
+            },
+            {
+              "name": "count",
+              "type": {
+                "text": "number"
+              },
+              "default": "20",
+              "fieldName": "count"
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "fieldName": "min"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "default": "6",
+              "fieldName": "max"
+            },
+            {
+              "name": "bins",
+              "type": {
+                "text": "number"
+              },
+              "default": "5",
+              "fieldName": "bins"
+            },
+            {
+              "name": "view",
+              "type": {
+                "text": "\"list\" | \"table\" | \"bars\" | \"histogram\" | \"dots\" | \"box\""
+              },
+              "default": "\"table\"",
+              "fieldName": "view"
+            },
+            {
+              "name": "measures",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"mean median\"",
+              "description": "Measures to calculate, separated by spaces.",
+              "fieldName": "measures"
+            },
+            {
+              "name": "show-data",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Also show the observations above the diagram.",
+              "fieldName": "showData"
+            },
+            {
+              "name": "data-from",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null",
+              "fieldName": "dataFrom"
+            },
+            {
+              "name": "mode",
+              "type": {
+                "text": "\"task\" | \"display\""
+              },
+              "default": "\"task\"",
+              "description": "A figure is excluded from quiz scoring.",
+              "fieldName": "mode",
+              "inheritedFrom": {
+                "name": "StochasticTask",
+                "module": "src/components/stochastic-task.ts"
+              }
+            },
+            {
+              "name": "grading-method",
+              "type": {
+                "text": "\"partial\" | \"pass-fail\" | \"self-assess\" | \"ungraded\""
+              },
+              "default": "\"partial\"",
+              "fieldName": "gradingMethod",
+              "inheritedFrom": {
+                "name": "StochasticTask",
+                "module": "src/components/stochastic-task.ts"
+              }
+            },
+            {
+              "name": "tolerance",
+              "type": {
+                "text": "number"
+              },
+              "default": ".0005",
+              "description": "Absolute error allowed for rounded answers.",
+              "fieldName": "tolerance",
+              "inheritedFrom": {
+                "name": "StochasticTask",
+                "module": "src/components/stochastic-task.ts"
+              }
+            },
+            {
+              "name": "seed",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "Seed for generated data. Experiments use a fresh seed for each run when zero.",
+              "fieldName": "seed",
+              "inheritedFrom": {
+                "name": "StochasticTask",
+                "module": "src/components/stochastic-task.ts"
+              }
+            },
+            {
+              "name": "missing",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Space-separated keys of values to fill in.",
+              "fieldName": "missing",
+              "inheritedFrom": {
+                "name": "StochasticTask",
+                "module": "src/components/stochastic-task.ts"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "The label of the task in its top row. Without it, the label is the task's position in its group (`#1`, `#2`, ...).",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "name": "points",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "The maximum score for this task, a number above 0. Partial credit is a share of it.",
+              "fieldName": "points",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "name": "hide-scoring",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the points of this task in its header and result; learners still see whether the answer is correct.",
+              "fieldName": "hideScoring",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            },
+            {
+              "name": "rubric",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "description": "Self-check criteria for `grading-method=\"self-assess\"`, one per line. Learners tick the ones they met.",
+              "fieldName": "rubric",
+              "inheritedFrom": {
+                "name": "MathTask",
+                "module": "src/components/math-task.ts"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "StochasticTask",
+            "module": "/src/components/stochastic-task"
+          },
+          "effects": [
+            {
+              "attribute": "data-from",
+              "accepts": [
+                "series"
+              ],
+              "description": "Experiment results"
+            }
+          ],
+          "tagName": "webwriter-statistics",
+          "customElement": true,
+          "events": [
+            {
+              "name": "optionschange",
+              "type": {
+                "text": "Event"
+              },
+              "inheritedFrom": {
+                "name": "MathElement",
+                "module": "src/components/localization.ts"
+              }
+            }
+          ],
+          "signals": [
+            {
+              "name": "score",
+              "shape": "number",
+              "description": "Share of the points reached, 0 to 1; 0 until submitted and when ungraded."
+            },
+            {
+              "name": "complete",
+              "shape": "boolean",
+              "description": "Whether the task was submitted."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "WebwriterStatistics",
+          "declaration": {
+            "name": "WebwriterStatistics",
+            "module": "src/widgets/webwriter-statistics.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "webwriter-statistics",
+          "declaration": {
+            "name": "WebwriterStatistics",
+            "module": "src/widgets/webwriter-statistics.ts"
+          }
+        }
+      ]
     }
   ]
 }

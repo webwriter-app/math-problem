@@ -1,8 +1,8 @@
 <!-- webwriter:metadata:start -->
-# Maths tasks (`@webwriter/math-problem@0.3.0`)
-[License: MIT](LICENSE) · Version 0.3.0 · `npm install @webwriter/math-problem`
+# Maths tasks (`@webwriter/math-problem@0.4.0`)
+[License: MIT](LICENSE) · Version 0.4.0 · `npm install @webwriter/math-problem`
 
-Maths tasks for quizzes: formula answers checked for equivalence, coordinate planes and function graphs, geometry problems with editable figures, number lines, place-value charts, hundred charts, generated arithmetic practice and problems with blanks and worked solutions.
+Maths tasks for quizzes: formula answers checked for equivalence, coordinate planes and function graphs, geometry problems with editable figures, number lines, place-value charts, hundred charts, probability, statistics, generated arithmetic practice and problems with blanks and worked solutions.
 <!-- webwriter:metadata:end -->
 
 <!-- webwriter:manual:start -->
@@ -10,7 +10,7 @@ Maths tasks for worksheets, quizzes and self-tests. They work like the tasks of 
 
 ## Which widget to use
 
-The insertion menu and the maths task switcher group activities under Arithmetic, Algebra, Geometry and Analysis. For example, choose Algebra for generated linear equations and Analysis for graph sketching.
+The insertion menu and the maths task switcher group activities under Arithmetic, Algebra, Geometry, Analysis and Stochastics. For example, choose Algebra for generated linear equations and Analysis for graph sketching.
 
 - For missing side lengths, angles, areas and perimeters, use `<webwriter-geometry>`. Use `mode="display"` for a drawing without answer fields.
 - An expression, equation, inequality, number or list, checked for equivalence, optionally with a unit: `<webwriter-formula>`.
@@ -18,9 +18,42 @@ The insertion menu and the maths task switcher group activities under Arithmetic
 - Placing or reading numbers and drawing jumps on a number line: `<webwriter-number-line>`.
 - Showing a number with counters, bundling, and written addition or subtraction with carries: `<webwriter-place-value>`.
 - Marking numbers or filling in missing numbers on a hundred chart: `<webwriter-hundred-chart>`.
+- For visual probability tasks, use `<webwriter-random-experiment>`. For data, charts and descriptive measures, use `<webwriter-statistics>`.
 - A set of generated problems (+, −, ×, ÷, or linear equations) from a seed: `<webwriter-arithmetic>`.
 - A statement with several answer blanks, hints and a worked solution, as in a WeBWorK problem, or a faded worked example: `<webwriter-math-problem>` with `<webwriter-math-blank>` and `<webwriter-math-step>`. A blank takes a formula, a number, a choice, a text, an interval or a union of intervals, a point, a vector, a list of points or vectors, or a matrix.
 - A figure to work in as part of a problem, such as points to plot before answering: an interactive `<webwriter-geometry>`, `<webwriter-coordinate-plane>`, `<webwriter-number-line>`, `<webwriter-place-value>` or `<webwriter-hundred-chart>` in the statement or a step of a `<webwriter-math-problem>`. It is a part of the problem, not a task of its own: it has no top row or buttons, the problem checks it with its blanks (each blank and each part counts once; a part with the share of it that is right), and it locks when the problem is submitted. Its `points`, `label` and `grading-method` do not apply. A figure in `mode="display"` stays a figure.
+
+## Stochastics
+
+Choose **Random experiment** or **Statistics** in the insertion menu or task switcher. **Examples** sets up a particular exercise on the same card. The prompt, hints and feedback stay as written, so check the wording after changing an example. Use `mode="display"` for a figure. In a problem, an interactive experiment or statistics task counts as one part.
+
+### Random experiment
+
+Choose dice, coins, an urn, a spinner, cards or a custom set. Each trial starts with the full pool. Enter counts or weights as positive integers separated by spaces. For example, an urn with `weights="3 2"` and `labels="Red;Blue"` has three red balls and two blue balls. **Without replacement** removes a ball after each draw within the trial. Coins take two weights in heads, tails order. Face numbers start at 1. Sums and products use those numbers, and occurrences count the selected face.
+
+Under **Event and answers**, set a condition or choose **Select outcomes** and mark the event in the grid. When learners must identify a manually defined event, describe it in the prompt. The example below asks for the probability of two reds and two conditional probabilities.
+
+```html
+<webwriter-random-experiment experiment="urn" weights="3 2" draws="2" without-replacement
+  statistic="occurrences" face="1" target="2" view="tree" missing="branch-1-2 branch-2-2"
+  answers="probability" simulation="off">
+  <p slot="prompt">Complete the tree. How likely are two reds?</p>
+</webwriter-random-experiment>
+```
+
+- Combine `mark`, `probability`, `frequency`, `count` and `expected` in `answers`. The count is the number of possible ordered sequences of face numbers. The expected value uses the selected statistic, or the two optional payoffs for a hit and a miss. For example, `payoffs="8 -2"` describes a net gain of 8 on a hit and a loss of 2 otherwise.
+- Click branch probabilities or distribution values to create blanks. A branch key such as `branch-1-2` names the second draw after drawing face 1. A chart key such as `p-7` names the probability that the statistic equals 7. Only visible blanks count.
+- A frequency question requires all trials and checks the actual hit count divided by trials. With no answers or blanks, completing the simulation earns full credit. A nonzero seed repeats the same run on reset. Each experiment supports 1–8 draws, up to 32 distinct faces, 400 possible ordered sequences and 10,000 trials.
+
+### Statistics
+
+Enter numbers separated by spaces or semicolons, generate a sample of integers, or connect **Experiment results** to a random experiment. For example, set `id="rolls"` on the experiment and `data-from="#rolls[results]"` on Statistics. Each trial supplies one value of the selected statistic. A change to the sample clears unfinished answers. Submitted answers keep the sample until retry. The trial history stays in memory.
+
+Choose a list, frequency table, bar chart, histogram, dot plot or box plot. Click values to turn them into blanks and select additional questions under **Measures**. The keys `data-0`, `count-2`, `rel-count-2` and `bin-0` refer to the first observation, the count and relative frequency of 2, and the first histogram bin respectively. If the supplied information leaves more than one solution, give the missing context in the prompt.
+
+Quartiles interpolate between sorted observations at zero-based rank (n − 1)p. Variance and standard deviation use the population denominator n. For the mode, enter all values with the highest frequency in any order, separated by semicolons. Histogram bins include the left endpoint and only the last bin includes the right endpoint.
+
+Both tasks accept fractions, decimals with a point or comma, and percentages. The default absolute tolerance is 0.0005. Each field counts once. Marking outcomes counts as one field with wrong marks canceling correct marks. The author sees the calculated answers. The saved settings and data are visible in the HTML.
 
 ## Geometry
 
@@ -495,8 +528,111 @@ of 3 (`mode="mark"`), or fill in hidden numbers (`fill`). With `mode="display"` 
 
 **Editing config:** `isolating: true` · `uninsertable: true` · `split: line` · `content: widget? p? widget?` · `resize: inline` · `label: Hundred chart`
 
+## `WebwriterRandomExperiment` (`<webwriter-random-experiment>`)
+
+Draw from a finite sample space. Branches, event probability and simulated results use the same weights.
+
+| Name (Attribute Name) | Type | Description | Default |
+| :-- | :-- | :-- | :-- |
+| `experiment` | `"dice" \| "coins" \| "urn" \| "spinner" \| "cards" \| "custom"` | - | `"dice"` |
+| `view` | `"objects" \| "grid" \| "tree" \| "chart"` | - | `"objects"` |
+| `draws` | `number` | - | `2` |
+| `faces` | `number` | - | `6` |
+| `weights` | `string` | Positive integer counts for pools or relative weights for coins and spinners. | `""` |
+| `labels` | `string` | Semicolon-separated names, in face order. | `""` |
+| `withoutReplacement` (`without-replacement`) | `boolean` | - | `false` |
+| `statistic` | `Statistic` | - | `"sum"` |
+| `face` | `number` | Face to count, numbered from one. | `1` |
+| `comparison` | `keyof typeof comparisons \| "manual"` | - | `"eq"` |
+| `target` | `number` | - | `7` |
+| `event` | `string` | Ordered outcomes in a manually chosen event, e.g. "1-2 2-1". | `""` |
+| `answers` | `string` | Space-separated tasks: mark, probability, frequency, count and expected. | `"probability"` |
+| `simulation` | `"off" \| "single" \| "batch"` | - | `"batch"` |
+| `trials` | `number` | Number of trials until the run stops. | `100` |
+| `payoffs` | `string` | Optional payoffs for event and complement, separated by a space. | `""` |
+| `mode` | `"task" \| "display"` | A figure is excluded from quiz scoring. | `"task"` |
+| `gradingMethod` (`grading-method`) | `"partial" \| "pass-fail" \| "self-assess" \| "ungraded"` | How the answer is graded. Each task declares its own methods; `self-assess` and `ungraded` exist in all. | `"partial"` |
+| `tolerance` | `number` | Absolute error allowed for rounded answers. | `.0005` |
+| `seed` | `number` | Seed for generated data. Experiments use a fresh seed for each run when zero. | `0` |
+| `missing` | `string` | Space-separated keys of values to fill in. | `""` |
+
+**Shared attributes:** `label`, `points`, `hide-scoring`, `rubric` (see Shared attributes).
+
+**Signals:**
+- `score` (number): Share of the points reached, 0 to 1; 0 until submitted and when ungraded.
+- `complete` (boolean): Whether the task was submitted.
+- `results` (series): Values recorded since the last reset.
+
+**Properties:**
+- `problem`: The problem whose statement or steps contain this widget. An interactive figure there, such as a coordinate plane to plot points in, is a part of the problem: the problem checks and scores it with its blanks, and it is not a task of its own.
+- `isPart`: Whether this widget is graded as a part of a problem.
+- `partFilled`: Whether learners have answered the part enough to check it.
+- `defaultLabel`: The task's position when the author has left its label empty.
+
+**Events:** `optionschange`
+
+**Methods:**
+- `checkValidity()`: Whether learners have answered enough to check. The Task Results widget asks before it grades.
+- `reset()`: Clears the answer, as Try again and the Task Results widget's reset do.
+- `gradePart(detailedFeedback)`: The share of the part that is right, 0 to 1, with the marks of detailed feedback.
+- `lockPart(locked)`: Locks or unlocks the part's answer, as its problem is submitted or tried again.
+- `revealTask()`: Shows the task to a learner who has to answer it: brings it into view and focuses it.
+- `switchType(type)`: Turns this task into a task of another type, from this package or another one such as the tasks package, as the type switcher of the tasks package does: the hint, prompt and feedback, the shared settings (`label`, `points`, `hide-scoring`, `rubric`, self-assessment) and `id`, `lang` and `dir` stay. One undo step.
+
+**Other methods:** `checkAnswer(detailedFeedback)`, `showRequiredWarning(show)`, `showScore(score, submitted)`, `resetFeedback()`
+
+**Editing config:** `isolating: true` · `uninsertable: true` · `split: line` · `content: widget? p? widget?` · `resize: inline` · `label: Random experiment`
+
+## `WebwriterStatistics` (`<webwriter-statistics>`)
+
+Read a data set, complete a frequency table or chart and calculate selected descriptive measures.
+
+| Name (Attribute Name) | Type | Description | Default |
+| :-- | :-- | :-- | :-- |
+| `data` | `string` | Manual numbers separated by spaces or semicolons. | `"1 2 4 3 2 5 4 2 3 4 4 2 4 5 4"` |
+| `source` | `"manual" \| "generated"` | - | `"manual"` |
+| `count` | `number` | - | `20` |
+| `min` | `number` | - | `1` |
+| `max` | `number` | - | `6` |
+| `bins` | `number` | - | `5` |
+| `view` | `"list" \| "table" \| "bars" \| "histogram" \| "dots" \| "box"` | - | `"table"` |
+| `measures` | `string` | Measures to calculate, separated by spaces. | `"mean median"` |
+| `showData` (`show-data`) | `boolean` | Also show the observations above the diagram. | `false` |
+| `dataFrom` (`data-from`) | `string \| null` | - | `null` |
+| `mode` | `"task" \| "display"` | A figure is excluded from quiz scoring. | `"task"` |
+| `gradingMethod` (`grading-method`) | `"partial" \| "pass-fail" \| "self-assess" \| "ungraded"` | How the answer is graded. Each task declares its own methods; `self-assess` and `ungraded` exist in all. | `"partial"` |
+| `tolerance` | `number` | Absolute error allowed for rounded answers. | `.0005` |
+| `seed` | `number` | Seed for generated data. Experiments use a fresh seed for each run when zero. | `0` |
+| `missing` | `string` | Space-separated keys of values to fill in. | `""` |
+
+**Shared attributes:** `label`, `points`, `hide-scoring`, `rubric` (see Shared attributes).
+
+**Signals:**
+- `score` (number): Share of the points reached, 0 to 1; 0 until submitted and when ungraded.
+- `complete` (boolean): Whether the task was submitted.
+
+**Properties:**
+- `problem`: The problem whose statement or steps contain this widget. An interactive figure there, such as a coordinate plane to plot points in, is a part of the problem: the problem checks and scores it with its blanks, and it is not a task of its own.
+- `isPart`: Whether this widget is graded as a part of a problem.
+- `partFilled`: Whether learners have answered the part enough to check it.
+- `defaultLabel`: The task's position when the author has left its label empty.
+
+**Events:** `optionschange`
+
+**Methods:**
+- `checkValidity()`: Whether learners have answered enough to check. The Task Results widget asks before it grades.
+- `reset()`: Clears the answer, as Try again and the Task Results widget's reset do.
+- `gradePart(detailedFeedback)`: The share of the part that is right, 0 to 1, with the marks of detailed feedback.
+- `lockPart(locked)`: Locks or unlocks the part's answer, as its problem is submitted or tried again.
+- `revealTask()`: Shows the task to a learner who has to answer it: brings it into view and focuses it.
+- `switchType(type)`: Turns this task into a task of another type, from this package or another one such as the tasks package, as the type switcher of the tasks package does: the hint, prompt and feedback, the shared settings (`label`, `points`, `hide-scoring`, `rubric`, self-assessment) and `id`, `lang` and `dir` stay. One undo step.
+
+**Other methods:** `checkAnswer(detailedFeedback)`, `showRequiredWarning(show)`, `showScore(score, submitted)`, `resetFeedback()`
+
+**Editing config:** `isolating: true` · `uninsertable: true` · `split: line` · `content: widget? p? widget?` · `resize: inline` · `label: Statistics`
+
 ## Shared attributes
-Shared by `<webwriter-formula>`, `<webwriter-math-problem>`, `<webwriter-arithmetic>`, `<webwriter-geometry>`, `<webwriter-coordinate-plane>`, `<webwriter-number-line>`, `<webwriter-place-value>`, `<webwriter-hundred-chart>`:
+Shared by `<webwriter-formula>`, `<webwriter-math-problem>`, `<webwriter-arithmetic>`, `<webwriter-geometry>`, `<webwriter-coordinate-plane>`, `<webwriter-number-line>`, `<webwriter-place-value>`, `<webwriter-hundred-chart>`, `<webwriter-random-experiment>`, `<webwriter-statistics>`:
 
 | Name (Attribute Name) | Type | Description | Default |
 | :-- | :-- | :-- | :-- |
@@ -846,8 +982,30 @@ Markup from the package's snippets: the most complete example of each widget var
 
 </details>
 
+<details>
+<summary>Random experiment: <code>&lt;webwriter-random-experiment&gt;</code></summary>
+
+```html
+<webwriter-random-experiment experiment="dice" draws="2" view="grid" target="7" answers="mark probability" simulation="off">
+	<p slot="prompt">How likely is this event?</p>
+</webwriter-random-experiment>
+```
+
+</details>
+
+<details>
+<summary>Statistics: <code>&lt;webwriter-statistics&gt;</code></summary>
+
+```html
+<webwriter-statistics data="1 2 4 3 2 5 4 2 3 4 4 2 4 5 4" view="table" missing="count-2 rel-count-4" measures="mean median">
+	<p slot="prompt">Find the missing values.</p>
+</webwriter-statistics>
+```
+
+</details>
+
 ## Snippets
-Examples and templates that WebWriter inserts as they are: Arithmetic practice (`@webwriter/math-problem/snippets/arithmetic.html`), Number line (`@webwriter/math-problem/snippets/number-line.html`), Jumps on the number line (`@webwriter/math-problem/snippets/number-line-jumps.html`), Place-value chart (`@webwriter/math-problem/snippets/place-value.html`), Written addition (`@webwriter/math-problem/snippets/written-addition.html`), Hundred chart (`@webwriter/math-problem/snippets/hundred-chart.html`), Answer with unit (`@webwriter/math-problem/snippets/formula-unit.html`), Formula answer (`@webwriter/math-problem/snippets/formula.html`), Linear equations (`@webwriter/math-problem/snippets/linear-equations.html`), Problem with steps (`@webwriter/math-problem/snippets/math-problem.html`), Worked example to complete (`@webwriter/math-problem/snippets/worked-example.html`), Problem with intervals, points, vectors and a matrix (`@webwriter/math-problem/snippets/sets-and-vectors.html`), Area of a polygon (`@webwriter/math-problem/snippets/geometry-cloze.html`), Perimeter of a rectangle (`@webwriter/math-problem/snippets/perimeter.html`), Missing side lengths (`@webwriter/math-problem/snippets/polygon.html`), Right triangle (`@webwriter/math-problem/snippets/right-triangle.html`), Missing angle (`@webwriter/math-problem/snippets/angle.html`), Plot points (`@webwriter/math-problem/snippets/coordinate-plane.html`), Problem with a coordinate plane (`@webwriter/math-problem/snippets/problem-with-figure.html`), Sketch a graph (`@webwriter/math-problem/snippets/function-sketch.html`), Function graphs (figure) (`@webwriter/math-problem/snippets/function-figure.html`).
+Examples and templates that WebWriter inserts as they are: Arithmetic practice (`@webwriter/math-problem/snippets/arithmetic.html`), Number line (`@webwriter/math-problem/snippets/number-line.html`), Jumps on the number line (`@webwriter/math-problem/snippets/number-line-jumps.html`), Place-value chart (`@webwriter/math-problem/snippets/place-value.html`), Written addition (`@webwriter/math-problem/snippets/written-addition.html`), Hundred chart (`@webwriter/math-problem/snippets/hundred-chart.html`), Answer with unit (`@webwriter/math-problem/snippets/formula-unit.html`), Formula answer (`@webwriter/math-problem/snippets/formula.html`), Linear equations (`@webwriter/math-problem/snippets/linear-equations.html`), Problem with steps (`@webwriter/math-problem/snippets/math-problem.html`), Worked example to complete (`@webwriter/math-problem/snippets/worked-example.html`), Problem with intervals, points, vectors and a matrix (`@webwriter/math-problem/snippets/sets-and-vectors.html`), Area of a polygon (`@webwriter/math-problem/snippets/geometry-cloze.html`), Perimeter of a rectangle (`@webwriter/math-problem/snippets/perimeter.html`), Missing side lengths (`@webwriter/math-problem/snippets/polygon.html`), Right triangle (`@webwriter/math-problem/snippets/right-triangle.html`), Missing angle (`@webwriter/math-problem/snippets/angle.html`), Plot points (`@webwriter/math-problem/snippets/coordinate-plane.html`), Problem with a coordinate plane (`@webwriter/math-problem/snippets/problem-with-figure.html`), Sketch a graph (`@webwriter/math-problem/snippets/function-sketch.html`), Function graphs (figure) (`@webwriter/math-problem/snippets/function-figure.html`), Random experiment (`@webwriter/math-problem/snippets/random-experiment.html`), Statistics (`@webwriter/math-problem/snippets/statistics.html`).
 
 *Attributes configure a widget in HTML; properties, methods and events are its JavaScript API. Signals are values a widget publishes; a widget with an id publishes them as `#id[signal]`, which another widget's effect attribute reads. Editing config describes how [WebWriter](https://webwriter.app) treats the widget.*
 <!-- webwriter:reference:end -->

@@ -1182,6 +1182,426 @@
   <source>Round to one decimal place if needed.</source>
         <target>Runde bei Bedarf auf eine Nachkommastelle.</target>
 </trans-unit>
+<trans-unit id="s2acacb3321edd829">
+  <source>Stochastics</source>
+        <target>Stochastik</target>
+</trans-unit>
+<trans-unit id="s03ee3cfb0919c62c">
+  <source>Task</source>
+        <target>Aufgabe</target>
+</trans-unit>
+<trans-unit id="s0ac2f44b55475b68">
+  <source>Tolerance</source>
+        <target>Toleranz</target>
+</trans-unit>
+<trans-unit id="s5788d224d55d340c">
+  <source>Seed</source>
+        <target>Startwert</target>
+</trans-unit>
+<trans-unit id="s77cbde2d52415d89">
+  <source>Random experiment</source>
+        <target>Zufallsexperiment</target>
+</trans-unit>
+<trans-unit id="s478248ace1f398b0">
+  <source>Heads</source>
+        <target>Kopf</target>
+</trans-unit>
+<trans-unit id="s954eef905acb2f50">
+  <source>Tails</source>
+        <target>Zahl</target>
+</trans-unit>
+<trans-unit id="s9ff1de19feac1b7c">
+  <source>Red</source>
+        <target>Rot</target>
+</trans-unit>
+<trans-unit id="secf3d3a7c1693e2d">
+  <source>Blue</source>
+        <target>Blau</target>
+</trans-unit>
+<trans-unit id="scf00d78fd5953f1c">
+  <source>Green</source>
+        <target>Grün</target>
+</trans-unit>
+<trans-unit id="sd463d3d8b6bdf30e">
+  <source>Finish the trials first.</source>
+        <target>Führe zuerst alle Versuche durch.</target>
+</trans-unit>
+<trans-unit id="safb88794326cd67a">
+  <source>Complete all answers first.</source>
+        <target>Fülle zuerst alle Antworten aus.</target>
+</trans-unit>
+<trans-unit id="sf49bba7358d0e156">
+  <source>Dice</source>
+        <target>Würfel</target>
+</trans-unit>
+<trans-unit id="s50972cf4a4489a2d">
+  <source>Coins</source>
+        <target>Münzen</target>
+</trans-unit>
+<trans-unit id="s6257a919db81c778">
+  <source>Urn</source>
+        <target>Urne</target>
+</trans-unit>
+<trans-unit id="s613dab7ce1488de6">
+  <source>Spinner</source>
+        <target>Glücksrad</target>
+</trans-unit>
+<trans-unit id="s6f5d93a17b8bdc24">
+  <source>Cards</source>
+        <target>Karten</target>
+</trans-unit>
+<trans-unit id="sf0cab2483f66aa2e">
+  <source>Custom</source>
+        <target>Benutzerdefiniert</target>
+</trans-unit>
+<trans-unit id="s987abe19fac8d108">
+  <source>Sum</source>
+        <target>Summe</target>
+</trans-unit>
+<trans-unit id="sde1f02481331134c">
+  <source>Product</source>
+        <target>Produkt</target>
+</trans-unit>
+<trans-unit id="s0325f9f9bb01c9d1">
+  <source>Occurrences</source>
+        <target>Anzahl der Treffer</target>
+</trans-unit>
+<trans-unit id="s3e239dc73b4a5735">
+  <source>Mark outcomes</source>
+        <target>Ergebnisse markieren</target>
+</trans-unit>
+<trans-unit id="s8d0651e85723737c">
+  <source>Probability</source>
+        <target>Wahrscheinlichkeit</target>
+</trans-unit>
+<trans-unit id="s55e88077da36971f">
+  <source>Relative frequency</source>
+        <target>Relative Häufigkeit</target>
+</trans-unit>
+<trans-unit id="sa0e11064a58a0349">
+  <source>Number of ordered outcomes</source>
+        <target>Anzahl geordneter Ergebnisse</target>
+</trans-unit>
+<trans-unit id="s7591e1fdd8fe5758">
+  <source>Expected value</source>
+        <target>Erwartungswert</target>
+</trans-unit>
+<trans-unit id="sa2ddb53b55f7432b">
+  <source>Objects</source>
+        <target>Objekte</target>
+</trans-unit>
+<trans-unit id="s360c3d5ad178ecf5">
+  <source>Outcome grid</source>
+        <target>Ergebnistabelle</target>
+</trans-unit>
+<trans-unit id="s32ebda97e54fb6e4">
+  <source>Probability tree</source>
+        <target>Baumdiagramm</target>
+</trans-unit>
+<trans-unit id="s958f7a78e6d4476b">
+  <source>Distribution</source>
+        <target>Verteilung</target>
+</trans-unit>
+<trans-unit id="s76783561209eaef2">
+  <source>Experiment</source>
+        <target>Experiment</target>
+</trans-unit>
+<trans-unit id="s5a7033c6f6e36a93">
+  <source>Draws per trial</source>
+        <target>Ziehungen pro Versuch</target>
+</trans-unit>
+<trans-unit id="saf99ff27d44cf6dd">
+  <source>Faces</source>
+        <target>Seiten</target>
+</trans-unit>
+<trans-unit id="s4edb3f9b7f356410">
+  <source>Representation</source>
+        <target>Darstellung</target>
+</trans-unit>
+<trans-unit id="s3d48712087c8e24b">
+  <source>Counts or weights</source>
+        <target>Anzahlen oder Gewichte</target>
+</trans-unit>
+<trans-unit id="s379e19cae068acd0">
+  <source>Labels separated by semicolons</source>
+        <target>Beschriftungen mit Semikolon trennen</target>
+</trans-unit>
+<trans-unit id="s3be941c98d76569b">
+  <source>Without replacement</source>
+        <target>Ohne Zurücklegen</target>
+</trans-unit>
+<trans-unit id="s41f7dca46d3f1b4a">
+  <source>Value</source>
+        <target>Wert</target>
+</trans-unit>
+<trans-unit id="seea0f53b4dbb2fb3">
+  <source>Outcome</source>
+        <target>Ergebnis</target>
+</trans-unit>
+<trans-unit id="sd0ea7366ebc403ff">
+  <source>Event</source>
+        <target>Ereignis</target>
+</trans-unit>
+<trans-unit id="s5cff307231dd242a">
+  <source>Select outcomes</source>
+        <target>Ergebnisse auswählen</target>
+</trans-unit>
+<trans-unit id="sff5bb7742c2896c8">
+  <source>Target</source>
+        <target>Zielwert</target>
+</trans-unit>
+<trans-unit id="s7ea0edecd0c8b84e">
+  <source>Optional payoffs for a hit and a miss</source>
+        <target>Optionale Auszahlungen bei Treffer und Niete</target>
+</trans-unit>
+<trans-unit id="s7ede1c55e35ce9d6">
+  <source>Simulation</source>
+        <target>Simulation</target>
+</trans-unit>
+<trans-unit id="s302cbb19bf9a174a">
+  <source>Off</source>
+        <target>Aus</target>
+</trans-unit>
+<trans-unit id="sd2705ec6466daddc">
+  <source>One trial at a time</source>
+        <target>Einzelversuche</target>
+</trans-unit>
+<trans-unit id="s3aef8664ade8cdfe">
+  <source>Multiple trials</source>
+        <target>Mehrere Versuche</target>
+</trans-unit>
+<trans-unit id="s6d2defb7308bd5a0">
+  <source>Trials</source>
+        <target>Versuche</target>
+</trans-unit>
+<trans-unit id="sffd2811b3fbd50bb">
+  <source>Click probabilities to turn them into blanks.</source>
+        <target>Klicke auf Wahrscheinlichkeiten, um sie zu Lücken zu machen.</target>
+</trans-unit>
+<trans-unit id="s2c901b26fe7990c0">
+  <source>Completing all trials earns full credit.</source>
+        <target>Für die volle Punktzahl müssen alle Versuche durchgeführt werden.</target>
+</trans-unit>
+<trans-unit id="sd4fb8dfffa8d9650">
+  <source>Choose at least one answer.</source>
+        <target>Wähle mindestens eine Antwort aus.</target>
+</trans-unit>
+<trans-unit id="s4c7cd70b12d2f7cd">
+  <source>With replacement</source>
+        <target>Mit Zurücklegen</target>
+</trans-unit>
+<trans-unit id="s0865041182da6566">
+  <source>No matching outcomes</source>
+        <target>Keine passenden Ergebnisse</target>
+</trans-unit>
+<trans-unit id="s255857544a9d5ec0">
+  <source>Reset</source>
+        <target>Zurücksetzen</target>
+</trans-unit>
+<trans-unit id="s9dbbfcd89c7d649b">
+  <source>Hits</source>
+        <target>Treffer</target>
+</trans-unit>
+<trans-unit id="s33701f9088142c92">
+  <source>Last result</source>
+        <target>Letztes Ergebnis</target>
+</trans-unit>
+<trans-unit id="s6442d8fd83825ab4">
+  <source>Selected event</source>
+        <target>Ausgewähltes Ereignis</target>
+</trans-unit>
+<trans-unit id="s2293b71fd35fee2a">
+  <source>Statistics</source>
+        <target>Statistik</target>
+</trans-unit>
+<trans-unit id="s6d8207aee4786374">
+  <source>Mean</source>
+        <target>Mittelwert</target>
+</trans-unit>
+<trans-unit id="sac94bb71f7737997">
+  <source>Median</source>
+        <target>Median</target>
+</trans-unit>
+<trans-unit id="s37cbecaec58e2192">
+  <source>Mode</source>
+        <target>Modalwert</target>
+</trans-unit>
+<trans-unit id="s122e9f7824a2af12">
+  <source>Range</source>
+        <target>Spannweite</target>
+</trans-unit>
+<trans-unit id="seb4eae68d45315b7">
+  <source>Minimum</source>
+        <target>Minimum</target>
+</trans-unit>
+<trans-unit id="sdc5ef0fddff2d0af">
+  <source>Lower quartile</source>
+        <target>Unteres Quartil</target>
+</trans-unit>
+<trans-unit id="s5dfcd0b0f3b8b090">
+  <source>Upper quartile</source>
+        <target>Oberes Quartil</target>
+</trans-unit>
+<trans-unit id="s00decbd8fed4f501">
+  <source>Maximum</source>
+        <target>Maximum</target>
+</trans-unit>
+<trans-unit id="s83647ba31fe0701e">
+  <source>Variance</source>
+        <target>Varianz</target>
+</trans-unit>
+<trans-unit id="s3dcf7b255596a2c3">
+  <source>Standard deviation</source>
+        <target>Standardabweichung</target>
+</trans-unit>
+<trans-unit id="s0b6d50c3ed062ee7">
+  <source>Data list</source>
+        <target>Datenliste</target>
+</trans-unit>
+<trans-unit id="s23873a8b71f59d75">
+  <source>Frequency table</source>
+        <target>Häufigkeitstabelle</target>
+</trans-unit>
+<trans-unit id="sc6198b7bbf3a0dc2">
+  <source>Bar chart</source>
+        <target>Balkendiagramm</target>
+</trans-unit>
+<trans-unit id="sfab36ec533c56c61">
+  <source>Histogram</source>
+        <target>Histogramm</target>
+</trans-unit>
+<trans-unit id="s5152e2851d53b70f">
+  <source>Dot plot</source>
+        <target>Punktdiagramm</target>
+</trans-unit>
+<trans-unit id="s45d9ec3f9e6377a1">
+  <source>Box plot</source>
+        <target>Boxplot</target>
+</trans-unit>
+<trans-unit id="s83f5dbb506b4c204">
+  <source>Experiment results</source>
+        <target>Versuchsergebnisse</target>
+</trans-unit>
+<trans-unit id="s9bf8fb056f1d52da">
+  <source>Data source</source>
+        <target>Datenquelle</target>
+</trans-unit>
+<trans-unit id="s956c5a9fb7ee0b23">
+  <source>Manual</source>
+        <target>Manuell</target>
+</trans-unit>
+<trans-unit id="sdc33536f9a1569c2">
+  <source>Generated</source>
+        <target>Erzeugt</target>
+</trans-unit>
+<trans-unit id="s095140a7d22730b7">
+  <source>Bins</source>
+        <target>Klassen</target>
+</trans-unit>
+<trans-unit id="sf18da17cc11e571f">
+  <source>Show observations</source>
+        <target>Beobachtungen anzeigen</target>
+</trans-unit>
+<trans-unit id="s4bcc11d541b9e9f9">
+  <source>Observations separated by spaces</source>
+        <target>Beobachtungen mit Leerzeichen trennen</target>
+</trans-unit>
+<trans-unit id="s9be7445318dbaf7c">
+  <source>Sample size</source>
+        <target>Stichprobenumfang</target>
+</trans-unit>
+<trans-unit id="s8767daa5efe7336b">
+  <source>New data</source>
+        <target>Neue Daten</target>
+</trans-unit>
+<trans-unit id="s73aef19406a22c6f">
+  <source>Select measures or click values to make them blanks.</source>
+        <target>Wähle Kennwerte aus oder klicke auf Werte, um sie zu Lücken zu machen.</target>
+</trans-unit>
+<trans-unit id="s4bfaefac9bc26241">
+  <source>Frequency</source>
+        <target>Häufigkeit</target>
+</trans-unit>
+<trans-unit id="s46fb48dce2bb94ee">
+  <source>Run the linked experiment to collect data.</source>
+        <target>Führe das verknüpfte Experiment durch, um Daten zu sammeln.</target>
+</trans-unit>
+<trans-unit id="seacfdd3ccbf1273f">
+  <source>Enter a valid set of numbers.</source>
+        <target>Gib eine gültige Zahlenliste ein.</target>
+</trans-unit>
+<trans-unit id="sfc13bd6377c5f5fb">
+  <source>List all most frequent values separated by semicolons.</source>
+        <target>Trenne alle am häufigsten vorkommenden Werte mit Semikolons.</target>
+</trans-unit>
+<trans-unit id="sc27e0098602d39d6">
+  <source>Examples</source>
+        <target>Beispiele</target>
+</trans-unit>
+<trans-unit id="sc6b78c3211d42df8">
+  <source>Two dice</source>
+        <target>Zwei Würfel</target>
+</trans-unit>
+<trans-unit id="s9221bd56b3017c0b">
+  <source>Coin toss</source>
+        <target>Münzwurf</target>
+</trans-unit>
+<trans-unit id="sc6597886899c0e97">
+  <source>Draw without replacement</source>
+        <target>Ziehen ohne Zurücklegen</target>
+</trans-unit>
+<trans-unit id="s0c57e93531df99d4">
+  <source>Distribution of sums</source>
+        <target>Verteilung der Summen</target>
+</trans-unit>
+<trans-unit id="sca7ff42bef53d77e">
+  <source>Roll</source>
+        <target>Würfeln</target>
+</trans-unit>
+<trans-unit id="s5a9adefb3a35ab72">
+  <source>Toss</source>
+        <target>Werfen</target>
+</trans-unit>
+<trans-unit id="sb626a1250ac3d619">
+  <source>Spin</source>
+        <target>Drehen</target>
+</trans-unit>
+<trans-unit id="s7276968c0b7904d1">
+  <source>Complete a table</source>
+        <target>Tabelle ergänzen</target>
+</trans-unit>
+<trans-unit id="s298ff0a6839e3391">
+  <source>Build a bar chart</source>
+        <target>Balkendiagramm erstellen</target>
+</trans-unit>
+<trans-unit id="s54f7bef99234d84f">
+  <source>Complete a box plot</source>
+        <target>Boxplot ergänzen</target>
+</trans-unit>
+<trans-unit id="sd39013da25aee330">
+  <source>Seed (0 for a fresh run)</source>
+        <target>Startwert (0 für einen neuen Durchlauf)</target>
+</trans-unit>
+<trans-unit id="se5374e6f28ad7aad">
+  <source>Event and answers</source>
+        <target>Ereignis und Antworten</target>
+</trans-unit>
+<trans-unit id="s0d4dd6bfb425e994">
+  <source>Check the weights, draws and payoffs. Use up to 400 ordered outcomes.</source>
+        <target>Prüfe die Gewichte, die Anzahl der Ziehungen und die Auszahlungen. Maximal 400 geordnete Ergebnisse sind möglich.</target>
+</trans-unit>
+<trans-unit id="se31768b0ccee2bc7">
+  <source>Payoffs (hit, miss)</source>
+        <target>Auszahlungen (Treffer, Niete)</target>
+</trans-unit>
+<trans-unit id="sd92afac457eeba1b">
+  <source>Mark all matching outcomes.</source>
+        <target>Markiere alle passenden Ergebnisse.</target>
+</trans-unit>
+<trans-unit id="se3a1aa0525f22ee4">
+  <source>Measures</source>
+        <target>Kennwerte</target>
+</trans-unit>
 </body>
 </file>
 </xliff>

@@ -1,8 +1,8 @@
 {
   "name": "@webwriter/math-problem",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "type": "module",
-  "description": "Maths tasks for quizzes: formula answers, graphs, geometry, number lines, place-value charts, generated arithmetic and multi-part problems with worked solutions.",
+  "description": "Maths tasks for quizzes: formula answers, graphs, geometry, number lines, place-value charts, probability, statistics, generated arithmetic and multi-part problems with worked solutions.",
   "keywords": [
     "webwriter-widget",
     "widget-practical",
@@ -33,6 +33,8 @@
     "geometry",
     "graph",
     "number-line",
+    "probability",
+    "statistics",
     "webwork",
     "widget-lang-en",
     "widget-lang-en-US",
@@ -97,6 +99,16 @@
       "default": "./dist/widgets/webwriter-hundred-chart.*"
     },
     "./widgets/webwriter-hundred-chart.icon.svg": "./src/icons/hundred-chart.svg",
+    "./widgets/webwriter-random-experiment.*": {
+      "source": "./src/widgets/webwriter-random-experiment.ts",
+      "default": "./dist/widgets/webwriter-random-experiment.*"
+    },
+    "./widgets/webwriter-random-experiment.icon.svg": "./src/icons/random-experiment.svg",
+    "./widgets/webwriter-statistics.*": {
+      "source": "./src/widgets/webwriter-statistics.ts",
+      "default": "./dist/widgets/webwriter-statistics.*"
+    },
+    "./widgets/webwriter-statistics.icon.svg": "./src/icons/statistics.svg",
     "./snippets/arithmetic.html": "./snippets/arithmetic.html",
     "./snippets/number-line.html": "./snippets/number-line.html",
     "./snippets/number-line-jumps.html": "./snippets/number-line-jumps.html",
@@ -118,6 +130,8 @@
     "./snippets/problem-with-figure.html": "./snippets/problem-with-figure.html",
     "./snippets/function-sketch.html": "./snippets/function-sketch.html",
     "./snippets/function-figure.html": "./snippets/function-figure.html",
+    "./snippets/random-experiment.html": "./snippets/random-experiment.html",
+    "./snippets/statistics.html": "./snippets/statistics.html",
     "./tests/model.*": {
       "source": "./tests/model.test.ts",
       "default": "./dist/tests/model.*"
