@@ -6,9 +6,9 @@
       "de": "Mathe-Aufgaben"
     },
     "description": {
-      "_": "Maths tasks for quizzes: formula answers checked for equivalence, coordinate planes and function graphs, geometry problems with editable figures, number lines, place-value charts, hundred charts, generated arithmetic practice and problems with blanks and worked solutions.",
-      "en": "Maths tasks for quizzes: formula answers checked for equivalence, coordinate planes and function graphs, geometry problems with editable figures, number lines, place-value charts, hundred charts, generated arithmetic practice and problems with blanks and worked solutions.",
-      "de": "Mathe-Aufgaben für Quizze: Formelantworten mit Äquivalenzprüfung, Koordinatensysteme und Funktionsgraphen, Geometrie-Aufgaben mit bearbeitbaren Figuren, Zahlenstrahle, Stellenwerttafeln, Hundertertafeln, erzeugte Rechenübungen und Aufgaben mit Lücken und Musterlösungen."
+      "_": "Maths tasks for quizzes: formula answers checked for equivalence, coordinate planes and function graphs, geometry problems with editable figures, number lines, place-value charts, hundred charts, probability, statistics, generated arithmetic practice and problems with blanks and worked solutions.",
+      "en": "Maths tasks for quizzes: formula answers checked for equivalence, coordinate planes and function graphs, geometry problems with editable figures, number lines, place-value charts, hundred charts, probability, statistics, generated arithmetic practice and problems with blanks and worked solutions.",
+      "de": "Mathe-Aufgaben für Quizze: Formelantworten mit Äquivalenzprüfung, Koordinatensysteme und Funktionsgraphen, Geometrie-Aufgaben mit bearbeitbaren Figuren, Zahlenstrahle, Stellenwerttafeln, Hundertertafeln, Stochastik, erzeugte Rechenübungen und Aufgaben mit Lücken und Musterlösungen."
     }
   },
   "./widgets/webwriter-formula": {
@@ -465,6 +465,60 @@
       "_": "Function graphs (figure)",
       "en": "Function graphs (figure)",
       "de": "Funktionsgraphen (Abbildung)"
+    }
+  },
+  "./widgets/webwriter-random-experiment": {
+    "isolating": true,
+    "uninsertable": true,
+    "split": "line",
+    "content": "widget? p? widget?",
+    "resize": "inline",
+    "label": {
+      "_": "Random experiment",
+      "en": "Random experiment",
+      "de": "Zufallsexperiment"
+    }
+  },
+  "./snippets/random-experiment": {
+    "category": {
+      "_": "Stochastics",
+      "en": "Stochastics",
+      "de": "Stochastik"
+    },
+    "dependencies": [
+      "@webwriter/tasks"
+    ],
+    "label": {
+      "_": "Random experiment",
+      "en": "Random experiment",
+      "de": "Zufallsexperiment"
+    }
+  },
+  "./widgets/webwriter-statistics": {
+    "isolating": true,
+    "uninsertable": true,
+    "split": "line",
+    "content": "widget? p? widget?",
+    "resize": "inline",
+    "label": {
+      "_": "Statistics",
+      "en": "Statistics",
+      "de": "Statistik"
+    }
+  },
+  "./snippets/statistics": {
+    "category": {
+      "_": "Stochastics",
+      "en": "Stochastics",
+      "de": "Stochastik"
+    },
+    "dependencies": [
+      "@webwriter/tasks"
+    ],
+    "label": {
+      "_": "Statistics",
+      "en": "Statistics",
+      "de": "Statistik"
     }
   }
 }
