@@ -278,13 +278,13 @@ export const planeStyles = `
 
 	.plane .axes line,
 	.plane .axes path {
-		stroke: var(--sl-color-neutral-700, #3f3f46);
-		fill: var(--sl-color-neutral-700, #3f3f46);
+		stroke: var(--sl-color-neutral-700, CanvasText);
+		fill: var(--sl-color-neutral-700, CanvasText);
 		stroke-width: 1.25;
 	}
 
 	.plane text {
-		fill: var(--sl-color-neutral-700, #3f3f46);
+		fill: var(--sl-color-neutral-700, CanvasText);
 		font-size: 11px;
 		stroke: none;
 	}
@@ -324,7 +324,7 @@ export const planeStyles = `
 	}
 
 	.plane .point circle {
-		stroke: var(--sl-color-neutral-0, #fff);
+		stroke: var(--math-surface);
 		stroke-width: 1.5;
 	}
 
@@ -342,11 +342,11 @@ export const planeStyles = `
 	}
 
 	.plane.correct {
-		--answer-color: var(--sl-color-success-700, #15803d);
+		--answer-color: var(--math-success);
 	}
 
 	.plane.wrong {
-		--answer-color: var(--sl-color-danger-700, #b91c1c);
+		--answer-color: var(--math-danger);
 	}
 `;
 

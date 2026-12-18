@@ -18,7 +18,6 @@ declare global {
 	}
 }
 
-type Msg = { msg: WebwriterMathProblem["msg"] };
 type StepsMode = "stepwise" | "after-submit" | "open";
 
 registerQuizType({
@@ -66,28 +65,27 @@ export class WebwriterMathProblem extends MathTask {
 		}
 	`];
 
-	static options = {
-		...MathTask.options,
-		gradingMethod: {
-			type: "select" as const,
-			label: (widget: Msg) => widget.msg("Grading Method"),
-			options: [partialOption, passFailOption, selfAssessmentOption, ungradedOption],
-		},
-		steps: {
-			type: "select" as const,
-			label: (widget: Msg) => widget.msg("Steps"),
-			options: [
-				{ value: "stepwise", label: (widget: Msg) => widget.msg("One at a time") },
-				{ value: "after-submit", label: (widget: Msg) => widget.msg("Solution after submitting") },
-				{ value: "open", label: (widget: Msg) => widget.msg("All open (worked example)") },
-			],
-		},
-	};
-
-	static actions = {
-		addStep: { label: (widget: Msg) => widget.msg("Add step") },
-		addBlank: { label: (widget: Msg) => widget.msg("Add blank") },
-	};
+	get options() {
+		return this.visibleOptions({
+			...super.options,
+			gradingMethod: {
+				type: "select",
+				label: this.msg("Grading Method"),
+				options: [partialOption(this.msg), passFailOption(this.msg), selfAssessmentOption(this.msg), ungradedOption(this.msg)],
+			},
+			steps: {
+				type: "select",
+				label: this.msg("Steps"),
+				options: [
+					{ value: "stepwise", label: this.msg("One at a time") },
+					{ value: "after-submit", label: this.msg("Solution after submitting") },
+					{ value: "open", label: this.msg("All open (worked example)") },
+				],
+			},
+			addStep: { type: "button", label: this.msg("Add step") },
+			addBlank: { type: "button", label: this.msg("Add blank") },
+		});
+	}
 
 	/** `partial` (default; credit per blank), `pass-fail`, `self-assess` or `ungraded`. Without blanks, the problem is not graded. */
 	@property({ type: String, attribute: "grading-method", reflect: true, useDefault: true })

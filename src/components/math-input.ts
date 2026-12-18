@@ -66,8 +66,8 @@ export class MathInput extends MathElement {
 			font-size: 1.15em;
 			border: 1px solid var(--math-input-border);
 			border-radius: var(--math-radius);
-			background: var(--sl-input-background-color, #fff);
-			--selection-background-color: var(--sl-color-primary-100, #e0f2fe);
+			background: var(--math-input-surface);
+			--selection-background-color: var(--sl-color-primary-100, color-mix(in srgb, var(--math-primary) 20%, var(--math-surface)));
 			--caret-color: var(--math-primary);
 			--primary: var(--math-primary);
 			--placeholder-color: var(--quiz-muted);
@@ -92,6 +92,10 @@ export class MathInput extends MathElement {
 			}
 		}
 
+		math-field::part(placeholder) {
+			color: var(--quiz-muted);
+		}
+
 		math-field::part(menu-toggle),
 		math-field::part(virtual-keyboard-toggle) {
 			display: none;
@@ -104,20 +108,20 @@ export class MathInput extends MathElement {
 		}
 
 		.toolbar button {
-			min-inline-size: 1.75rem;
-			min-block-size: 1.5rem;
+			min-inline-size: max(24px, 1.75rem);
+			min-block-size: max(24px, 1.5rem);
 			padding: 0 0.3rem;
 			border: 1px solid var(--quiz-card-border);
 			border-radius: var(--math-radius);
-			background: var(--sl-color-neutral-50, #fafafa);
-			color: var(--sl-color-neutral-700, #3f3f46);
+			background: var(--sl-color-neutral-50, var(--math-surface));
+			color: var(--sl-color-neutral-700, CanvasText);
 			font-family: "KaTeX_Main", "Times New Roman", serif;
 			font-size: 0.95rem;
 			line-height: 1;
 			cursor: pointer;
 
 			&:hover {
-				background: var(--sl-color-primary-50, #f0f9ff);
+				background: var(--math-primary-soft);
 				border-color: var(--sl-color-primary-300, #7dd3fc);
 			}
 		}
@@ -170,6 +174,28 @@ export class MathInput extends MathElement {
 			const Field = mathfieldClass();
 			if (Field && !this.registry.get("math-field")) this.registry.define("math-field", Field);
 		}
+	}
+
+	// In browsers without focusgroup, keep a single Tab stop in the symbol strip.
+	private symbolIndex = 0;
+
+	private handleSymbolKey(event: KeyboardEvent) {
+		if ("focusGroup" in HTMLElement.prototype || event.altKey || event.ctrlKey || event.metaKey) return;
+		const button = event.target as HTMLButtonElement;
+		const buttons = [...(event.currentTarget as HTMLElement).querySelectorAll("button")];
+		const index = buttons.indexOf(button);
+		if (index < 0) return;
+		const forward = button.matches(":dir(rtl)") ? -1 : 1;
+		let next: number;
+		switch (event.key) {
+			case "ArrowRight": next = index + forward; break;
+			case "ArrowLeft": next = index - forward; break;
+			case "Home": next = 0; break;
+			case "End": next = buttons.length - 1; break;
+			default: return;
+		}
+		event.preventDefault();
+		buttons[(next + buttons.length) % buttons.length].focus();
 	}
 
 	private get field(): MathfieldElement | null {
@@ -242,8 +268,12 @@ export class MathInput extends MathElement {
 				@change=${(event: Event) => event.stopPropagation()}
 			/>`;
 		return html`<div class="wrap">${editor}</div>
-			${this.toolbar && this.ready && !this.plain ? html`<div class="toolbar" role="toolbar" aria-label=${this.msg("Symbols")}>
-				${SYMBOLS.map(symbol => html`<button type="button" title=${symbol.label(this.msg)} aria-label=${symbol.label(this.msg)}
+			${this.toolbar && this.ready && !this.plain ? html`<div class="toolbar" role="toolbar" focusgroup="toolbar wrap"
+				aria-label=${this.msg("Symbols")} @keydown=${this.handleSymbolKey}>
+				${SYMBOLS.map((symbol, index) => html`<button type="button" title=${symbol.label(this.msg)}
+					aria-label="${TOOLBAR_TEXT[symbol.latex]} ${symbol.label(this.msg)}"
+					tabindex=${"focusGroup" in HTMLElement.prototype ? nothing : index === this.symbolIndex ? 0 : -1}
+					@focus=${() => { this.symbolIndex = index; this.requestUpdate(); }}
 					@pointerdown=${(event: Event) => event.preventDefault()}
 					@click=${() => this.insert(symbol.insert)}>${TOOLBAR_TEXT[symbol.latex]}</button>`)}
 			</div>` : nothing}`;

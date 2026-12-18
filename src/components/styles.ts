@@ -15,23 +15,38 @@ export const cardStyles = css`
 		padding: var(--sl-spacing-small, 0.75rem) var(--sl-spacing-medium, 1rem);
 		border: 1px solid var(--quiz-card-border);
 		border-radius: var(--quiz-card-radius);
-		background: var(--sl-color-neutral-0, #fff);
+		background: var(--math-surface);
 		color: var(--ww-text-color, inherit);
 		font-family: var(--ww-font-family, inherit);
 		print-color-adjust: exact;
 
-		--quiz-card-border: var(--sl-color-neutral-200, #e4e4e7);
+		--math-surface: var(--ww-surface, var(--sl-color-neutral-0, Canvas));
+		--math-input-surface: var(--sl-input-background-color, var(--math-surface));
+		--quiz-card-border: var(--ww-border-color, var(--sl-color-neutral-200, #e4e4e7));
 		--quiz-card-radius: calc(var(--sl-border-radius-large, 0.5rem) * 1.5);
 		--quiz-muted: var(--sl-color-neutral-600, #52525b);
-		--math-primary: var(--sl-color-primary-600, #0284c7);
-		--math-primary-soft: var(--sl-color-primary-50, #f0f9ff);
-		--math-success: var(--sl-color-success-700, #15803d);
-		--math-success-soft: var(--sl-color-success-50, #f0fdf4);
-		--math-warning: var(--sl-color-warning-700, #b45309);
-		--math-danger: var(--sl-color-danger-700, #b91c1c);
-		--math-danger-soft: var(--sl-color-danger-50, #fef2f2);
-		--math-input-border: var(--sl-input-border-color, #d4d4d8);
+		--math-primary: var(--sl-color-primary-700, #0369a1);
+		--math-primary-soft: var(--sl-color-primary-50, color-mix(in srgb, var(--math-primary) 8%, var(--math-surface)));
+		--math-success: var(--ww-success, var(--sl-color-success-700, #15803d));
+		--math-success-soft: var(--sl-color-success-50, color-mix(in srgb, var(--math-success) 8%, var(--math-surface)));
+		--math-warning: var(--ww-warning, var(--sl-color-warning-700, #b45309));
+		--math-warning-soft: var(--sl-color-warning-50, color-mix(in srgb, var(--math-warning) 10%, var(--math-surface)));
+		--math-danger: var(--ww-danger, var(--sl-color-danger-700, #b91c1c));
+		--math-danger-soft: var(--sl-color-danger-50, color-mix(in srgb, var(--math-danger) 8%, var(--math-surface)));
+		--math-input-border: var(--sl-input-border-color, var(--ww-border-color, #d4d4d8));
 		--math-radius: var(--sl-border-radius-medium, 0.25rem);
+	}
+
+	/* The optional Tasks package supplies Shoelace colors. A standalone
+	   problem also follows the document when the color scheme changes. */
+	@supports (color: light-dark(black, white)) {
+		:host {
+			--quiz-muted: var(--sl-color-neutral-600, light-dark(#52525b, #bfc6ce));
+			--math-primary: var(--sl-color-primary-700, light-dark(#0369a1, #7dd3fc));
+			--math-success: var(--ww-success, var(--sl-color-success-700, light-dark(#15803d, #86efac)));
+			--math-warning: var(--ww-warning, var(--sl-color-warning-700, light-dark(#b45309, #fcd34d)));
+			--math-danger: var(--ww-danger, var(--sl-color-danger-700, light-dark(#b91c1c, #fca5a5)));
+		}
 	}
 
 	:host([hidden]) {
@@ -53,11 +68,11 @@ export const cardStyles = css`
 	}
 
 	.type-switch {
-		max-inline-size: 12rem;
+		max-inline-size: min(12rem, 100%);
 		padding: 0.1rem 0.25rem;
 		border: 1px solid var(--sl-color-neutral-300, #d4d4d8);
 		border-radius: var(--sl-border-radius-small, 3px);
-		background: var(--sl-color-neutral-0, #fff);
+		background: var(--math-surface);
 		color: inherit;
 		font: inherit;
 		font-size: var(--sl-font-size-x-small, 0.75rem);
@@ -81,7 +96,7 @@ export const cardStyles = css`
 
 	:host(:state(task-required-warning)) {
 		border-color: var(--sl-color-warning-500, #f59e0b);
-		box-shadow: 0 0 0 3px var(--sl-color-warning-100, #fef3c7);
+		box-shadow: 0 0 0 3px var(--sl-color-warning-100, var(--math-warning-soft));
 	}
 
 	*,
@@ -135,6 +150,9 @@ export const cardStyles = css`
 
 		.edit-buttons {
 			display: flex;
+			flex-wrap: wrap;
+			min-inline-size: 0;
+			max-inline-size: 100%;
 			gap: var(--sl-spacing-2x-small, 0.25rem);
 			margin-inline-start: auto;
 		}
@@ -146,14 +164,14 @@ export const cardStyles = css`
 		gap: 0.25em;
 		padding: 0 0.5em;
 		border-radius: 999px;
-		background: var(--sl-color-neutral-100, #f4f4f5);
-		color: var(--sl-color-neutral-700, #3f3f46);
+		background: var(--sl-color-neutral-100, color-mix(in srgb, CanvasText 6%, var(--math-surface)));
+		color: var(--sl-color-neutral-700, CanvasText);
 		font-size: var(--sl-font-size-x-small, 0.75rem);
 		white-space: nowrap;
 	}
 
 	.badge.warning {
-		background: var(--sl-color-warning-100, #fef3c7);
+		background: var(--sl-color-warning-100, var(--math-warning-soft));
 		color: var(--math-warning);
 	}
 
@@ -188,16 +206,16 @@ export const cardStyles = css`
 		padding: 0 var(--sl-spacing-small, 0.75rem);
 		border: 1px solid var(--math-input-border);
 		border-radius: var(--math-radius);
-		background: var(--sl-color-neutral-0, #fff);
-		color: var(--sl-color-neutral-700, #3f3f46);
+		background: var(--math-surface);
+		color: var(--sl-color-neutral-700, CanvasText);
 		font-size: var(--sl-font-size-small, 0.875rem);
 		font-weight: var(--sl-font-weight-semibold, 600);
 		cursor: pointer;
 
 		&:hover:not(:disabled) {
 			border-color: var(--sl-color-primary-300, #7dd3fc);
-			background: var(--sl-color-primary-50, #f0f9ff);
-			color: var(--sl-color-primary-700, #0369a1);
+			background: var(--math-primary-soft);
+			color: var(--math-primary);
 		}
 
 		&:disabled {
@@ -208,16 +226,16 @@ export const cardStyles = css`
 		&.primary {
 			border-color: var(--math-primary);
 			background: var(--math-primary);
-			color: var(--sl-color-neutral-0, #fff);
+			color: var(--math-surface);
 
 			&:hover:not(:disabled) {
 				background: var(--sl-color-primary-500, #0ea5e9);
-				color: var(--sl-color-neutral-0, #fff);
+				color: var(--math-surface);
 			}
 		}
 
 		&.small {
-			min-block-size: 1.5rem;
+			min-block-size: max(24px, 1.5rem);
 			padding: 0 var(--sl-spacing-x-small, 0.5rem);
 			font-size: var(--sl-font-size-x-small, 0.75rem);
 			font-weight: var(--sl-font-weight-normal, 400);
@@ -234,7 +252,7 @@ export const cardStyles = css`
 		padding: 0 var(--sl-spacing-small, 0.75rem);
 		border: 1px solid var(--math-input-border);
 		border-radius: var(--math-radius);
-		background: var(--sl-input-background-color, #fff);
+		background: var(--math-input-surface);
 		color: inherit;
 		font: inherit;
 
@@ -272,7 +290,7 @@ export const cardStyles = css`
 		gap: var(--sl-spacing-2x-small, 0.25rem);
 		padding: var(--sl-spacing-x-small, 0.5rem) var(--sl-spacing-small, 0.75rem);
 		border-radius: var(--math-radius);
-		background: var(--sl-color-neutral-50, #fafafa);
+		background: var(--sl-color-neutral-50, var(--math-surface));
 		border: 1px solid var(--quiz-card-border);
 
 		.box-head {
@@ -305,8 +323,8 @@ export const cardStyles = css`
 	}
 
 	.hint-box {
-		background: var(--sl-color-warning-50, #fffbeb);
-		border-color: var(--sl-color-warning-200, #fde68a);
+		background: var(--math-warning-soft);
+		border-color: var(--sl-color-warning-200, color-mix(in srgb, var(--math-warning) 24%, var(--math-surface)));
 	}
 
 	.hint-steps > * {
@@ -316,7 +334,7 @@ export const cardStyles = css`
 	.hint-steps > * + * {
 		margin-block-start: var(--sl-spacing-x-small, 0.5rem);
 		padding-block-start: var(--sl-spacing-x-small, 0.5rem);
-		border-block-start: 1px dashed var(--sl-color-warning-200, #fde68a);
+		border-block-start: 1px dashed var(--sl-color-warning-200, color-mix(in srgb, var(--math-warning) 24%, var(--math-surface)));
 	}
 
 	.task-actions {
@@ -339,7 +357,7 @@ export const cardStyles = css`
 	}
 
 	.result {
-		--result-color: var(--sl-color-neutral-700, #3f3f46);
+		--result-color: var(--sl-color-neutral-700, CanvasText);
 		display: grid;
 		gap: var(--sl-spacing-2x-small, 0.25rem);
 		padding-block-start: var(--sl-spacing-small, 0.75rem);
@@ -377,7 +395,7 @@ export const cardStyles = css`
 
 	.result-detail {
 		margin: 0;
-		color: var(--sl-color-neutral-700, #3f3f46);
+		color: var(--sl-color-neutral-700, CanvasText);
 		font-size: var(--sl-font-size-small, 0.875rem);
 	}
 
@@ -402,7 +420,7 @@ export const cardStyles = css`
 		font-size: var(--sl-font-size-small, 0.875rem);
 
 		> .author-title {
-			color: var(--sl-color-primary-800, #075985);
+			color: var(--sl-color-primary-800, var(--math-primary));
 			font-weight: var(--sl-font-weight-semibold, 600);
 		}
 

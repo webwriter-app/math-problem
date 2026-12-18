@@ -19,7 +19,6 @@ declare global {
 	}
 }
 
-type Msg = { msg: WebwriterNumberLine["msg"] };
 type Mode = "place" | "read" | "jumps" | "display";
 type Mark = { value: number; label?: string };
 type Jump = { from: number; to: number; label?: string };
@@ -97,8 +96,8 @@ export class WebwriterNumberLine extends MathTask {
 
 		.axis line,
 		.axis path {
-			stroke: var(--sl-color-neutral-700, #3f3f46);
-			fill: var(--sl-color-neutral-700, #3f3f46);
+			stroke: var(--sl-color-neutral-700, CanvasText);
+			fill: var(--sl-color-neutral-700, CanvasText);
 			stroke-width: 1.5;
 		}
 
@@ -107,12 +106,12 @@ export class WebwriterNumberLine extends MathTask {
 		}
 
 		text {
-			fill: var(--sl-color-neutral-700, #3f3f46);
+			fill: var(--sl-color-neutral-700, CanvasText);
 			font-size: 13px;
 		}
 
 		.mark circle {
-			fill: var(--sl-color-neutral-800, #27272a);
+			fill: var(--sl-color-neutral-800, CanvasText);
 		}
 
 		.mark-label {
@@ -168,11 +167,11 @@ export class WebwriterNumberLine extends MathTask {
 		}
 
 		svg.correct {
-			--answer-color: var(--sl-color-success-700, #15803d);
+			--answer-color: var(--math-success);
 		}
 
 		svg.wrong {
-			--answer-color: var(--sl-color-danger-700, #b91c1c);
+			--answer-color: var(--math-danger);
 		}
 
 		.read-fields {
@@ -208,41 +207,43 @@ export class WebwriterNumberLine extends MathTask {
 		}
 	`];
 
-	static options = {
-		...MathTask.options,
-		mode: {
-			type: "select" as const,
-			label: (widget: Msg) => widget.msg("Activity"),
-			options: [
-				{ value: "place", label: (widget: Msg) => widget.msg("Place numbers") },
-				{ value: "read", label: (widget: Msg) => widget.msg("Read marked numbers") },
-				{ value: "jumps", label: (widget: Msg) => widget.msg("Draw jumps") },
-				{ value: "display", label: (widget: Msg) => widget.msg("Figure (no task)") },
-			],
-		},
-		gradingMethod: {
-			type: "select" as const,
-			label: (widget: Msg) => widget.msg("Grading Method"),
-			options: [partialOption, passFailOption, selfAssessmentOption, ungradedOption],
-		},
-		min: { type: Number, label: (widget: Msg) => widget.msg("From") },
-		max: { type: Number, label: (widget: Msg) => widget.msg("To") },
-		step: { type: Number, min: 0, label: (widget: Msg) => widget.msg("Tick step") },
-		labelStep: { type: Number, min: 0, label: (widget: Msg) => widget.msg("Label step") },
-		snap: { type: Number, min: 0, label: (widget: Msg) => widget.msg("Snap to"), description: (widget: Msg) => widget.msg("Points move in steps of this size; 0 moves freely.") },
-		tolerance: { type: Number, min: 0, label: (widget: Msg) => widget.msg("Tolerance (±)") },
-		labelFormat: {
-			type: "select" as const,
-			label: (widget: Msg) => widget.msg("Labels"),
-			options: [
-				{ value: "decimal", label: (widget: Msg) => widget.msg("Decimals") },
-				{ value: "fraction", label: (widget: Msg) => widget.msg("Fractions") },
-			],
-		},
-	};
+	get #optionDefinitions() {
+		return {
+			...super.options,
+			mode: {
+				type: "select" as const,
+				label: this.msg("Activity"),
+				options: [
+					{ value: "place", label: this.msg("Place numbers") },
+					{ value: "read", label: this.msg("Read marked numbers") },
+					{ value: "jumps", label: this.msg("Draw jumps") },
+					{ value: "display", label: this.msg("Figure (no task)") },
+				],
+			},
+			gradingMethod: {
+				type: "select" as const,
+				label: this.msg("Grading Method"),
+				options: [partialOption(this.msg), passFailOption(this.msg), selfAssessmentOption(this.msg), ungradedOption(this.msg)],
+			},
+			min: { type: "number" as const, label: this.msg("From") },
+			max: { type: "number" as const, label: this.msg("To") },
+			step: { type: "number" as const, min: 0, label: this.msg("Tick step") },
+			labelStep: { type: "number" as const, min: 0, label: this.msg("Label step") },
+			snap: { type: "number" as const, min: 0, label: this.msg("Snap to"), description: this.msg("Points move in steps of this size; 0 moves freely.") },
+			tolerance: { type: "number" as const, min: 0, label: this.msg("Tolerance (±)") },
+			labelFormat: {
+				type: "select" as const,
+				label: this.msg("Labels"),
+				options: [
+					{ value: "decimal", label: this.msg("Decimals") },
+					{ value: "fraction", label: this.msg("Fractions") },
+				],
+			},
+		};
+	}
 
 	override get options() {
-		return this.declarationsWithout("options", this.mode === "display" ? ["gradingMethod", "points", "hideScoring", "rubric", "label", "tolerance", "snap"] : []);
+		return this.visibleOptions(this.#optionDefinitions, this.mode === "display" ? ["gradingMethod", "points", "hideScoring", "rubric", "label", "tolerance", "snap"] : []);
 	}
 
 	/** `place` (default), `read`, `jumps`, or `display` for a figure. */

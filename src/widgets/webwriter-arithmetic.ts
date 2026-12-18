@@ -21,7 +21,6 @@ declare global {
 	}
 }
 
-type Msg = { msg: WebwriterArithmetic["msg"] };
 
 /** The operator signs: German schools write `·` and `:`, English ones `×` and `÷`. */
 function symbols(locale: string): Record<Operation | "equals", string> {
@@ -51,6 +50,21 @@ registerQuizType({
 		element.setAttribute("seed", String(newSeed()));
 		return element;
 	},
+	applyTo: element => element.setAttribute("kind", "arithmetic"),
+	subtypes: [{
+		packageId,
+		id: "webwriter-linear-equations",
+		getName: (locale, translate = messageFor(locale)) => translate("Linear equations"),
+		icon: ArithmeticIcon,
+		createInstance: () => {
+			const element = document.createElement("webwriter-arithmetic");
+			element.setAttribute("seed", String(newSeed()));
+			element.setAttribute("kind", "linear-equation");
+			return element;
+		},
+		applyTo: element => element.setAttribute("kind", "linear-equation"),
+		matches: element => element.localName === "webwriter-arithmetic" && element.getAttribute("kind") === "linear-equation",
+	}],
 	matches: element => element.localName === "webwriter-arithmetic",
 });
 
@@ -119,64 +133,63 @@ export class WebwriterArithmetic extends MathTask {
 
 	static scopedElements = { "math-input": MathInput };
 
-	static options = {
-		...MathTask.options,
-		kind: {
-			type: "select" as const,
-			label: (widget: Msg) => widget.msg("Problems"),
-			options: [
-				{ value: "arithmetic", label: (widget: Msg) => widget.msg("Arithmetic") },
-				{ value: "linear-equation", label: (widget: Msg) => widget.msg("Linear equations") },
-			],
-		},
-		operations: {
-			type: "select" as const,
-			multiple: true,
-			label: (widget: Msg) => widget.msg("Operations"),
-			options: [
-				{ value: "add", label: (widget: Msg) => widget.msg("Addition") },
-				{ value: "subtract", label: (widget: Msg) => widget.msg("Subtraction") },
-				{ value: "multiply", label: (widget: Msg) => widget.msg("Multiplication") },
-				{ value: "divide", label: (widget: Msg) => widget.msg("Division") },
-			],
-		},
-		equationType: {
-			type: "select" as const,
-			label: (widget: Msg) => widget.msg("Equation type"),
-			options: [
-				{ value: "basic", label: (widget: Msg) => widget.msg("Basic (x + 3 = 7, 4x = 12)") },
-				{ value: "intermediate", label: (widget: Msg) => widget.msg("Intermediate (3x + 4 = 19)") },
-				{ value: "advanced", label: (widget: Msg) => widget.msg("Advanced (5x + 2 = 3x + 8)") },
-			],
-		},
-		min: { type: Number, label: (widget: Msg) => widget.msg("Numbers from") },
-		max: { type: Number, label: (widget: Msg) => widget.msg("Numbers to") },
-		count: { type: Number, min: 1, max: 50, label: (widget: Msg) => widget.msg("Number of problems") },
-		answerInput: {
-			type: "select" as const,
-			label: (widget: Msg) => widget.msg("Answer field"),
-			options: [
-				{ value: "number", label: (widget: Msg) => widget.msg("Number") },
-				{ value: "formula", label: (widget: Msg) => widget.msg("Formula") },
-			],
-		},
-		gradingMethod: {
-			type: "select" as const,
-			label: (widget: Msg) => widget.msg("Grading Method"),
-			options: [partialOption, passFailOption, selfAssessmentOption, ungradedOption],
-		},
-		allowNegative: { type: Boolean, label: (widget: Msg) => widget.msg("Allow negative results") },
-		fractions: { type: Boolean, label: (widget: Msg) => widget.msg("Allow fractions as solutions") },
-		newOnRetry: { type: Boolean, label: (widget: Msg) => widget.msg("New problems on Try again") },
-	};
-
-	override get options() {
-		return this.declarationsWithout("options", this.kind === "linear-equation" ? ["operations", "allowNegative"] : ["equationType", "fractions"]);
+	get #optionDefinitions() {
+		return {
+			...super.options,
+			kind: {
+				type: "select" as const,
+				label: this.msg("Problems"),
+				options: [
+					{ value: "arithmetic", label: this.msg("Arithmetic") },
+					{ value: "linear-equation", label: this.msg("Linear equations") },
+				],
+			},
+			operations: {
+				type: "select" as const,
+				multiple: true,
+				label: this.msg("Operations"),
+				options: [
+					{ value: "add", label: this.msg("Addition") },
+					{ value: "subtract", label: this.msg("Subtraction") },
+					{ value: "multiply", label: this.msg("Multiplication") },
+					{ value: "divide", label: this.msg("Division") },
+				],
+			},
+			equationType: {
+				type: "select" as const,
+				label: this.msg("Equation type"),
+				options: [
+					{ value: "basic", label: this.msg("Basic (x + 3 = 7, 4x = 12)") },
+					{ value: "intermediate", label: this.msg("Intermediate (3x + 4 = 19)") },
+					{ value: "advanced", label: this.msg("Advanced (5x + 2 = 3x + 8)") },
+				],
+			},
+			min: { type: "number" as const, label: this.msg("Numbers from") },
+			max: { type: "number" as const, label: this.msg("Numbers to") },
+			count: { type: "number" as const, min: 1, max: 50, label: this.msg("Number of problems") },
+			answerInput: {
+				type: "select" as const,
+				label: this.msg("Answer field"),
+				options: [
+					{ value: "number", label: this.msg("Number") },
+					{ value: "formula", label: this.msg("Formula") },
+				],
+			},
+			gradingMethod: {
+				type: "select" as const,
+				label: this.msg("Grading Method"),
+				options: [partialOption(this.msg), passFailOption(this.msg), selfAssessmentOption(this.msg), ungradedOption(this.msg)],
+			},
+			allowNegative: { type: "checkbox" as const, label: this.msg("Allow negative results") },
+			fractions: { type: "checkbox" as const, label: this.msg("Allow fractions as solutions") },
+			newOnRetry: { type: "checkbox" as const, label: this.msg("New problems on Try again") },
+			newProblems: { type: "button" as const, label: this.msg("New problems") },
+		};
 	}
 
-	static actions = {
-		newProblems: { label: (widget: Msg) => widget.msg("New problems") },
-	};
+	override get options() {
+		return this.visibleOptions(this.#optionDefinitions, this.kind === "linear-equation" ? ["operations", "allowNegative"] : ["equationType", "fractions"]);
+	}
 
 	/** `arithmetic` (default) or `linear-equation`. */
 	@property({ type: String, reflect: true, useDefault: true })

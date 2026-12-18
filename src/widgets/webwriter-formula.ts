@@ -20,7 +20,6 @@ declare global {
 	}
 }
 
-type Msg = { msg: WebwriterFormula["msg"] };
 
 registerQuizType({
 	packageId,
@@ -73,47 +72,49 @@ export class WebwriterFormula extends MathTask {
 
 	static scopedElements = { "math-input": MathInput };
 
-	static options = {
-		...MathTask.options,
-		gradingMethod: {
-			type: "select" as const,
-			label: (widget: Msg) => widget.msg("Grading Method"),
-			options: [
-				{
-					value: "equivalent",
-					label: (widget: Msg) => widget.msg("Equivalent formula"),
-					description: (widget: Msg) => widget.msg("Any answer equal to the solution counts, such as 2(x+1) for 2x+2."),
-				},
-				selfAssessmentOption,
-				ungradedOption,
-			],
-		},
-		tolerance: { type: Number, min: 0, label: (widget: Msg) => widget.msg("Tolerance (±)") },
-		toleranceMode: {
-			type: "select" as const,
-			label: (widget: Msg) => widget.msg("Tolerance type"),
-			options: [
-				{ value: "absolute", label: (widget: Msg) => widget.msg("Absolute (± value)") },
-				{ value: "relative", label: (widget: Msg) => widget.msg("Relative (± %)") },
-			],
-		},
-		unit: {
-			type: "string" as const,
-			label: (widget: Msg) => widget.msg("Unit"),
-			description: (widget: Msg) => widget.msg("Such as m/s or cm². Any unit that converts to it counts."),
-		},
-		prefix: {
-			type: "string" as const,
-			label: (widget: Msg) => widget.msg("Before the field"),
-			description: (widget: Msg) => widget.msg("A formula in LaTeX that stands before the answer, such as x ="),
-		},
-		unitGiven: { type: Boolean, label: (widget: Msg) => widget.msg("Show the unit instead of asking for it") },
-		strictUnit: { type: Boolean, label: (widget: Msg) => widget.msg("Only this exact unit") },
-		ordered: { type: Boolean, label: (widget: Msg) => widget.msg("Lists in this order") },
-	};
+	get #optionDefinitions() {
+		return {
+			...super.options,
+			gradingMethod: {
+				type: "select" as const,
+				label: this.msg("Grading Method"),
+				options: [
+					{
+						value: "equivalent",
+						label: this.msg("Equivalent formula"),
+						description: this.msg("Any answer equal to the solution counts, such as 2(x+1) for 2x+2."),
+					},
+					selfAssessmentOption(this.msg),
+					ungradedOption(this.msg),
+				],
+			},
+			tolerance: { type: "number" as const, min: 0, label: this.msg("Tolerance (±)") },
+			toleranceMode: {
+				type: "select" as const,
+				label: this.msg("Tolerance type"),
+				options: [
+					{ value: "absolute", label: this.msg("Absolute (± value)") },
+					{ value: "relative", label: this.msg("Relative (± %)") },
+				],
+			},
+			unit: {
+				type: "text" as const,
+				label: this.msg("Unit"),
+				description: this.msg("Such as m/s or cm². Any unit that converts to it counts."),
+			},
+			prefix: {
+				type: "text" as const,
+				label: this.msg("Before the field"),
+				description: this.msg("A formula in LaTeX that stands before the answer, such as x ="),
+			},
+			unitGiven: { type: "checkbox" as const, label: this.msg("Show the unit instead of asking for it") },
+			strictUnit: { type: "checkbox" as const, label: this.msg("Only this exact unit") },
+			ordered: { type: "checkbox" as const, label: this.msg("Lists in this order") },
+		};
+	}
 
 	override get options() {
-		return this.declarationsWithout("options", [
+		return this.visibleOptions(this.#optionDefinitions, [
 			...(this.isUngraded || this.isSelfAssessment ? ["tolerance", "toleranceMode", "strictUnit", "ordered"] : []),
 			...(this.unit.trim() ? [] : ["unitGiven", "strictUnit"]),
 		]);

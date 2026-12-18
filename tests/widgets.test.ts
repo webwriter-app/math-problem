@@ -11,6 +11,12 @@ import { loadMath } from "../src/model/expression";
 import "../src/widgets/webwriter-arithmetic";
 import "../src/widgets/webwriter-coordinate-plane";
 import "../src/widgets/webwriter-formula";
+import "../src/widgets/webwriter-geometry";
+import angle from "../snippets/angle.html";
+import area from "../snippets/geometry-cloze.html";
+import perimeter from "../snippets/perimeter.html";
+import polygon from "../snippets/polygon.html";
+import triangle from "../snippets/right-triangle.html";
 import "../src/widgets/webwriter-hundred-chart";
 import "../src/widgets/webwriter-math-problem";
 import "../src/widgets/webwriter-number-line";
@@ -43,6 +49,21 @@ describe("Package", () => {
 		}
 	});
 
+	it("groups the insertion menu by subject in both languages", () => {
+		const snippets = Object.keys(packageExports).filter(key => key.startsWith("./snippets/"));
+		const categories = snippets.map(key => (editingConfig as Any)[key.replace(/\.html$/, "")].category);
+		for (const [locale, names] of Object.entries({
+			en: ["Arithmetic", "Algebra", "Geometry", "Analysis"],
+			de: ["Arithmetik", "Algebra", "Geometrie", "Analysis"],
+		})) {
+			const labels = categories.map(category => category[locale]);
+			assert.deepEqual(labels.filter((name, i) => name !== labels[i - 1]), names);
+		}
+		assert.equal(editingConfig["./snippets/linear-equations"].category.en, "Algebra");
+		assert.equal(editingConfig["./snippets/function-sketch"].category.en, "Analysis");
+		assert.equal(editingConfig["./snippets/right-triangle"].category.en, "Geometry");
+	});
+
 	it("names only its own elements, HTML elements and groups in content expressions", () => {
 		// The editor drops every widget package when a content expression names an element it does not know, such
 		// as the hint of @webwriter/tasks before that package is loaded; the `widget` group takes the hint and feedback.
@@ -62,18 +83,18 @@ describe("Formula answer", function () {
 
 	it("accepts equivalent answers and publishes score and complete", async () => {
 		const el = await mountWidget(`<webwriter-formula solution="2x+2"><p slot="prompt">Multiply out 2(x+1).</p></webwriter-formula>`);
-		assert.equal(el.signals.score.get(), 0);
-		assert.isFalse(el.signals.complete.get());
+		assert.equal(el.signals.score.signal.get(), 0);
+		assert.isFalse(el.signals.complete.signal.get());
 		typeFormula($(el, "math-input"), "2(x+1)");
 		await el.updateComplete;
 		$(el, "button.check").click();
 		await el.updateComplete;
-		assert.equal(el.signals.score.get(), 1);
-		assert.isTrue(el.signals.complete.get());
+		assert.equal(el.signals.score.signal.get(), 1);
+		assert.isTrue(el.signals.complete.signal.get());
 		assert.equal($(el, ".result").dataset.state, "correct");
 		$(el, "button.retry").click();
 		await el.updateComplete;
-		assert.isFalse(el.signals.complete.get());
+		assert.isFalse(el.signals.complete.signal.get());
 		typeFormula($(el, "math-input"), "2x+1");
 		assert.equal(el.checkAnswer(true), 0);
 	});
@@ -128,6 +149,24 @@ describe("Formula answer", function () {
 		assert.equal(decryptValue(el.getAttribute("solution")), "x^2-1");
 	});
 
+	it("gives the symbol toolbar one Tab stop and exposes both the symbol and its name", async () => {
+		const el = await mountWidget(`<webwriter-formula solution="x"><p slot="prompt">Q</p></webwriter-formula>`);
+		const root = shadow($(el, "math-input"));
+		const strip = await until(() => root.querySelector<HTMLElement>('[role="toolbar"]'), "symbols");
+		const buttons = [...strip.querySelectorAll("button")];
+		assert.equal(strip.getAttribute("focusgroup"), "toolbar wrap");
+		for (const button of buttons) {
+			assert.include(button.getAttribute("aria-label"), button.textContent!.trim());
+			assert.include(button.getAttribute("aria-label"), button.title);
+		}
+		if ("focusGroup" in HTMLElement.prototype) return;
+		buttons[0].focus();
+		buttons[0].dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
+		await frame();
+		assert.equal(root.activeElement, buttons.at(-1));
+		assert.deepEqual(buttons.filter(button => button.tabIndex === 0), [buttons.at(-1)]);
+	});
+
 	it("keeps MathLive inside the widget", async () => {
 		const sheets = document.adoptedStyleSheets.length;
 		const bodyChildren = document.body.children.length;
@@ -172,13 +211,13 @@ describe("Task Results", function () {
 		await formula.updateComplete;
 		const submit = await until(() => $(results, ".submit"), "submit button");
 		submit.click();
-		await until(() => formula.signals.complete.get(), "submitted");
-		assert.equal(formula.signals.score.get(), 1);
-		assert.equal(chart.signals.score.get(), 0.5);
-		assert.isTrue(chart.signals.complete.get());
+		await until(() => formula.signals.complete.signal.get(), "submitted");
+		assert.equal(formula.signals.score.signal.get(), 1);
+		assert.equal(chart.signals.score.signal.get(), 0.5);
+		assert.isTrue(chart.signals.complete.signal.get());
 		$(results, ".reset").click();
-		await until(() => !formula.signals.complete.get(), "reset");
-		assert.equal(formula.signals.score.get(), 0);
+		await until(() => !formula.signals.complete.signal.get(), "reset");
+		assert.equal(formula.signals.score.signal.get(), 0);
 	});
 
 	it("grades an interactive figure in a problem as a part of the problem", async () => {
@@ -211,12 +250,12 @@ describe("Task Results", function () {
 		key(handle, "ArrowUp");
 		await plane.updateComplete;
 		(await until(() => $(results, ".submit"), "submit button")).click();
-		await until(() => problem.signals.complete.get(), "submitted");
-		assert.equal(problem.signals.score.get(), 1);
+		await until(() => problem.signals.complete.signal.get(), "submitted");
+		assert.equal(problem.signals.score.signal.get(), 1);
 		await plane.updateComplete;
 		assert.notOk($(plane, ".controls button"), "the figure is locked after submitting");
 		$(results, ".reset").click();
-		await until(() => !problem.signals.complete.get(), "reset");
+		await until(() => !problem.signals.complete.signal.get(), "reset");
 		await plane.updateComplete;
 		assert.ok($(plane, ".controls button"), "and open again after a reset");
 		assert.notOk($(plane, ".handle"), "without the point");
@@ -280,6 +319,47 @@ describe("Task types", function () {
 		await frame(3);
 	});
 
+	it("keeps the active subject and the prompt when switching modes and tasks", async () => {
+		const el = await mountWidget(`<webwriter-arithmetic seed="42"><p slot="prompt">Q</p></webwriter-arithmetic>`);
+		const host = el.parentElement;
+		editMode(el);
+		await done(el);
+		const select = $<HTMLSelectElement>(el, "select.type-switch");
+		assert.deepEqual(Array.from(select.querySelectorAll("optgroup"), group => group.label).slice(0, 4),
+			["Arithmetic", "Algebra", "Geometry", "Analysis"]);
+		const choose = (id: string) => {
+			select.value = id;
+			select.dispatchEvent(new Event("change"));
+		};
+		choose("webwriter-linear-equations");
+		await done(el);
+		assert.equal(el.kind, "linear-equation");
+		assert.equal(select.selectedOptions[0].closest("optgroup")?.label, "Algebra");
+		choose("webwriter-arithmetic");
+		await done(el);
+		assert.equal(el.kind, "arithmetic");
+		assert.equal(el.getAttribute("seed"), "42");
+		choose("webwriter-geometry");
+		const geometry = host.firstElementChild;
+		await done(geometry);
+		assert.equal(geometry.localName, "webwriter-geometry");
+		assert.equal(geometry.querySelector("[slot=prompt]").textContent, "Q");
+	});
+
+	it("shows graph sketching under Analysis and point plotting under Geometry", async () => {
+		const el = await mountWidget('<webwriter-coordinate-plane lang="de" mode="sketch"><p slot="prompt">Q</p></webwriter-coordinate-plane>');
+		editMode(el);
+		await done(el);
+		const select = $<HTMLSelectElement>(el, "select.type-switch");
+		assert.equal(select.value, "webwriter-function-sketch");
+		assert.equal(select.selectedOptions[0].closest("optgroup")?.label, "Analysis");
+		select.value = "webwriter-coordinate-plane";
+		select.dispatchEvent(new Event("change"));
+		await done(el);
+		assert.equal(el.mode, "plot");
+		await until(() => select.selectedOptions[0].closest("optgroup")?.label === "Geometrie", "German subject");
+	});
+
 	it("has no type switcher in read mode", async () => {
 		const el = await mountWidget(`<webwriter-formula solution="1"><p slot="prompt">Q</p></webwriter-formula>`);
 		assert.notOk($(el, "select.type-switch"));
@@ -287,11 +367,10 @@ describe("Task types", function () {
 
 	it("publishes signals that Pages can branch on", async () => {
 		const el = await mountWidget(`<webwriter-formula solution="1"><p slot="prompt">Q</p></webwriter-formula>`);
-		// @webwriter/pages reads a signal with `get` and without `set`, and declares it in `static signals`.
-		for (const name of ["score", "complete"]) {
-			assert.property((el.constructor as Any).signals, name);
-			assert.isFunction(el.signals[name].get);
-			assert.notProperty(el.signals[name], "set");
+		for (const [name, shape] of [["score", "number"], ["complete", "boolean"]]) {
+			assert.equal(el.signals[name].shape, shape);
+			assert.isFunction(el.signals[name].signal.get);
+			assert.notProperty(el.signals[name].signal, "set");
 		}
 	});
 });
@@ -416,6 +495,16 @@ describe("Place-value chart", function () {
 	this.timeout(20000);
 	afterEach(unmount);
 
+	it("only adds a keyboard stop while the static chart overflows", async () => {
+		const el = await mountWidget(`<webwriter-place-value mode="display" start="[0,1,2,3]"></webwriter-place-value>`);
+		const chart = $(el, ".chart");
+		chart.style.inlineSize = "150px";
+		await until(() => chart.tabIndex === 0, "keyboard scrolling");
+		assert.isAbove(chart.scrollWidth, chart.clientWidth);
+		chart.style.inlineSize = "600px";
+		await until(() => !chart.hasAttribute("tabindex"), "no extra stop");
+	});
+
 	it("bundles counters", async () => {
 		const el = await mountWidget(`<webwriter-place-value start="[0,1,12,3]" solution="223" canonical><p slot="prompt">Q</p></webwriter-place-value>`);
 		const tens = $$(el, ".column")[2];
@@ -507,8 +596,8 @@ describe("Problem with steps", function () {
 		$(el, "button.check").click();
 		await el.updateComplete;
 		await frame(2);
-		assert.isTrue(el.signals.complete.get());
-		assert.equal(el.signals.score.get(), 1);
+		assert.isTrue(el.signals.complete.signal.get());
+		assert.equal(el.signals.score.signal.get(), 1);
 		assert.isTrue((el.stepElements as Any[]).every((step: Any) => step.checkVisibility()), "all steps after submitting");
 	});
 
@@ -548,6 +637,123 @@ describe("Problem with steps", function () {
 	it("is not graded without blanks", async () => {
 		const el = await mountWidget(`<webwriter-math-problem><p slot="prompt">Read the worked example.</p><webwriter-math-step><p>Step</p></webwriter-math-step></webwriter-math-problem>`);
 		assert.isUndefined(el.checkAnswer);
+	});
+});
+
+describe("Geometry", () => {
+	afterEach(unmount);
+
+	for (const [name, markup, answer] of [
+		["area", area, "42"], ["perimeter", perimeter, "40"], ["hypotenuse", triangle, "5"], ["angle", angle, "36,9"],
+	] as const) {
+		it(`measures the ${name} from the exported drawing and resets on retry`, async () => {
+			const el = await mountWidget(markup);
+			const original = el.outerHTML;
+			assert.notOk($(el, ".tools"));
+			assert.isFalse(el.checkValidity());
+			const input = $<HTMLInputElement>(el, ".measurements input");
+			typeText(input, "100");
+			assert.equal(el.checkAnswer(false), 0);
+			typeText(input, answer);
+			$(el, "button.check").click();
+			await done(el);
+			assert.equal(el.signals.score.signal.get(), 1);
+			assert.isTrue(input.disabled);
+			$(el, "button.retry").click();
+			await done(el);
+			assert.equal(input.value, "");
+			assert.isFalse(input.disabled);
+			assert.equal(el.outerHTML, original);
+		});
+	}
+
+	it("creates a polygon with pointer input and remeasures it when the scale changes", async () => {
+		const el = await mountWidget('<webwriter-geometry mode="area"><p slot="prompt">Q</p></webwriter-geometry>');
+		editMode(el);
+		await done(el);
+		const canvas = $(el, "canvas");
+		$$(el, ".tools button")[1].click();
+		const rect = canvas.getBoundingClientRect();
+		for (const [x, y] of [[300, 200], [700, 200], [700, 500], [300, 200]]) {
+			for (const type of ["pointerdown", "pointerup"]) {
+				canvas.dispatchEvent(new PointerEvent(type, {
+					bubbles: true, clientX: rect.left + rect.width * x / 1000, clientY: rect.top + rect.height * y / 700,
+				}));
+			}
+			await el.updateComplete;
+		}
+		await done(el);
+		assert.equal(JSON.parse(el.getAttribute("figure"))[0].closed, true);
+		assert.equal($<HTMLInputElement>(el, ".measurements input").value, "24");
+		el.setAttribute("scale", "0.5");
+		await done(el);
+		assert.equal($<HTMLInputElement>(el, ".measurements input").value, "6");
+	});
+
+	it("does not score a broken figure and recovers when its points arrive", async () => {
+		const el = await mountWidget(triangle);
+		const initial = el.getAttribute("figure");
+		const broken = JSON.parse(initial);
+		broken[0].children[1].start.id = 99;
+		el.setAttribute("figure", JSON.stringify(broken));
+		await done(el);
+		assert.notOk($(el, ".measurements"));
+		assert.isUndefined(el.checkAnswer);
+		el.setAttribute("figure", initial);
+		await done(el);
+		typeText($(el, ".measurements input"), "5");
+		assert.equal(el.checkAnswer(true), 1);
+	});
+
+	it("grades the named sides individually and as a single quiz part", async () => {
+		const host = mount(`<webwriter-math-problem><p slot="prompt">Q</p>${polygon}</webwriter-math-problem><webwriter-quiz-results></webwriter-quiz-results>`);
+		const el = host.querySelector("webwriter-geometry")!;
+		const problem = host.querySelector<Any>("webwriter-math-problem")!;
+		await done(problem);
+		await done(el);
+		assert.deepEqual(problem.parts, [el]);
+		assert.deepEqual(tasksOf(host.querySelector<Any>("webwriter-quiz-results")), [problem]);
+		const [a, b] = $$<HTMLInputElement>(el, ".measurements input");
+		typeText(a, "7");
+		typeText(b, "3");
+		assert.equal(problem.checkAnswer!(true), 0.5);
+		el.gradingMethod = "pass-fail";
+		assert.equal(problem.checkAnswer!(false), 0);
+		typeText(b, "2");
+		assert.equal(problem.checkAnswer!(true), 1);
+	});
+
+	it("keeps tools transient, persists a moved point, and follows external drawing changes", async () => {
+		const el = await mountWidget(triangle);
+		const initial = el.getAttribute("figure");
+		editMode(el);
+		await done(el);
+		const canvas = $(el, "canvas");
+		assert.ok($(el, ".tools"));
+		key(canvas, "PageDown", 2);
+		await done(el);
+		assert.equal(el.getAttribute("figure"), initial);
+		key(canvas, "ArrowRight");
+		await done(el);
+		assert.notEqual(el.getAttribute("figure"), initial);
+		const saved = el.outerHTML;
+		const changed = $<HTMLInputElement>(el, ".measurements input").value;
+		assert.notEqual(changed, "5");
+		el.setAttribute("figure", initial);
+		await done(el);
+		assert.equal($<HTMLInputElement>(el, ".measurements input").value, "5");
+		el.setAttribute("mode", "perimeter");
+		await done(el);
+		assert.equal($<HTMLInputElement>(el, ".measurements input").value, "12");
+		el.setAttribute("mode", "display");
+		await done(el);
+		assert.notOk($(el, ".measurements"));
+		assert.notOk($(el, ".quiz-header"));
+		unmount();
+		const restored = await mountWidget(saved);
+		editMode(restored);
+		await done(restored);
+		assert.equal($<HTMLInputElement>(restored, ".measurements input").value, changed);
 	});
 });
 

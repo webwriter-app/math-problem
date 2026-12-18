@@ -16,7 +16,6 @@ declare global {
 	}
 }
 
-type Msg = { msg: WebwriterHundredChart["msg"] };
 type Mode = "mark" | "fill" | "display";
 
 registerQuizType({
@@ -60,7 +59,7 @@ export class WebwriterHundredChart extends MathTask {
 			padding: 0;
 			border: 1px solid var(--sl-color-neutral-300, #d4d4d8);
 			border-radius: 3px;
-			background: var(--sl-color-neutral-0, #fff);
+			background: var(--math-surface);
 			color: inherit;
 			font: inherit;
 			/* Ten cells fit a narrow screen: the numbers shrink with the card. */
@@ -77,7 +76,7 @@ export class WebwriterHundredChart extends MathTask {
 			cursor: pointer;
 
 			&:hover:not(:disabled) {
-				background: var(--sl-color-primary-50, #f0f9ff);
+				background: var(--math-primary-soft);
 			}
 
 			&:disabled {
@@ -86,13 +85,13 @@ export class WebwriterHundredChart extends MathTask {
 		}
 
 		.cell.given {
-			background: var(--sl-color-warning-200, #fde68a);
+			background: var(--sl-color-warning-200, color-mix(in srgb, var(--math-warning) 24%, var(--math-surface)));
 		}
 
 		.cell[aria-pressed="true"] {
-			background: var(--sl-color-primary-600, #0284c7);
-			border-color: var(--sl-color-primary-700, #0369a1);
-			color: var(--sl-color-neutral-0, #fff);
+			background: var(--math-primary);
+			border-color: var(--math-primary);
+			color: var(--math-surface);
 		}
 
 		.cell.solution {
@@ -115,34 +114,36 @@ export class WebwriterHundredChart extends MathTask {
 		input.cell {
 			inline-size: 100%;
 			text-align: center;
-			background: var(--sl-color-neutral-50, #fafafa);
+			background: var(--sl-color-neutral-50, var(--math-surface));
 			border-style: dashed;
 		}
 	`];
 
-	static options = {
-		...MathTask.options,
-		mode: {
-			type: "select" as const,
-			label: (widget: Msg) => widget.msg("Activity"),
-			options: [
-				{ value: "mark", label: (widget: Msg) => widget.msg("Mark numbers") },
-				{ value: "fill", label: (widget: Msg) => widget.msg("Fill in numbers") },
-				{ value: "display", label: (widget: Msg) => widget.msg("Figure (no task)") },
-			],
-		},
-		gradingMethod: {
-			type: "select" as const,
-			label: (widget: Msg) => widget.msg("Grading Method"),
-			options: [partialOption, passFailOption, selfAssessmentOption, ungradedOption],
-		},
-		start: { type: Number, label: (widget: Msg) => widget.msg("First number") },
-		size: { type: Number, min: 1, max: 400, label: (widget: Msg) => widget.msg("How many numbers") },
-		perRow: { type: Number, min: 1, max: 20, label: (widget: Msg) => widget.msg("Numbers per row") },
-	};
+	get #optionDefinitions() {
+		return {
+			...super.options,
+			mode: {
+				type: "select" as const,
+				label: this.msg("Activity"),
+				options: [
+					{ value: "mark", label: this.msg("Mark numbers") },
+					{ value: "fill", label: this.msg("Fill in numbers") },
+					{ value: "display", label: this.msg("Figure (no task)") },
+				],
+			},
+			gradingMethod: {
+				type: "select" as const,
+				label: this.msg("Grading Method"),
+				options: [partialOption(this.msg), passFailOption(this.msg), selfAssessmentOption(this.msg), ungradedOption(this.msg)],
+			},
+			start: { type: "number" as const, label: this.msg("First number") },
+			size: { type: "number" as const, min: 1, max: 400, label: this.msg("How many numbers") },
+			perRow: { type: "number" as const, min: 1, max: 20, label: this.msg("Numbers per row") },
+		};
+	}
 
 	override get options() {
-		return this.declarationsWithout("options", this.mode === "display" ? ["gradingMethod", "points", "hideScoring", "rubric", "label"] : []);
+		return this.visibleOptions(this.#optionDefinitions, this.mode === "display" ? ["gradingMethod", "points", "hideScoring", "rubric", "label"] : []);
 	}
 
 	/** `mark` (default), `fill`, or `display` for a figure. */
